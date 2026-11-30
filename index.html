@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4A0808">
+<link rel="icon" href="media/concha.png">
+<link rel="apple-touch-icon" href="media/concha.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Albergue Vía Láctea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE   cálido y claro: el albergue recibe a peregrinos de medio mundo
+IDEA    la identidad de alberguevialactea.com: granate del logo, oro, crema y sus propias fotos
+PICTURE fotos reales del albergue bajo un velo granate; el dato estrella (km a Santiago) encima
+COLOUR  granate #690B0B + oro #AA8453 sobre crema #F8F5F0; tarjetas en tonos de la casa
+TYPE    Gilda Display (títulos), Barlow Condensed (cifras), Barlow (texto), Noto Sans KR (coreano)
+*/
+:root{
+  color-scheme:light dark;
+  --night:#4A0808; --night2:#690B0B; --wine:#690B0B; --arrow:#AA8453; --arrow-ink:#2B1A0A; --gold-lt:#E2C391;
+  --c-alb:#7E1515; --c-ast:#690B0B; --c-des:#B8832C; --c-mas:#9A3E52;
+  --c-cam:#8C6A3F; --c-arz:#5F6F36; --c-com:#B04A2A; --c-ser:#4A3A33;
+  --bg:light-dark(#F8F5F0,#170D0B); --card:light-dark(#FFFFFF,#241613);
+  --ink:light-dark(#222222,#F3ECE4); --soft:light-dark(#62584F,#BFB2A5);
+  --line:light-dark(#ECE3D7,#3D2924);
+  --navh:4.6rem; --radius:1.4rem;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{font-size:clamp(15px, 0.95vw + 11.5px, 30px);height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);
+  font-family:Barlow,'Noto Sans KR',system-ui,sans-serif;font-size:1rem;line-height:1.5;overflow-x:clip;
+  -webkit-user-select:none;user-select:none}
+html[lang=ko] body{font-family:'Noto Sans KR',Barlow,system-ui,sans-serif}
+h1,h2,h3,.disp{font-family:'Gilda Display','Noto Sans KR',Georgia,serif;font-weight:400!important;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--arrow);outline-offset:3px}
+svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{max-width:1080px;margin:0 auto;min-height:100vh;min-height:100dvh;position:relative;
+  padding-bottom:calc(var(--navh) + env(safe-area-inset-bottom) + 1rem)}
+
+/* ---------- barra superior ---------- */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.7rem;
+  padding:calc(.7rem + env(safe-area-inset-top)) max(1.1rem,env(safe-area-inset-right)) .7rem max(1.1rem,env(safe-area-inset-left));
+  background:var(--night);color:#fff}
+.brand{display:flex;align-items:center;gap:.55rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.01em}
+.brand .logo{width:2.2rem;height:2.2rem;border-radius:.7rem;background:var(--arrow);display:grid;place-items:center;color:var(--night);overflow:hidden}
+.brand .logo.img{width:auto;height:2.7rem;background:none;border-radius:0}
+.brand .logo img{height:2.7rem;width:auto;max-width:9rem;object-fit:contain;display:block}
+.top .sp{flex:1}
+.clock{font-family:'Barlow Condensed',sans-serif;font-weight:500;font-size:.9rem;opacity:.85;font-variant-numeric:tabular-nums}
+.langbtn{display:flex;align-items:center;gap:.4rem;min-height:2.6rem;padding:0 .9rem;border-radius:99px;background:rgba(255,255,255,.12);font-weight:600;font-size:.9rem}
+.draft{background:repeating-linear-gradient(135deg,#EBD9BC 0 14px,#E2CCA8 14px 28px);color:#3B2410;font-size:.8rem;font-weight:600;text-align:center;padding:.35rem 1rem}
+
+/* ---------- inicio ---------- */
+.hero{position:relative;color:#fff;padding:2rem 1.2rem 5.4rem;overflow:hidden;
+  background:linear-gradient(180deg,rgba(45,5,5,.45),rgba(45,5,5,.88) 78%),url(media/hero.jpg) center 60%/cover,var(--night)}
+.hero svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{position:relative;max-width:40rem}
+.hero .shell{position:absolute;right:1.1rem;top:1.4rem;width:3.4rem;opacity:.95}
+.hero .hi{font-size:1rem;font-weight:600;color:var(--gold-lt);margin-bottom:.4rem;letter-spacing:.02em}
+.hero h1{font-size:clamp(2.3rem,7.5vw,4rem)}
+.hero p{margin:.7rem 0 0;font-size:1.08rem;opacity:.92;max-width:30rem}
+.wrap{padding:0 1.1rem}
+.dist{position:relative;z-index:2;margin:-3.8rem 0 1rem;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;
+  width:100%;text-align:left;background:var(--card);color:var(--ink);border-radius:var(--radius);padding:1.1rem 1.2rem;
+  border-top:.3rem solid var(--arrow);box-shadow:0 .9rem 2rem -1rem rgba(60,10,10,.45)}
+.dist .km{color:light-dark(var(--wine),var(--gold-lt));font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(2.2rem,7vw,3.6rem);line-height:1;white-space:nowrap}
+.dist .km small{font-size:.45em;font-weight:700;margin-left:.15em}
+.dist .lb{font-weight:700;font-size:1.02rem;line-height:1.25}
+.dist .lb .sub{display:block;font-weight:500;opacity:.85;font-size:.92rem;margin-top:.2rem}
+.dist .go{width:2.8rem;height:2.8rem;border-radius:50%;background:var(--wine);color:var(--gold-lt);display:grid;place-items:center}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+.card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:1.2rem;min-height:9.2rem;padding:1.05rem;border-radius:var(--radius);
+  color:#fff;text-align:left;overflow:hidden;transition:transform .15s;background-color:var(--c);
+  background-image:linear-gradient(175deg,color-mix(in srgb,var(--c) 30%,transparent) 0%,color-mix(in srgb,var(--c) 96%,transparent) 64%),var(--img,none);
+  background-size:cover;background-position:center}
+.card:active{transform:scale(.97)}
+.card .ic{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.card h2,.card p{text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.card .ic{width:2.8rem;height:2.8rem;border-radius:.9rem;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center}
+.card h2{font-size:1.3rem}
+.card p{margin:.3rem 0 0;font-size:.88rem;opacity:.92;line-height:1.3}
+.card.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:auto}
+.card.wide .body{flex:1}
+.card.ast{background:linear-gradient(110deg,rgba(74,8,8,.97),rgba(105,11,11,.9) 55%,rgba(105,11,11,.6)),url(media/asistente.jpg) center/cover;padding:1.2rem;border:1px solid rgba(170,132,83,.6)}
+.card.ast h2{font-size:1.55rem}
+.orb{--lvl:0;position:relative;width:4.6rem;height:4.6rem;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 35%,#9A2222,#690B0B 55%,#3A0505);border:.18rem solid var(--arrow);
+  box-shadow:0 0 0 calc(.2rem + var(--lvl)*1.1rem) rgba(170,132,83,.32),0 .6rem 1.6rem rgba(0,0,0,.35);transition:box-shadow .08s}
+.orb img.face{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.orb img.lg{width:74%;height:auto;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.orb.listen{border-color:var(--gold-lt);box-shadow:0 0 0 .7rem rgba(226,195,145,.35),0 0 2.2rem rgba(226,195,145,.55);animation:pulse 1.4s ease-in-out infinite}
+.orb video{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;opacity:0;transition:opacity .3s}
+.orb video.on{opacity:1}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.mini{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
+.mini span{background:rgba(255,255,255,.18);border-radius:99px;padding:.3rem .75rem;font-size:.82rem;font-weight:600}
+.sec-title{font-size:.95rem;font-weight:700;color:var(--soft);margin:1.6rem 0 .7rem}
+
+/* ---------- secciones ---------- */
+.head{position:relative;color:#fff;padding:1.3rem 1.2rem 1.7rem;overflow:hidden;background-color:var(--c);
+  background-image:linear-gradient(180deg,color-mix(in srgb,var(--c) 45%,transparent),color-mix(in srgb,var(--c) 95%,transparent) 80%),var(--img,none);
+  background-size:cover;background-position:center}
+.head h1,.head p{text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.head .back{display:inline-flex;align-items:center;gap:.3rem;min-height:2.75rem;padding:0 .9rem 0 .5rem;margin-bottom:.8rem;border-radius:99px;background:rgba(0,0,0,.16);font-weight:600;font-size:.92rem}
+.head .row{display:flex;align-items:center;gap:.9rem}
+.head .ic{width:3.3rem;height:3.3rem;border-radius:1rem;background:rgba(255,255,255,.22);display:grid;place-items:center}
+.head .ic svg{width:1.8rem;height:1.8rem}
+.head h1{font-size:clamp(1.9rem,5.5vw,2.8rem)}
+.head p{margin:.6rem 0 0;opacity:.92;max-width:34rem}
+.list{display:grid;gap:.75rem;padding:1.1rem}
+.item{background:var(--card);border:1px solid var(--line);border-radius:1.15rem;padding:1rem 1.05rem;display:grid;grid-template-columns:auto 1fr;gap:.85rem;align-items:start}
+.item .ic{width:2.6rem;height:2.6rem;border-radius:.8rem;display:grid;place-items:center;color:#fff;background:var(--c)}
+.item h3{font-family:Barlow,'Noto Sans KR',sans-serif!important;font-weight:700!important;font-size:1.06rem;font-weight:700;line-height:1.25}
+.item .thumb{display:block;width:100%;max-width:26rem;aspect-ratio:2/1;object-fit:cover;border-radius:.8rem;margin-top:.7rem}
+.item p{margin:.3rem 0 0;color:var(--soft);font-size:.96rem}
+.item .meta{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin-top:.55rem;font-size:.88rem;color:var(--ink);font-weight:500}
+.item .meta span{display:inline-flex;align-items:center;gap:.3rem}
+.item .meta svg{width:1.05em;height:1.05em;color:var(--soft)}
+.item a.maps{display:inline-flex;align-items:center;gap:.35rem;margin-top:.7rem;min-height:2.6rem;padding:0 1rem;border-radius:99px;background:var(--c);color:#fff;text-decoration:none;font-weight:600;font-size:.9rem}
+.chip{display:inline-block;margin-left:.4rem;vertical-align:.1em;font-family:Barlow,sans-serif;font-size:.7rem;font-weight:700;padding:.12rem .5rem;border-radius:99px;background:#EBD9BC;color:#4A2A0E;white-space:nowrap}
+.menu{background:var(--card);border:1px solid var(--line);border-radius:1.15rem;overflow:hidden}
+.menu .mi{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:baseline;padding:.95rem 1.1rem;border-top:1px dashed var(--line)}
+.menu .mi:first-child{border-top:0}
+.menu .mi b{font-weight:600}
+.menu .pr{font-family:'Barlow Condensed',sans-serif;font-weight:700;white-space:nowrap;color:var(--c)}
+.gal{display:flex;gap:.6rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.3rem;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 72%;max-width:22rem;margin:0;scroll-snap-align:start;border-radius:1rem;overflow:hidden;position:relative;aspect-ratio:3/2;background:var(--line)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.4rem .8rem .55rem;color:#fff;font-weight:600;font-size:.9rem;background:linear-gradient(transparent,rgba(30,4,4,.8))}
+.note{font-size:.9rem;color:var(--soft);padding:0 .2rem}
+.steps{counter-reset:s;display:grid;gap:.6rem;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.2rem 1fr;gap:.7rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:.75rem .9rem}
+.steps li::before{content:counter(s);width:2.2rem;height:2.2rem;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-family:'Barlow Condensed',sans-serif;font-weight:700}
+
+/* ---------- camino ---------- */
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:1.15rem;padding:.9rem;text-align:center}
+.fig.main{background:var(--arrow);color:var(--arrow-ink);border:0}
+.fig .n{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(1.5rem,5vw,2.6rem);line-height:1.05;white-space:nowrap}
+.fig .n small{font-size:.5em}
+.fig .h{font-weight:700;margin-top:.25rem;white-space:nowrap}
+.fig .l{font-size:.84rem;opacity:.8;margin-top:.2rem;line-height:1.25}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:1.15rem;padding:1rem 1.1rem}
+.stage .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .8rem}
+.stage h3{font-size:1.08rem;font-weight:700}
+.stage .km{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:light-dark(var(--wine),var(--gold-lt));white-space:nowrap}
+.diff{font-size:.78rem;font-weight:700;padding:.15rem .6rem;border-radius:99px;background:#DDF7EC;color:#0D6B4C}
+.diff.m{background:#FFEFC2;color:#7A5200}
+.stage p{margin:.45rem 0 0;color:var(--soft);font-size:.95rem}
+.prof{background:var(--card);border:1px solid var(--line);border-radius:1.15rem;padding:.9rem .6rem .5rem}
+.prof svg{display:block;width:100%;height:auto}
+.prof .cap{font-size:.8rem;color:var(--soft);padding:.2rem .5rem}
+
+/* ---------- asistente ---------- */
+.ast-stage{background:linear-gradient(180deg,rgba(58,5,5,.9),rgba(105,11,11,.94)),url(media/asistente.jpg) center/cover,var(--night);color:#fff;padding:1.4rem 1.1rem 1.2rem;text-align:center;position:relative;overflow:hidden}
+.ast-stage .orb{width:clamp(7rem,30vw,13rem);height:clamp(7rem,30vw,13rem);margin:.6rem auto 1rem}
+.ast-stage .name{font-family:'Gilda Display',serif;font-size:1.7rem}
+.ast-stage .role{color:var(--gold-lt);font-size:.9rem;font-weight:600;margin-top:.1rem}
+.bubble{margin:1rem auto 0;max-width:40rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:1.2rem;padding:1rem 1.1rem;text-align:left;font-size:1.05rem;min-height:3.4rem;-webkit-user-select:text;user-select:text}
+.bubble.user{background:rgba(170,132,83,.25);border-color:rgba(226,195,145,.45)}
+.bubble .open{display:inline-flex;align-items:center;gap:.35rem;margin-top:.7rem;min-height:2.6rem;padding:0 1rem;border-radius:99px;background:var(--arrow);color:#fff;font-weight:700;font-size:.92rem}
+.ask{display:flex;gap:.6rem;align-items:center;padding:1rem 1.1rem .4rem}
+.ask input{flex:1;height:3.4rem;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 1.2rem;font:inherit;font-size:max(16px,1rem);-webkit-user-select:text;user-select:text}
+.round{width:3.4rem;height:3.4rem;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--card);border:2px solid var(--line)}
+.round.mic{width:4.2rem;height:4.2rem;background:var(--wine);color:#fff;border:0;box-shadow:0 .5rem 1.2rem -.4rem rgba(105,11,11,.7)}
+.round.mic.on{background:var(--arrow);animation:pulse 1.2s infinite}
+.round.mic svg{width:1.8rem;height:1.8rem}
+.status{text-align:center;font-size:.88rem;color:var(--soft);min-height:1.4em;padding:0 1rem}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;padding:.6rem 1.1rem 1rem}
+.quick button{background:var(--card);border:1px solid var(--line);border-left:.35rem solid var(--q);border-radius:1rem;padding:.8rem .9rem;text-align:left;font-weight:600;font-size:.95rem;line-height:1.25;min-height:3.6rem}
+.mute{position:absolute;top:1rem;right:1rem;min-height:2.6rem;padding:0 .9rem;border-radius:99px;background:rgba(255,255,255,.12);display:flex;align-items:center;gap:.4rem;font-size:.85rem;font-weight:600}
+
+/* teclado en pantalla (solo tótem) */
+.kb{display:none;padding:.6rem;background:light-dark(#E9E1D5,#2A1915);border-radius:1.2rem;margin:0 1.1rem 1rem}
+.kb.on{display:block}
+.kb .r{display:flex;gap:.4rem;margin-bottom:.4rem;justify-content:center}
+.kb button{flex:1;max-width:5.2rem;height:3.6rem;border-radius:.7rem;background:var(--card);font-size:1.25rem;font-weight:600;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.kb button.w{max-width:none;flex:2}.kb button.sp{flex:6;max-width:none}
+.kb button.ok{background:var(--wine);color:#fff;flex:2;max-width:none}
+.kb button:active{transform:translateY(2px);box-shadow:none}
+
+/* ---------- navegación inferior ---------- */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);
+  padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.nav .in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:var(--navh)}
+.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;font-size:.74rem;font-weight:600;color:var(--soft)}
+.nav button.on{color:var(--ink)}
+.nav button.on svg{color:light-dark(var(--wine),var(--gold-lt))}
+.nav .mid span.b svg{width:1.6rem;height:1.6rem}
+.nav .mid span.b{width:3.6rem;height:3.6rem;margin-top:-1.6rem;border-radius:50%;display:grid;place-items:center;background:var(--wine);color:#fff;box-shadow:0 .5rem 1rem -.3rem rgba(105,11,11,.7);border:.25rem solid var(--card);outline:2px solid var(--arrow);outline-offset:-.4rem}
+
+/* ---------- hojas y capas ---------- */
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(10,15,35,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .pane{width:100%;max-width:1080px;background:var(--card);border-radius:1.6rem 1.6rem 0 0;padding:1.3rem 1.1rem calc(1.3rem + env(safe-area-inset-bottom))}
+.sheet h2{font-size:1.3rem;margin-bottom:1rem}
+.langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.langs button{min-height:3.6rem;border-radius:1rem;border:2px solid var(--line);font-weight:700;font-size:1.05rem;display:flex;align-items:center;justify-content:space-between;padding:0 1.1rem}
+.langs button.on{border-color:var(--wine);background:light-dark(#F5ECE0,#3A1C17)}
+.attract{position:fixed;inset:0;z-index:60;background:linear-gradient(180deg,rgba(45,5,5,.55),rgba(45,5,5,.92)),url(media/hero.jpg) center/cover,var(--night);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}
+.attract.on{display:flex}
+.attract svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.attract .w{position:relative}
+.attract .logo{width:min(70vw,30rem);margin:0 auto 2.5rem;display:block}
+.attract .hello{font-family:'Gilda Display','Noto Sans KR',serif;font-size:clamp(2.6rem,9vw,5.5rem);min-height:1.2em}
+.attract .tap{margin-top:1.6rem;display:inline-flex;align-items:center;gap:.6rem;background:var(--arrow);color:#fff;font-weight:700;font-size:1.3rem;padding:1rem 2rem;border-radius:99px;animation:pulse 1.8s infinite}
+.attract .km{margin-top:2.5rem;opacity:.85;font-size:1.1rem}
+.toast{position:fixed;left:50%;bottom:calc(var(--navh) + 1.2rem + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;background:var(--night);color:#fff;padding:.8rem 1.2rem;border-radius:1rem;font-weight:600;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.on{opacity:1}
+.view{animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+/* ---------- INICIO A PANTALLA COMPLETA: todo de un vistazo, sin desplazar ----------
+   La portada ocupa exactamente el alto de la pantalla (tótem 27", tablet o móvil).
+   Las tarjetas reparten el espacio que queda; si son bajitas, esconden el subtítulo. */
+.app.fit{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;
+  padding-bottom:calc(var(--navh) + env(safe-area-inset-bottom))}
+.app.fit > main{flex:1;min-height:0;display:flex}
+.app.fit .view{flex:1;min-height:0;display:flex;flex-direction:column}
+.app.fit .hero{flex:none;padding:clamp(.8rem,2.2vh,2.4rem) 1.2rem clamp(3.4rem,6.5vh,6.4rem)}
+.app.fit .hero h1{font-size:clamp(1.8rem,min(7.5vw,5.2vh),4.4rem)}
+.app.fit .hero .hi{margin-bottom:.2rem}
+.app.fit .hero p{margin-top:.4rem}
+.app.fit .hero .shell{top:auto;bottom:clamp(3.8rem,7vh,7rem);width:clamp(2.4rem,5vh,4.4rem)}
+.wrap.homebody{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(.5rem,1.1vh,1rem);padding-bottom:clamp(1rem,1.8vh,1.6rem)}
+.app.fit .dist{margin:calc(-1 * clamp(2.8rem,5.4vh,5.4rem)) 0 0;padding:clamp(.6rem,1.4vh,1.2rem) 1.1rem;flex:none}
+.app.fit .dist .km{font-size:clamp(1.9rem,min(7vw,4.6vh),3.8rem)}
+.app.fit .card.ast{flex:none;min-height:0;padding:clamp(.7rem,1.6vh,1.5rem) 1.1rem;gap:1rem}
+.app.fit .card.ast .orb{width:clamp(3.6rem,8.5vh,8rem);height:clamp(3.6rem,8.5vh,8rem)}
+.app.fit .card.ast h2{font-size:clamp(1.25rem,min(5vw,3vh),2.1rem)}
+.homegrid{flex:1;min-height:0;grid-auto-rows:minmax(0,1fr);gap:clamp(.5rem,1.1vh,1rem)}
+.homegrid .card{min-height:0;height:100%;padding:clamp(.6rem,1.4vh,1.2rem);gap:.4rem;container-type:size}
+.homegrid .card h2{font-size:clamp(1.05rem,min(4.6vw,2.6vh),2rem)}
+.homegrid .card .ic{width:clamp(2rem,4.6vh,3.4rem);height:clamp(2rem,4.6vh,3.4rem)}
+.homegrid .card.wide{flex-direction:row;align-items:center}
+@container (max-height:118px){ .homegrid .card p{display:none} }
+@container (max-height:78px){ .homegrid .card:not(.wide) .ic{display:none} }
+@media (max-height:880px){ .app.fit .hero p{display:none} }
+@media (max-width:599px){ .app.fit .card.ast .mini{display:none} .app.fit .card.ast .ic{display:none} }
+@media (min-width:760px){ .grid.homegrid{grid-template-columns:repeat(4,minmax(0,1fr))} .homegrid .card h2{font-size:clamp(1rem,min(3.5vw,2.4vh),2rem);overflow-wrap:anywhere;hyphens:auto} }
+.langcard{background-image:radial-gradient(circle at 85% 15%,rgba(170,132,83,.45),transparent 60%)!important}
+@media (max-height:760px){ .app.fit .card.ast .mini{display:none} }
+@media (max-height:620px){ .app.fit .card.ast p{display:none} .app.fit .hero .hi{display:none} }
+@media (min-width:900px) and (min-height:1500px){ .app.fit .card.ast .orb{width:9rem;height:9rem} }
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:380px){.big3{grid-template-columns:1fr}.quick{grid-template-columns:1fr}}
+/* tótem 27" vertical: más grande y ocupando toda la altura */
+@media (min-width:900px) and (min-height:1500px){
+  html{font-size:25px}
+  .hero{padding:2.4rem 1.6rem 6.4rem}.hero h1{font-size:4rem}
+  .wrap{padding:0 1.4rem}.grid{gap:1rem}
+  .card{min-height:12.5rem}.card.ast{padding:1.5rem}.card.ast .orb{width:7rem;height:7rem}
+  .list{padding:1.4rem}
+}
+@media (min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.card{min-height:11rem}.quick{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><span class="logo" id="logo"></span><span id="brandName">Vía Láctea</span></div>
+    <div class="sp"></div>
+    <div class="clock" id="clock"></div>
+    <button class="langbtn" id="langBtn" aria-label="Idioma"><span id="langIco"></span><span id="langCode">ES</span></button>
+  </header>
+  <div class="draft" id="draft" hidden></div>
+  <main id="view"></main>
+</div>
+
+<nav class="nav" aria-label="Navegación">
+  <div class="in" id="nav"></div>
+</nav>
+
+<div class="sheet" id="langSheet" role="dialog" aria-modal="true">
+  <div class="pane"><h2 id="langTitle"></h2><div class="langs" id="langs"></div></div>
+</div>
+
+<div class="attract" id="attract">
+  <div class="w">
+    <img class="logo" src="media/logo-blanco.png" alt="Albergue Vía Láctea">
+    <div class="hello" id="attractHello">¡Buen Camino!</div>
+    <div class="tap" id="attractTap"></div>
+    <div class="km" id="attractKm"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* =====================================================================
+   1 · CONFIGURACIÓN — todo lo del cliente se toca aquí
+   ===================================================================== */
+const CONFIG = {
+  draft: true,                 // true: muestra la franja de borrador y marca lo pendiente. false: oculta lo pendiente.
+  kiosk: 'auto',               // true | false | 'auto' (auto = tótem si la URL lleva ?kiosk=1)
+  defaultLang: 'es',
+  langs: ['es','gl','en','de','fr','it','ko'],
+  idleSeconds: 90,             // tótem: sin tocar, vuelve al inicio y al idioma por defecto
+  attractSeconds: 60,          // tótem: después, pantalla de reclamo
+  pace: 4,                     // km/h para pasar kilómetros a horas de marcha
+  assistantName: '',          // vacío = «Asistente» en cada idioma; o pon un nombre propio
+  voice: {
+    endpoint: 'tts.php',       // proxy de voz neuronal. '' = solo voz del navegador
+    rate: 1,
+    browserLang: {es:'es-ES', gl:'gl-ES', en:'en-GB', de:'de-DE', fr:'fr-FR', it:'it-IT', ko:'ko-KR'},
+    browserFallback: {gl:'es-ES'}   // si el navegador no tiene voz gallega, usa esta
+  },
+  ai: { endpoint: '', apiKey: '' },   // opcional: el mismo motor IA del tótem de IBP
+  avatar: { mode: 'video', poster: 'media/asistente-cara.jpg', idleVideo: 'media/asistente-reposo.mp4', talkVideo: 'media/asistente-habla.mp4' }, // 'video' | 'logo'
+  theme: { night:'#4A0808', wine:'#690B0B', arrow:'#AA8453', logo:'media/logo-blanco.png', logoDark:'media/logo-granate.png', shell:'media/concha.png' },
+  brandName: 'Vía Láctea'
+};
+
+/* =====================================================================
+   2 · DATOS — p:true = pendiente de confirmar por el albergue
+   ===================================================================== */
+const M = (es,gl,en,de,fr,it,ko) => ({es,gl,en,de,fr,it,ko});
+
+const DATA = {
+  hostel: {
+    address: 'Rúa Xosé Neira Vilas, 26 · 15810 Arzúa (A Coruña)',
+    phones: ['+34 981 500 581', '+34 651 079 999'],
+    whatsapp: '+34 651 079 999',
+    social: 'Instagram @alberguevialactea · Facebook AlbergueViaLactea',
+    email: 'info@alberguevialactea.com',
+    maps: 'https://maps.google.com/?q=42.925438,-8.164147',
+    checkin: null, checkout: null, quiet: null,          // '12:00', '08:00', '22:00'
+    laundry: { wash: null, dry: null },                   // '3 €', '2 €'
+    wifi: { ssid: null, pass: null },
+    bag: { time: null, place: M('recepción','recepción','reception','der Rezeption','l\'accueil','reception','리셉션') }
+  },
+  breakfast: {
+    hours: null,                                          // '6:30 – 10:00'
+    items: [
+      {n:M('Café solo o con leche','Café só ou con leite','Coffee, black or white','Kaffee, schwarz oder mit Milch','Café noir ou au lait','Caffè o caffellatte','커피 (블랙 또는 라떼)'), price:null},
+      {n:M('Infusión o té','Infusión ou té','Tea or herbal tea','Tee oder Kräutertee','Thé ou infusion','Tè o tisana','차 · 허브차'), price:null},
+      {n:M('Zumo de naranja natural','Zume de laranxa natural','Fresh orange juice','Frisch gepresster Orangensaft','Jus d\'orange pressé','Spremuta d\'arancia','생오렌지 주스'), price:null},
+      {n:M('Tostadas con tomate y aceite, o mantequilla y mermelada','Torradas con tomate e aceite, ou manteiga e marmelada','Toast with tomato and olive oil, or butter and jam','Toast mit Tomate und Olivenöl oder Butter und Marmelade','Tartines tomate et huile d\'olive, ou beurre et confiture','Pane tostato con pomodoro e olio, o burro e marmellata','토마토·올리브유 또는 버터·잼 토스트'), price:null},
+      {n:M('Bollería','Bollaría','Pastries','Gebäck','Viennoiseries','Brioche e dolci','페이스트리'), price:null},
+      {n:M('Desayuno peregrino: café, zumo y tostadas','Almorzo peregrino: café, zume e torradas','Pilgrim breakfast: coffee, juice and toast','Pilgerfrühstück: Kaffee, Saft und Toast','Petit-déjeuner du pèlerin : café, jus et tartines','Colazione del pellegrino: caffè, succo e toast','순례자 아침: 커피, 주스, 토스트'), price:null}
+    ]
+  },
+  massage: {
+    machines: [
+      {id:'chair', icon:'chair', p:true, price:null, minutes:null,
+       n:M('Sillón de masaje','Cadeira de masaxe','Massage chair','Massagesessel','Fauteuil de massage','Poltrona massaggiante','마사지 의자'),
+       d:M('Espalda, cuello, hombros y piernas. Para soltar la carga de la mochila después de la etapa.','Costas, pescozo, ombreiros e pernas. Para soltar a carga da mochila despois da etapa.','Back, neck, shoulders and legs. Eases the load of the backpack after the stage.','Rücken, Nacken, Schultern und Beine. Löst die Last des Rucksacks nach der Etappe.','Dos, nuque, épaules et jambes. Pour relâcher le poids du sac après l\'étape.','Schiena, collo, spalle e gambe. Per sciogliere il peso dello zaino dopo la tappa.','등, 목, 어깨, 다리. 하루 걷고 난 뒤 배낭의 피로를 풀어 줍니다.')},
+      {id:'feet', icon:'foot', p:true, price:null, minutes:null,
+       n:M('Masajeador de pies y piernas','Masaxeador de pés e pernas','Foot and calf massager','Fuß- und Wadenmassagegerät','Masseur pieds et mollets','Massaggiatore piedi e polpacci','발·종아리 마사지기'),
+       d:M('Presión y calor suave en plantas, tobillos y gemelos cargados.','Presión e calor suave en plantas, nocelos e xemelgos cargados.','Pressure and gentle heat for soles, ankles and tired calves.','Druck und sanfte Wärme für Fußsohlen, Knöchel und müde Waden.','Pression et chaleur douce pour la plante des pieds, les chevilles et les mollets.','Pressione e calore leggero per piante, caviglie e polpacci stanchi.','발바닥, 발목, 뭉친 종아리를 압박과 따뜻한 열로 풀어 줍니다.')}
+    ],
+    steps: [
+      M('Siéntate bien atrás y, para los pies, descálzate.','Séntate ben atrás e, para os pés, descálzate.','Sit right back; for the foot massager, take your shoes off.','Setz dich ganz nach hinten; für die Füße Schuhe ausziehen.','Asseyez-vous bien au fond ; pour les pieds, retirez vos chaussures.','Siediti bene in fondo; per i piedi, togli le scarpe.','깊숙이 앉으세요. 발 마사지는 신발을 벗고 이용하세요.'),
+      M('Paga en la máquina con monedas.','Paga na máquina con moedas.','Pay at the machine with coins.','Mit Münzen am Gerät bezahlen.','Payez à la machine avec des pièces.','Paga alla macchina con monete.','기계에 동전을 넣어 결제하세요.'),
+      M('Elige el programa. Para parar en cualquier momento, pulsa Stop.','Escolle o programa. Para parar en calquera momento, preme Stop.','Choose a programme. Press Stop to end at any time.','Programm wählen. Mit Stop jederzeit beenden.','Choisissez le programme. Appuyez sur Stop pour arrêter à tout moment.','Scegli il programma. Premi Stop per fermarla quando vuoi.','프로그램을 고르세요. 언제든 Stop을 누르면 멈춥니다.')
+    ],
+    caution: M('No se recomienda con lesiones recientes, embarazo o marcapasos.','Non se recomenda con lesións recentes, embarazo ou marcapasos.','Not recommended with recent injuries, pregnancy or a pacemaker.','Nicht empfohlen bei frischen Verletzungen, Schwangerschaft oder Herzschrittmacher.','Déconseillé en cas de blessure récente, de grossesse ou de stimulateur cardiaque.','Sconsigliato con lesioni recenti, gravidanza o pacemaker.','최근 부상, 임신 중이거나 심박조율기가 있으면 권장하지 않습니다.')
+  },
+  camino: {
+    confirmed: false,          // pon true cuando el albergue confirme las distancias
+    cathedral: 39,             // km desde el albergue hasta la Praza do Obradoiro
+    city: 36,                  // km hasta la entrada de Santiago (San Lázaro)
+    gozo: 34,                  // km hasta Monte do Gozo
+    stages: [
+      {from:'Arzúa', to:'O Pedrouzo', km:19.3, diff:'b',
+       d:M('Pistas entre aldeas, prados y bosques de eucalipto, con subidas y bajadas suaves. Hay bares de sobra; Salceda queda a mitad de etapa.','Pistas entre aldeas, prados e bosques de eucalipto, con subidas e baixadas suaves. Hai bares dabondo; Salceda queda a metade de etapa.','Tracks between hamlets, meadows and eucalyptus woods, with gentle ups and downs. Plenty of bars; Salceda is halfway.','Wege zwischen Weilern, Wiesen und Eukalyptuswäldern, sanft auf und ab. Viele Bars; Salceda liegt auf halber Strecke.','Chemins entre hameaux, prés et bois d\'eucalyptus, montées et descentes douces. Beaucoup de bars ; Salceda est à mi-étape.','Sterrati tra borghi, prati e boschi di eucalipto, saliscendi dolci. Bar ovunque; Salceda è a metà tappa.','마을과 초원, 유칼립투스 숲 사이 완만한 오르막 내리막 길. 바가 많고, 살세다가 중간 지점입니다.')},
+      {from:'O Pedrouzo', to:'Santiago', km:19.6, diff:'m',
+       d:M('Bordea el aeropuerto, pasa por Lavacolla y sube a Monte do Gozo, desde donde se ven las torres de la catedral. El final es urbano hasta el Obradoiro.','Bordea o aeroporto, pasa por Lavacolla e sobe ao Monte do Gozo, desde onde se ven as torres da catedral. O final é urbano ata o Obradoiro.','Skirts the airport, passes Lavacolla and climbs Monte do Gozo, where you first see the cathedral towers. The last part is urban, to the Obradoiro.','Am Flughafen vorbei durch Lavacolla hinauf zum Monte do Gozo mit erstem Blick auf die Kathedrale. Der Schluss führt durch die Stadt zum Obradoiro.','Longe l\'aéroport, passe par Lavacolla et monte au Monte do Gozo, d\'où l\'on voit les tours de la cathédrale. Fin urbaine jusqu\'à l\'Obradoiro.','Costeggia l\'aeroporto, passa per Lavacolla e sale al Monte do Gozo, da dove si vedono le torri della cattedrale. Finale urbano fino all\'Obradoiro.','공항 옆 라바코야를 지나 몬테 도 고소에 오르면 대성당 탑이 보입니다. 마지막은 도심을 지나 오브라도이로 광장까지.')}
+    ],
+    // perfil orientativo [km, metros]
+    profile: [[0,390],[3,365],[6.5,340],[11,375],[15,360],[16.5,335],[19.3,290],[22,265],[25,300],[28,335],[29.5,300],[32,345],[34,370],[36,290],[39,260]],
+    marks: [[0,'Arzúa'],[11,'Salceda'],[19.3,'O Pedrouzo'],[29.5,'Lavacolla'],[34,'Monte do Gozo'],[39,'Santiago']]
+  },
+  arzua: [
+    {icon:'cheese', img:'media/queso.jpg', n:M('Queso Arzúa-Ulloa','Queixo Arzúa-Ulloa','Arzúa-Ulloa cheese','Arzúa-Ulloa-Käse','Fromage Arzúa-Ulloa','Formaggio Arzúa-Ulloa','아르수아-우요아 치즈'),
+     d:M('Arzúa es la tierra del queso: da nombre a la Denominación de Origen Protegida Arzúa-Ulloa, de 1995. Queso de leche de vaca gallega, blando y cremoso. Pruébalo con membrillo.','Arzúa é a terra do queixo: dálle nome á Denominación de Orixe Protexida Arzúa-Ulloa, de 1995. Queixo de leite de vaca galega, brando e cremoso. Próbao con marmelo.','Arzúa is cheese country: it gives its name to the Arzúa-Ulloa Protected Designation of Origin, created in 1995. A soft, creamy cheese from Galician cow\'s milk. Try it with quince paste.','Arzúa ist das Land des Käses: Es gibt der geschützten Ursprungsbezeichnung Arzúa-Ulloa von 1995 ihren Namen. Weicher, cremiger Käse aus galicischer Kuhmilch. Probier ihn mit Quittenbrot.','Arzúa est la terre du fromage : elle donne son nom à l\'AOP Arzúa-Ulloa, créée en 1995. Fromage de vache galicienne, tendre et crémeux. À goûter avec de la pâte de coing.','Arzúa è la terra del formaggio: dà il nome alla DOP Arzúa-Ulloa, nata nel 1995. Formaggio di latte vaccino galiziano, morbido e cremoso. Provalo con la cotognata.','아르수아는 치즈의 고장입니다. 1995년 지정된 아르수아-우요아 원산지 보호 치즈의 이름이 여기서 왔어요. 갈리시아 소젖으로 만든 부드럽고 크리미한 치즈로, 마르멜로 잼과 함께 드셔 보세요.')},
+    {icon:'church', n:M('Capela da Madalena','Capela da Madalena','Capela da Madalena','Capela da Madalena','Capela da Madalena','Capela da Madalena','막달레나 경당'),
+     d:M('Antiguo convento agustino que acogía a los peregrinos. Hoy se usa para exposiciones y actos culturales.','Antigo convento agostiño que acollía aos peregrinos. Hoxe úsase para exposicións e actos culturais.','A former Augustinian convent that once sheltered pilgrims. Today it hosts exhibitions and cultural events.','Ehemaliges Augustinerkloster, das einst Pilger aufnahm. Heute für Ausstellungen und Kulturveranstaltungen genutzt.','Ancien couvent augustin qui accueillait les pèlerins. Il sert aujourd\'hui aux expositions et événements culturels.','Antico convento agostiniano che accoglieva i pellegrini. Oggi ospita mostre ed eventi culturali.','옛날 순례자를 맞던 아우구스티노회 수도원 터. 지금은 전시와 문화 행사에 쓰입니다.')},
+    {icon:'church', n:M('Igrexa de Santiago','Igrexa de Santiago','Church of Santiago','Kirche Santiago','Église Santiago','Chiesa di Santiago','산티아고 성당'),
+     d:M('La iglesia parroquial, en el centro de la villa y a pie de Camino.','A igrexa parroquial, no centro da vila e a pé de Camiño.','The parish church, in the town centre right on the Camino.','Die Pfarrkirche im Ortszentrum, direkt am Weg.','L\'église paroissiale, au centre du bourg, sur le Chemin.','La chiesa parrocchiale, nel centro del paese, sul Cammino.','마을 중심, 까미노 길가에 있는 본당 성당입니다.')},
+    {icon:'star', n:M('Festa do Queixo','Festa do Queixo','Cheese Festival','Käsefest','Fête du fromage','Festa del formaggio','치즈 축제'),
+     d:M('Fiesta de Interés Turístico a finales de febrero o principios de marzo: queserías, catas, música y miles de visitantes.','Festa de Interese Turístico a finais de febreiro ou comezos de marzo: queixarías, catas, música e milleiros de visitantes.','A festival of tourist interest in late February or early March: cheesemakers, tastings, music and thousands of visitors.','Fest von touristischem Interesse Ende Februar oder Anfang März: Käsereien, Verkostungen, Musik und Tausende Besucher.','Fête d\'intérêt touristique fin février ou début mars : fromageries, dégustations, musique et des milliers de visiteurs.','Festa di interesse turistico tra fine febbraio e inizio marzo: caseifici, degustazioni, musica e migliaia di visitatori.','2월 말이나 3월 초에 열리는 관광 축제. 치즈 공방, 시식, 음악, 수많은 방문객으로 붐빕니다.')},
+    {icon:'cheese', p:true, addr:'Rúa Feira Nova', hours:null,
+     n:M('Centro do Queixo e do Mel','Centro do Queixo e do Mel','Cheese and Honey Centre','Käse- und Honigzentrum','Centre du fromage et du miel','Centro del formaggio e del miele','치즈·꿀 홍보관'),
+     d:M('Centro de divulgación sobre el queso y la miel de la comarca.','Centro de divulgación sobre o queixo e o mel da comarca.','Visitor centre about the area\'s cheese and honey.','Informationszentrum über Käse und Honig der Gegend.','Centre d\'information sur le fromage et le miel de la région.','Centro divulgativo sul formaggio e il miele della zona.','이 지역 치즈와 꿀을 소개하는 홍보관입니다.')}
+  ],
+  food: [
+    {icon:'fork', n:'Casa Nené', addr:'Rúa Cima do Lugar, 1', hours:null, maps:'https://maps.google.com/?q=Casa+Nené+Arzúa',
+     d:M('Cocina gallega con producto local y buenos vinos de la zona. Sus croquetas tienen fama.','Cociña galega con produto local e bos viños da zona. As súas croquetas teñen sona.','Galician cooking with local produce and good local wines. Famous for its croquetas.','Galicische Küche mit regionalen Produkten und guten Weinen. Bekannt für seine Croquetas.','Cuisine galicienne aux produits locaux et bons vins de la région. Ses croquetas sont réputées.','Cucina galiziana con prodotti locali e buoni vini della zona. Famoso per le sue crocchette.','지역 식재료로 만드는 갈리시아 요리와 좋은 와인. 크로켓이 유명합니다.')},
+    {icon:'fork', p:true, n:'Plaza', addr:null, hours:null, maps:'',
+     d:M('Recomendado por el albergue. Dirección, horario y especialidades pendientes.','Recomendado polo albergue. Enderezo, horario e especialidades pendentes.','Recommended by the hostel. Address, opening hours and specialities to come.','Von der Herberge empfohlen. Adresse, Öffnungszeiten und Spezialitäten folgen.','Recommandé par l\'auberge. Adresse, horaires et spécialités à venir.','Consigliato dall\'ostello. Indirizzo, orari e specialità in arrivo.','알베르게 추천 식당. 주소와 영업시간은 곧 추가됩니다.')}
+  ],
+  services: [
+    {id:'sos', icon:'phone', addr:null, hours:'24 h',
+     n:M('Emergencias: 112','Emerxencias: 112','Emergencies: 112','Notruf: 112','Urgences : 112','Emergenze: 112','긴급 전화: 112'),
+     d:M('Gratuito, desde cualquier teléfono, en toda Europa.','Gratuíto, desde calquera teléfono, en toda Europa.','Free from any phone, anywhere in Europe.','Kostenlos von jedem Telefon, in ganz Europa.','Gratuit depuis n\'importe quel téléphone, partout en Europe.','Gratuito da qualsiasi telefono, in tutta Europa.','유럽 어디서나 모든 전화로 무료입니다.')},
+    {id:'pharmacy', icon:'pill', p:true, addr:null, hours:null, maps:'',
+     n:M('Farmacia','Farmacia','Pharmacy','Apotheke','Pharmacie','Farmacia','약국'), d:null},
+    {id:'health', icon:'heart', p:true, addr:null, hours:null, maps:'',
+     n:M('Centro de salud','Centro de saúde','Health centre','Gesundheitszentrum','Centre de santé','Centro medico','보건소'), d:null},
+    {id:'church', icon:'church', p:true, addr:null, hours:null, maps:'',
+     n:M('Iglesia y misa','Igrexa e misa','Church and Mass','Kirche und Messe','Église et messe','Chiesa e messa','성당 · 미사'),
+     d:M('Igrexa de Santiago, en el centro.','Igrexa de Santiago, no centro.','Church of Santiago, in the centre.','Kirche Santiago, im Zentrum.','Église Santiago, au centre.','Chiesa di Santiago, in centro.','중심가의 산티아고 성당.')},
+    {id:'atm', icon:'cash', p:true, addr:null, hours:null, maps:'',
+     n:M('Cajero automático','Caixeiro automático','Cash machine','Geldautomat','Distributeur','Bancomat','현금 인출기'), d:null},
+    {id:'shop', icon:'cart', p:true, addr:null, hours:null, maps:'',
+     n:M('Supermercado','Supermercado','Supermarket','Supermarkt','Supermarché','Supermercato','슈퍼마켓'), d:null},
+    {id:'bus', icon:'bus', p:true, addr:null, hours:null, maps:'',
+     n:M('Autobús a Santiago','Autobús a Santiago','Bus to Santiago','Bus nach Santiago','Bus pour Santiago','Autobus per Santiago','산티아고행 버스'), d:null}
+  ]
+};
+
+/* =====================================================================
+   3 · TEXTOS DE LA INTERFAZ
+   ===================================================================== */
+const LANG_NAMES = {es:'Español', gl:'Galego', en:'English', de:'Deutsch', fr:'Français', it:'Italiano', ko:'한국어'};
+const I18N = {
+  morning: M('Buenos días','Bos días','Good morning','Guten Morgen','Bonjour','Buongiorno','좋은 아침이에요'),
+  afternoon: M('Buenas tardes','Boas tardes','Good afternoon','Guten Tag','Bon après-midi','Buon pomeriggio','좋은 오후예요'),
+  evening: M('Buenas noches','Boas noites','Good evening','Guten Abend','Bonsoir','Buonasera','좋은 저녁이에요'),
+  hero: M('¡Buen Camino!','Bo Camiño!','Buen Camino!','Buen Camino!','Buen Camino !','Buen Camino!','부엔 까미노!'),
+  heroSub: M('Bienvenido al Albergue Vía Láctea. Ya estás en Arzúa, a dos etapas de Santiago.','Benvido ao Albergue Vía Láctea. Xa estás en Arzúa, a dúas etapas de Santiago.','Welcome to Albergue Vía Láctea. You\'re in Arzúa, two stages from Santiago.','Willkommen in der Herberge Vía Láctea. Du bist in Arzúa, zwei Etappen vor Santiago.','Bienvenue à l\'auberge Vía Láctea. Vous êtes à Arzúa, à deux étapes de Santiago.','Benvenuto all\'ostello Vía Láctea. Sei ad Arzúa, a due tappe da Santiago.','비아 락테아 알베르게에 오신 걸 환영해요. 이곳 아르수아에서 산티아고까지 두 구간 남았어요.'),
+  toCathedral: M('hasta la Catedral de Santiago','ata a Catedral de Santiago','to Santiago Cathedral','bis zur Kathedrale von Santiago','jusqu\'à la cathédrale de Saint-Jacques','fino alla Cattedrale di Santiago','산티아고 대성당까지'),
+  walking: M('a pie','a pé','on foot','zu Fuß','à pied','a piedi','도보'),
+  everything: M('Todo lo que necesitas','Todo o que precisas','Everything you need','Alles, was du brauchst','Tout ce qu\'il vous faut','Tutto quello che ti serve','필요한 모든 것'),
+  askLua: M('Pregunta a la asistente','Pregúntalle á asistente','Ask the assistant','Frag die Assistentin','Demandez à l\'assistante','Chiedi all\'assistente','도우미에게 물어보세요'),
+  askLuaSub: M('Habla o escribe en tu idioma. Te respondo al momento.','Fala ou escribe no teu idioma. Respóndoche ao momento.','Speak or type in your language. I\'ll answer right away.','Sprich oder schreib in deiner Sprache. Ich antworte sofort.','Parlez ou écrivez dans votre langue. Je réponds tout de suite.','Parla o scrivi nella tua lingua. Ti rispondo subito.','말하거나 입력하세요. 바로 답해 드릴게요.'),
+  home: M('Inicio','Inicio','Home','Start','Accueil','Home','홈'),
+  language: M('Idioma','Idioma','Language','Sprache','Langue','Lingua','언어'),
+  chooseLang: M('Elige tu idioma','Escolle o teu idioma','Choose your language','Wähle deine Sprache','Choisissez votre langue','Scegli la lingua','언어를 선택하세요'),
+  back: M('Volver','Volver','Back','Zurück','Retour','Indietro','뒤로'),
+  pending: M('Pendiente','Pendente','Pending','Folgt','À venir','In arrivo','준비 중'),
+  draftBanner: M('Borrador: los datos marcados como «Pendiente» faltan por confirmar con el albergue.','Borrador: os datos marcados como «Pendente» están por confirmar co albergue.','Draft: items marked “Pending” are still to be confirmed by the hostel.','Entwurf: Mit „Folgt“ markierte Angaben muss die Herberge noch bestätigen.','Brouillon : les éléments « À venir » doivent encore être confirmés.','Bozza: i dati «In arrivo» devono ancora essere confermati.','초안: "준비 중" 항목은 알베르게 확인이 필요합니다.'),
+  directions: M('Cómo llegar','Como chegar','Directions','Route','Itinéraire','Indicazioni','길 찾기'),
+  hours: M('Horario','Horario','Opening hours','Öffnungszeiten','Horaires','Orari','영업시간'),
+  ask: M('Pregunta en recepción.','Pregunta na recepción.','Ask at reception.','Frag an der Rezeption.','Demandez à l\'accueil.','Chiedi alla reception.','리셉션에 문의하세요.'),
+  // secciones
+  s_albergue: M('El albergue','O albergue','The hostel','Die Herberge','L\'auberge','L\'ostello','알베르게'),
+  s_albergue_d: M('Horarios, wifi, lavandería, normas','Horarios, wifi, lavandaría, normas','Times, wifi, laundry, rules','Zeiten, WLAN, Wäsche, Regeln','Horaires, wifi, linge, règles','Orari, wifi, lavanderia, regole','시간, 와이파이, 세탁, 규칙'),
+  s_asistente: M('Asistente','Asistente','Assistant','Assistentin','Assistante','Assistente','도우미'),
+  s_desayunos: M('Desayunos','Almorzos','Breakfast','Frühstück','Petit-déjeuner','Colazione','아침 식사'),
+  s_desayunos_d: M('Carta y precios','Carta e prezos','Menu and prices','Karte und Preise','Carte et prix','Menù e prezzi','메뉴와 가격'),
+  s_masajes: M('Masaje','Masaxe','Massage','Massage','Massage','Massaggio','마사지'),
+  s_masajes_d: M('Máquinas, precios y uso','Máquinas, prezos e uso','Machines, prices, how to','Geräte, Preise, Bedienung','Appareils, prix, mode d\'emploi','Macchine, prezzi, uso','기계, 가격, 이용법'),
+  s_camino: M('El Camino','O Camiño','The Camino','Der Weg','Le Chemin','Il Cammino','까미노'),
+  s_camino_d: M('Kilómetros, etapas y perfil','Quilómetros, etapas e perfil','Distance, stages, profile','Kilometer, Etappen, Profil','Distances, étapes, profil','Chilometri, tappe, profilo','거리, 구간, 고도'),
+  s_arzua: M('Qué ver en Arzúa','Que ver en Arzúa','Explore Arzúa','Arzúa entdecken','Découvrir Arzúa','Scoprire Arzúa','아르수아 둘러보기'),
+  s_arzua_d: M('Visitas y el queso','Visitas e o queixo','Sights and cheese','Sehenswertes und Käse','Visites et fromage','Visite e formaggio','명소와 치즈'),
+  s_comer: M('Dónde comer','Onde comer','Where to eat','Essen gehen','Où manger','Dove mangiare','식당'),
+  s_comer_d: M('Restaurantes y cafeterías','Restaurantes e cafetarías','Restaurants and cafés','Restaurants und Cafés','Restaurants et cafés','Ristoranti e caffè','레스토랑과 카페'),
+  s_servicios: M('Servicios prácticos','Servizos prácticos','Practical services','Praktisches','Services pratiques','Servizi utili','생활 편의'),
+  s_servicios_d: M('Farmacia, salud, iglesia, cajero, súper, bus','Farmacia, saúde, igrexa, caixeiro, súper, bus','Pharmacy, doctor, church, cash, shop, bus','Apotheke, Arzt, Kirche, Geld, Laden, Bus','Pharmacie, médecin, église, argent, courses, bus','Farmacia, medico, chiesa, bancomat, spesa, bus','약국, 병원, 성당, ATM, 마트, 버스'),
+  // albergue
+  a_about: M('Bienvenido','Benvido','Welcome','Willkommen','Bienvenue','Benvenuto','환영합니다'),
+  a_about_d: M('Albergue privado a 250 m del centro de Arzúa, donde se unen el Camino Francés y el Camino del Norte. Abierto todo el año, salvo en Navidad.','Albergue privado a 250 m do centro de Arzúa, onde se xuntan o Camiño Francés e o Camiño do Norte. Aberto todo o ano, agás no Nadal.','Private hostel 250 m from the centre of Arzúa, where the Camino Francés and the Camino del Norte meet. Open all year except Christmas.','Private Herberge 250 m vom Zentrum Arzúas, wo sich Camino Francés und Camino del Norte treffen. Ganzjährig geöffnet, außer an Weihnachten.','Auberge privée à 250 m du centre d\'Arzúa, là où se rejoignent le Camino Francés et le Chemin du Nord. Ouverte toute l\'année, sauf à Noël.','Ostello privato a 250 m dal centro di Arzúa, dove si uniscono il Cammino Francese e il Cammino del Nord. Aperto tutto l\'anno tranne a Natale.','아르수아 중심가에서 250m 떨어진 사설 알베르게로, 프랑스 길과 북쪽 길이 만나는 곳에 있어요. 크리스마스 기간을 빼고 연중 운영합니다.'),
+  a_fac: M('Instalaciones','Instalacións','Facilities','Ausstattung','Équipements','Servizi','시설'),
+  a_fac_d: M('Habitaciones de 4 a 22 plazas con camas de 90 × 190, sábanas de tela, manta y almohada. Dos cocinas equipadas, tres comedores, cuatro salones, sala de lectura, terraza y jardín. Ascensor, garaje, aparcamiento gratuito para coches, bicis y autobuses, lavado de bicis y cuadra para caballos.','Habitacións de 4 a 22 prazas con camas de 90 × 190, sabas de tea, manta e almofada. Dúas cociñas equipadas, tres comedores, catro salóns, sala de lectura, terraza e xardín. Ascensor, garaxe, aparcadoiro gratuíto para coches, bicicletas e autobuses, lavado de bicicletas e corte para cabalos.','Rooms for 4 to 22 people with 90 × 190 beds, cotton sheets, blanket and pillow. Two equipped kitchens, three dining rooms, four lounges, a reading room, terrace and garden. Lift, garage, free parking for cars, bikes and coaches, bike wash and a stable for horses.','Zimmer für 4 bis 22 Personen mit Betten 90 × 190, Stoffbettwäsche, Decke und Kissen. Zwei ausgestattete Küchen, drei Speiseräume, vier Aufenthaltsräume, Leseraum, Terrasse und Garten. Aufzug, Garage, kostenlose Parkplätze für Autos, Räder und Busse, Fahrradwäsche und Pferdestall.','Chambres de 4 à 22 places, lits de 90 × 190, draps en tissu, couverture et oreiller. Deux cuisines équipées, trois salles à manger, quatre salons, salle de lecture, terrasse et jardin. Ascenseur, garage, parking gratuit pour voitures, vélos et autocars, lavage de vélos et écurie pour chevaux.','Camere da 4 a 22 posti con letti 90 × 190, lenzuola in tessuto, coperta e cuscino. Due cucine attrezzate, tre sale da pranzo, quattro salotti, sala lettura, terrazza e giardino. Ascensore, garage, parcheggio gratuito per auto, bici e pullman, lavaggio bici e stalla per cavalli.','4~22인실, 90×190 침대에 면 시트, 담요, 베개가 준비되어 있어요. 주방 2곳, 식당 3곳, 휴게실 4곳, 독서실, 테라스와 정원. 엘리베이터, 차고, 자동차·자전거·버스 무료 주차, 자전거 세척, 말 마구간도 있습니다.'),
+  a_meals: M('Comidas por encargo','Comidas por encarga','Meals on request','Mahlzeiten auf Bestellung','Repas sur commande','Pasti su richiesta','식사 예약'),
+  a_meals_d: M('Picnic, desayuno, comida y cena con reserva previa, con opciones para celíacos, veganos y vegetarianos. Pídelo en recepción.','Picnic, almorzo, xantar e cea con reserva previa, con opcións para celíacos, veganos e vexetarianos. Pídeo na recepción.','Picnic, breakfast, lunch and dinner by prior booking, with gluten-free, vegan and vegetarian options. Ask at reception.','Picknick, Frühstück, Mittag- und Abendessen nach Vorbestellung, auch glutenfrei, vegan und vegetarisch. Frag an der Rezeption.','Pique-nique, petit-déjeuner, déjeuner et dîner sur réservation, avec options sans gluten, véganes et végétariennes. Demandez à l\'accueil.','Picnic, colazione, pranzo e cena su prenotazione, con opzioni per celiaci, vegani e vegetariani. Chiedi alla reception.','피크닉, 아침, 점심, 저녁을 미리 예약할 수 있고, 글루텐 프리·비건·채식 메뉴도 있어요. 리셉션에 문의하세요.'),
+  a_more: M('Más servicios','Máis servizos','More services','Weitere Services','Autres services','Altri servizi','기타 서비스'),
+  a_more_d: M('Wifi gratis de alta velocidad, ordenador con internet e impresora, botiquín, zona de masaje, máquina expendedora de café y snacks, información turística e instalaciones accesibles.','Wifi gratuíta de alta velocidade, ordenador con internet e impresora, caixa de primeiros auxilios, zona de masaxe, máquina expendedora de café e snacks, información turística e instalacións accesibles.','Free high-speed wifi, computer with internet and printer, first-aid kit, massage area, coffee and snack machine, tourist information and accessible facilities.','Kostenloses schnelles WLAN, Computer mit Internet und Drucker, Erste-Hilfe-Set, Massagebereich, Kaffee- und Snackautomat, Touristeninfo und barrierefreie Einrichtungen.','Wifi gratuit haut débit, ordinateur avec internet et imprimante, trousse de secours, espace massage, distributeur de café et snacks, info touristique et installations accessibles.','Wifi gratuito ad alta velocità, computer con internet e stampante, cassetta di pronto soccorso, zona massaggi, distributore di caffè e snack, informazioni turistiche e strutture accessibili.','무료 고속 와이파이, 인터넷 컴퓨터와 프린터, 구급상자, 마사지 공간, 커피·간식 자판기, 관광 안내, 무장애 시설이 있어요.'),
+  as_role: M('Asistente del Albergue Vía Láctea','Asistente do Albergue Vía Láctea','Albergue Vía Láctea assistant','Assistentin der Herberge Vía Láctea','Assistante de l\'auberge Vía Láctea','Assistente dell\'ostello Vía Láctea','비아 락테아 알베르게 도우미'),
+  a_hours: M('Entrada y salida','Entrada e saída','Check-in and check-out','Check-in und Check-out','Arrivée et départ','Check-in e check-out','체크인 · 체크아웃'),
+  a_hours_d: M('Entrada a partir de las {in}. Salida antes de las {out}.','Entrada a partir das {in}. Saída antes das {out}.','Check-in from {in}. Check-out by {out}.','Check-in ab {in}. Check-out bis {out}.','Arrivée à partir de {in}. Départ avant {out}.','Check-in dalle {in}. Check-out entro le {out}.','체크인 {in}부터, 체크아웃 {out}까지.'),
+  a_rules: M('Normas','Normas','House rules','Hausregeln','Règles','Regole','이용 규칙'),
+  a_rules_d: M('Silencio a partir de las {quiet}. Las botas y los bastones se quedan en la zona de entrada.','Silencio a partir das {quiet}. As botas e os bastóns quedan na zona de entrada.','Quiet from {quiet}. Boots and poles stay in the entrance area.','Nachtruhe ab {quiet}. Schuhe und Stöcke bleiben im Eingangsbereich.','Silence à partir de {quiet}. Chaussures et bâtons restent à l\'entrée.','Silenzio dalle {quiet}. Scarponi e bastoncini restano all\'ingresso.','{quiet}부터 정숙 시간입니다. 등산화와 스틱은 입구에 두세요.'),
+  a_laundry: M('Lavandería','Lavandaría','Laundry','Wäsche','Laverie','Lavanderia','세탁'),
+  a_laundry_d: M('Lavadora, secadora, lavadero para lavar a mano y tendedero. Lavado {wash}, secado {dry}.','Lavadora, secadora, lavadoiro para lavar a man e tendal. Lavado {wash}, secado {dry}.','Washer, dryer, a sink for hand-washing and a clothesline. Wash {wash}, dry {dry}.','Waschmaschine, Trockner, Waschbecken für Handwäsche und Wäscheleine. Waschen {wash}, Trocknen {dry}.','Lave-linge, sèche-linge, bac pour laver à la main et étendoir. Lavage {wash}, séchage {dry}.','Lavatrice, asciugatrice, lavatoio per il bucato a mano e stendibiancheria. Lavaggio {wash}, asciugatura {dry}.','세탁기, 건조기, 손빨래 공간, 빨랫줄이 있어요. 세탁 {wash}, 건조 {dry}.'),
+  a_wifi: M('Wifi','Wifi','Wifi','WLAN','Wifi','Wifi','와이파이'),
+  a_wifi_d: M('Red {ssid}. Contraseña: {pass}','Rede {ssid}. Contrasinal: {pass}','Network {ssid}. Password: {pass}','Netz {ssid}. Passwort: {pass}','Réseau {ssid}. Mot de passe : {pass}','Rete {ssid}. Password: {pass}','네트워크 {ssid}, 비밀번호 {pass}'),
+  a_bag: M('Transporte de mochilas','Transporte de mochilas','Backpack transfer','Rucksacktransport','Transport des sacs','Trasporto zaini','배낭 운송'),
+  a_bag_d: M('Si mandas la mochila a la siguiente etapa, déjala en {place} antes de las {time} con el sobre de la empresa de transporte.','Se mandas a mochila á seguinte etapa, déixaa en {place} antes das {time} co sobre da empresa de transporte.','Sending your pack ahead? Leave it at {place} before {time} with the transport company\'s envelope.','Rucksack vorausschicken? Bis {time} an {place} abstellen, mit dem Umschlag der Transportfirma.','Vous envoyez votre sac ? Déposez-le à {place} avant {time}, avec l\'enveloppe du transporteur.','Spedisci lo zaino? Lascialo alla {place} entro le {time}, con la busta del trasportatore.','배낭을 다음 구간으로 보내려면 {time}까지 {place}에 운송 회사 봉투와 함께 두세요.'),
+  a_contact: M('Contacto','Contacto','Contact','Kontakt','Contact','Contatti','연락처'),
+  // desayunos / masajes
+  d_intro: M('Desayuno con reserva previa: pídelo en recepción. También hay máquina de café y snacks.','Almorzo con reserva previa: pídeo na recepción. Tamén hai máquina de café e snacks.','Breakfast by prior booking: ask at reception. There\'s also a coffee and snack machine.','Frühstück nach Vorbestellung an der Rezeption. Es gibt auch einen Kaffee- und Snackautomaten.','Petit-déjeuner sur réservation à l\'accueil. Il y a aussi un distributeur de café et snacks.','Colazione su prenotazione alla reception. C\'è anche un distributore di caffè e snack.','아침 식사는 리셉션에서 미리 예약하세요. 커피·간식 자판기도 있어요.'),
+  m_intro: M('Para las piernas y la espalda después de la etapa.','Para as pernas e as costas despois da etapa.','For legs and back after the stage.','Für Beine und Rücken nach der Etappe.','Pour les jambes et le dos après l\'étape.','Per gambe e schiena dopo la tappa.','하루 걷고 난 다리와 허리를 위해.'),
+  m_how: M('Cómo se usan','Como se usan','How to use them','So funktioniert es','Mode d\'emploi','Come si usano','이용 방법'),
+  m_price: M('{price} · {min} min','{price} · {min} min','{price} · {min} min','{price} · {min} Min.','{price} · {min} min','{price} · {min} min','{price} · {min}분'),
+  // camino
+  c_intro: M('Lo que queda hasta el Obradoiro, caminando a {pace} km/h.','O que queda ata o Obradoiro, camiñando a {pace} km/h.','What\'s left to the Obradoiro, walking at {pace} km/h.','Was bis zum Obradoiro bleibt, bei {pace} km/h.','Ce qu\'il reste jusqu\'à l\'Obradoiro, à {pace} km/h.','Quanto manca all\'Obradoiro, camminando a {pace} km/h.','시속 {pace}km로 걸을 때 오브라도이로 광장까지 남은 거리.'),
+  c_cathedral: M('Catedral','Catedral','Cathedral','Kathedrale','Cathédrale','Cattedrale','대성당'),
+  c_city: M('Entrada de Santiago','Entrada de Santiago','Santiago city limits','Stadtrand Santiago','Entrée de Santiago','Ingresso a Santiago','산티아고 시내 입구'),
+  c_gozo: M('Monte do Gozo','Monte do Gozo','Monte do Gozo','Monte do Gozo','Monte do Gozo','Monte do Gozo','몬테 도 고소'),
+  c_stages: M('Etapas que quedan','Etapas que quedan','Stages left','Verbleibende Etappen','Étapes restantes','Tappe rimaste','남은 구간'),
+  c_profile: M('Perfil hasta Santiago','Perfil ata Santiago','Elevation to Santiago','Höhenprofil bis Santiago','Profil jusqu\'à Santiago','Profilo fino a Santiago','산티아고까지 고도'),
+  c_profile_n: M('Perfil orientativo, en metros sobre el nivel del mar.','Perfil orientativo, en metros sobre o nivel do mar.','Approximate profile, metres above sea level.','Ungefähres Profil, Meter über dem Meer.','Profil indicatif, en mètres d\'altitude.','Profilo indicativo, metri sul livello del mare.','대략적인 고도(해발 m)입니다.'),
+  c_easy: M('Fácil','Doada','Easy','Leicht','Facile','Facile','쉬움'),
+  c_mid: M('Media','Media','Moderate','Mittel','Moyenne','Media','보통'),
+  c_tip: M('Mucha gente duerme en O Pedrouzo y llega a Santiago al día siguiente, a tiempo para la misa del peregrino.','Moita xente durme en O Pedrouzo e chega a Santiago ao día seguinte, a tempo para a misa do peregrino.','Many pilgrims sleep in O Pedrouzo and reach Santiago the next day, in time for the Pilgrim\'s Mass.','Viele übernachten in O Pedrouzo und erreichen Santiago am nächsten Tag rechtzeitig zur Pilgermesse.','Beaucoup dorment à O Pedrouzo et arrivent à Santiago le lendemain, à temps pour la messe des pèlerins.','Molti dormono a O Pedrouzo e arrivano a Santiago il giorno dopo, in tempo per la messa del pellegrino.','많은 순례자가 오 페드로우소에서 묵고 다음 날 순례자 미사 시간에 맞춰 산티아고에 도착해요.'),
+  // comer / servicios
+  f_intro: M('Recomendaciones del albergue, a pocos minutos andando.','Recomendacións do albergue, a poucos minutos a pé.','The hostel\'s picks, a few minutes\' walk away.','Tipps der Herberge, wenige Gehminuten entfernt.','Les adresses de l\'auberge, à quelques minutes à pied.','I consigli dell\'ostello, a pochi minuti a piedi.','알베르게가 추천하는, 걸어서 몇 분 거리의 식당.'),
+  f_more: M('Pronto, más restaurantes y cafeterías recomendados.','Axiña, máis restaurantes e cafetarías recomendados.','More recommended restaurants and cafés coming soon.','Bald weitere empfohlene Restaurants und Cafés.','D\'autres restaurants et cafés bientôt.','Presto altri ristoranti e caffè consigliati.','추천 식당과 카페가 곧 더 추가됩니다.'),
+  sv_intro: M('Lo básico en Arzúa, con horario y cómo llegar.','O básico en Arzúa, con horario e como chegar.','The essentials in Arzúa, with hours and directions.','Das Wichtigste in Arzúa, mit Zeiten und Weg.','L\'essentiel à Arzúa, avec horaires et accès.','L\'essenziale ad Arzúa, con orari e indicazioni.','아르수아 필수 시설, 영업시간과 위치 안내.'),
+  ar_intro: M('Arzúa, la tierra del queso, merece un paseo antes de cenar.','Arzúa, a terra do queixo, merece un paseo antes de cear.','Arzúa, cheese country, is worth a stroll before dinner.','Arzúa, das Käseland, lohnt einen Spaziergang vor dem Abendessen.','Arzúa, terre du fromage, mérite une balade avant le dîner.','Arzúa, terra del formaggio, merita una passeggiata prima di cena.','치즈의 고장 아르수아, 저녁 먹기 전에 한 바퀴 돌아보세요.'),
+  // asistente
+  as_hello: M('Hola, soy la asistente del albergue. Pregúntame lo que quieras sobre el albergue, el Camino o Arzúa.','Ola, son a asistente do albergue. Pregúntame o que queiras sobre o albergue, o Camiño ou Arzúa.','Hi, I\'m the hostel\'s assistant. Ask me anything about the hostel, the Camino or Arzúa.','Hallo, ich bin die Assistentin der Herberge. Frag mich alles über die Herberge, den Weg oder Arzúa.','Bonjour, je suis l\'assistante de l\'auberge. Posez-moi vos questions sur l\'auberge, le Chemin ou Arzúa.','Ciao, sono l\'assistente dell\'ostello. Chiedimi quello che vuoi sull\'ostello, il Cammino o Arzúa.','안녕하세요, 알베르게 도우미예요. 알베르게, 까미노, 아르수아에 대해 무엇이든 물어보세요.'),
+  as_ph: M('Escribe tu pregunta…','Escribe a túa pregunta…','Type your question…','Deine Frage…','Votre question…','Scrivi la tua domanda…','질문을 입력하세요…'),
+  as_tap: M('Toca el micrófono y habla','Toca o micrófono e fala','Tap the mic and speak','Tippe aufs Mikrofon und sprich','Touchez le micro et parlez','Tocca il microfono e parla','마이크를 누르고 말하세요'),
+  as_listen: M('Te escucho…','Escóitote…','Listening…','Ich höre zu…','Je vous écoute…','Ti ascolto…','듣고 있어요…'),
+  as_think: M('Un momento…','Un momento…','One moment…','Einen Moment…','Un instant…','Un attimo…','잠시만요…'),
+  as_nomic: M('Este navegador no puede escuchar. Escribe tu pregunta o toca una de las tarjetas.','Este navegador non pode escoitar. Escribe a pregunta ou toca unha das tarxetas.','This browser can\'t listen. Type your question or tap a card.','Dieser Browser kann nicht zuhören. Schreib deine Frage oder tippe auf eine Karte.','Ce navigateur ne peut pas écouter. Écrivez ou touchez une carte.','Questo browser non può ascoltare. Scrivi o tocca una scheda.','이 브라우저는 음성 인식을 지원하지 않아요. 입력하거나 카드를 눌러 주세요.'),
+  as_denied: M('No tengo permiso para usar el micrófono. Puedes escribir.','Non teño permiso para usar o micrófono. Podes escribir.','I don\'t have microphone permission. You can type instead.','Kein Mikrofonzugriff. Du kannst schreiben.','Pas d\'accès au micro. Vous pouvez écrire.','Nessun accesso al microfono. Puoi scrivere.','마이크 권한이 없어요. 입력해 주세요.'),
+  as_unknown: M('No lo sé seguro. Pregunta en recepción y te ayudan encantados.','Non o sei seguro. Pregunta na recepción e axúdante encantados.','I\'m not sure about that. Ask at reception and they\'ll gladly help.','Da bin ich nicht sicher. Frag an der Rezeption, dort hilft man dir gern.','Je ne suis pas sûre. Demandez à l\'accueil, on vous aidera volontiers.','Non ne sono sicura. Chiedi alla reception, ti aiuteranno volentieri.','잘 모르겠어요. 리셉션에 물어보시면 친절히 도와드릴 거예요.'),
+  as_pending: M('Ese dato aún no lo tengo. Pregunta en recepción.','Ese dato aínda non o teño. Pregunta na recepción.','I don\'t have that yet. Please ask at reception.','Das weiß ich noch nicht. Bitte frag an der Rezeption.','Je n\'ai pas encore cette information. Demandez à l\'accueil.','Non ho ancora questo dato. Chiedi alla reception.','아직 그 정보가 없어요. 리셉션에 문의해 주세요.'),
+  as_open: M('Ver','Ver','Open','Öffnen','Voir','Apri','보기'),
+  as_mute: M('Voz','Voz','Voice','Stimme','Voix','Voce','음성'),
+  as_kb: M('Teclado','Teclado','Keyboard','Tastatur','Clavier','Tastiera','키보드'),
+  as_kbko: M('Para coreano, usa el micrófono o las tarjetas.','Para coreano, usa o micrófono ou as tarxetas.','For Korean, use the mic or the cards.','Für Koreanisch Mikrofon oder Karten nutzen.','Pour le coréen, utilisez le micro ou les cartes.','Per il coreano usa il microfono o le schede.','한국어는 마이크나 카드를 이용해 주세요.'),
+  a_santiago: M('Desde el albergue quedan unos {km} kilómetros hasta la Catedral de Santiago, unas {h} caminando. Monte do Gozo está a {gozo} kilómetros.','Desde o albergue quedan uns {km} quilómetros ata a Catedral de Santiago, unhas {h} camiñando. O Monte do Gozo está a {gozo} quilómetros.','From the hostel it\'s about {km} kilometres to Santiago Cathedral, around {h} on foot. Monte do Gozo is {gozo} kilometres away.','Von der Herberge sind es etwa {km} Kilometer bis zur Kathedrale von Santiago, rund {h} zu Fuß. Der Monte do Gozo liegt {gozo} Kilometer entfernt.','De l\'auberge, il reste environ {km} kilomètres jusqu\'à la cathédrale de Saint-Jacques, soit {h} de marche. Le Monte do Gozo est à {gozo} kilomètres.','Dall\'ostello mancano circa {km} chilometri alla Cattedrale di Santiago, circa {h} a piedi. Il Monte do Gozo è a {gozo} chilometri.','알베르게에서 산티아고 대성당까지 약 {km}km, 걸어서 {h} 정도예요. 몬테 도 고소까지는 {gozo}km입니다.'),
+  a_stage: M('La próxima etapa es {from} a {to}: {km} kilómetros, unas {h}. {d}','A próxima etapa é {from} a {to}: {km} quilómetros, unhas {h}. {d}','The next stage is {from} to {to}: {km} kilometres, about {h}. {d}','Die nächste Etappe ist {from} nach {to}: {km} Kilometer, etwa {h}. {d}','La prochaine étape va de {from} à {to} : {km} kilomètres, environ {h}. {d}','La prossima tappa è da {from} a {to}: {km} chilometri, circa {h}. {d}','다음 구간은 {from}에서 {to}까지 {km}km, 약 {h}입니다. {d}'),
+  a_food: M('Te recomendamos {list}.','Recomendámosche {list}.','We recommend {list}.','Wir empfehlen {list}.','Nous vous recommandons {list}.','Ti consigliamo {list}.','{list}을(를) 추천해요.'),
+  a_breakfast: M('Hay {list}.','Hai {list}.','We have {list}.','Es gibt {list}.','Il y a {list}.','Abbiamo {list}.','{list}이(가) 있어요.'),
+  a_hi: M('¡Hola! ¿En qué te ayudo?','Ola! En que te axudo?','Hi! How can I help?','Hallo! Wie kann ich helfen?','Bonjour ! Comment puis-je vous aider ?','Ciao! Come posso aiutarti?','안녕하세요! 무엇을 도와드릴까요?'),
+  a_thanks: M('¡A ti! Buen Camino.','A ti! Bo Camiño.','You\'re welcome! Buen Camino.','Gern geschehen! Buen Camino.','Avec plaisir ! Buen Camino.','Prego! Buen Camino.','천만에요! 부엔 까미노.'),
+  // reclamo
+  tapStart: M('Toca para empezar','Toca para comezar','Tap to start','Zum Starten tippen','Touchez pour commencer','Tocca per iniziare','눌러서 시작하세요'),
+  // preguntas rápidas
+  q_santiago: M('¿Cuánto falta para Santiago?','Canto falta para Santiago?','How far is Santiago?','Wie weit ist es bis Santiago?','Santiago, c\'est encore loin ?','Quanto manca a Santiago?','산티아고까지 얼마나 남았나요?'),
+  q_stage: M('¿Cómo es la etapa de mañana?','Como é a etapa de mañá?','What\'s tomorrow\'s stage like?','Wie ist die Etappe morgen?','Comment est l\'étape de demain ?','Com\'è la tappa di domani?','내일 구간은 어때요?'),
+  q_wifi: M('¿Cuál es la clave del wifi?','Cal é o contrasinal da wifi?','What\'s the wifi password?','Wie lautet das WLAN-Passwort?','Quel est le code wifi ?','Qual è la password del wifi?','와이파이 비밀번호가 뭐예요?'),
+  q_hours: M('¿A qué hora hay que salir?','A que hora hai que saír?','What time is check-out?','Wann ist Check-out?','À quelle heure faut-il partir ?','A che ora è il check-out?','몇 시까지 나가야 하나요?'),
+  q_pharmacy: M('¿Dónde hay una farmacia?','Onde hai unha farmacia?','Where is a pharmacy?','Wo ist eine Apotheke?','Où est la pharmacie ?','Dov\'è una farmacia?','약국은 어디 있나요?'),
+  q_eat: M('¿Dónde puedo cenar?','Onde podo cear?','Where can I have dinner?','Wo kann ich zu Abend essen?','Où dîner ?','Dove posso cenare?','저녁은 어디서 먹을 수 있나요?'),
+  q_breakfast: M('¿Qué hay de desayuno?','Que hai de almorzo?','What\'s for breakfast?','Was gibt es zum Frühstück?','Qu\'y a-t-il au petit-déjeuner ?','Cosa c\'è a colazione?','아침 식사는 뭐가 있나요?'),
+  q_laundry: M('¿Dónde puedo lavar la ropa?','Onde podo lavar a roupa?','Where can I do laundry?','Wo kann ich Wäsche waschen?','Où laver mon linge ?','Dove posso fare il bucato?','빨래는 어디서 하나요?'),
+  q_cheese: M('¿Qué es el queso de Arzúa?','Que é o queixo de Arzúa?','What is Arzúa cheese?','Was ist der Käse aus Arzúa?','Qu\'est-ce que le fromage d\'Arzúa ?','Cos\'è il formaggio di Arzúa?','아르수아 치즈가 뭐예요?')
+};
+
+/* =====================================================================
+   4 · UTILIDADES
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang = CONFIG.defaultLang;
+try { const s = localStorage.getItem('vl-lang'); if (s && CONFIG.langs.includes(s)) lang = s; } catch(e){}
+const L = o => o == null ? '' : (typeof o === 'string' ? o : (o[lang] || o.en || o.es || ''));
+const t = (k, v) => { let s = L(I18N[k]) || k; if (v) for (const x in v) s = s.split('{'+x+'}').join(v[x]); return s; };
+const fill = (s, v) => { for (const x in v) s = s.split('{'+x+'}').join(v[x] == null ? '—' : v[x]); return s; };
+const has = v => v != null && v !== '';
+const kiosk = CONFIG.kiosk === true || (CONFIG.kiosk === 'auto' && /[?&]kiosk=1/.test(location.search));
+const showDraft = CONFIG.draft;
+const visible = it => showDraft || !it.p;
+const chip = it => (showDraft && it.p) ? `<span class="chip">${esc(t('pending'))}</span>` : '';
+const kmFmt = n => (Math.round(n*10)/10).toLocaleString(lang === 'ko' ? 'ko-KR' : lang, {maximumFractionDigits:1});
+function hoursFmt(km){
+  const m = Math.round(km / CONFIG.pace * 60 / 5) * 5, h = Math.floor(m/60), r = m % 60;
+  const u = lang === 'ko' ? ['시간','분'] : ['h','min'];
+  return lang === 'ko' ? `${h}${u[0]}${r ? ' '+r+u[1] : ''}` : `${h} ${u[0]}${r ? ' '+r+' '+u[1] : ''}`;
+}
+
+const ICONS = {
+  home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  bed:'M3 19V6M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-7v5M7 12.2a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2z',
+  chat:'M4 5h16v11H9l-5 4z M8 10h.01M12 10h.01M16 10h.01',
+  mic:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',
+  cup:'M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 9h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5v3M12 2.5v3',
+  chair:'M6 11V6a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v5M3.5 12.5a2 2 0 0 1 4 0V15h9v-2.5a2 2 0 0 1 4 0V18h-17zM6 18v2.5M18 18v2.5',
+  foot:'M9 21c-2.5 0-4-2-4-5 0-4 1-8 4-8s3 3 2 6c-.6 2 1 3 1 4.5S10.8 21 9 21zM14 5.5a1.3 1.3 0 1 0 0-.01M17 7a1.1 1.1 0 1 0 0-.01M19 9.5a1 1 0 1 0 0-.01M11.5 4a1.5 1.5 0 1 0 0-.01',
+  shell:'M12 21L3 10.5c0-3.5 2-5.6 4.2-6.3C8.8 3.3 10.4 3 12 3s3.2.3 4.8 1.2C19 4.9 21 7 21 10.5zM12 21L7.2 4.2M12 21V3M12 21l4.8-16.8M12 21L3.4 9M12 21l8.6-12',
+  pin:'M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  fork:'M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17 21V3c-2.2 0-3.5 3-3.5 6.5S15 13 17 13',
+  plus:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',
+  globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18',
+  back:'M15 5l-7 7 7 7',
+  next:'M9 5l7 7-7 7',
+  send:'M4 12L20 4l-6 16-3-7z',
+  kb:'M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M17 10h.01M7 14h10',
+  phone:'M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z',
+  clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
+  wifi:'M2 8.8a15 15 0 0 1 20 0M5.2 12.4a10 10 0 0 1 13.6 0M8.6 15.9a5 5 0 0 1 6.8 0M12 19.5h.01',
+  mail:'M3 5h18v14H3zM3 6l9 7 9-7',
+  cheese:'M3 17L12 6l9 5v6zM3 17h18M9 14.2a1 1 0 1 0 0-.01M15 13.2a1.3 1.3 0 1 0 0-.01',
+  church:'M12 2v4M10 4h4M6 21v-9l6-4.5 6 4.5v9zM10 21v-4a2 2 0 0 1 4 0v4',
+  bag:'M8 7a4 4 0 0 1 8 0M5 9.5A2.5 2.5 0 0 1 7.5 7h9A2.5 2.5 0 0 1 19 9.5V21H5zM9 13h6',
+  wash:'M4 3h16v18H4zM4 7h16M7 5h.01M10 5h.01M12 10a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z',
+  list:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  star:'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6l-5.4 2.9 1.2-6-4.5-4.2 6.1-.7z',
+  info:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 7.5h.01',
+  bus:'M5 3.5h14V17H5zM5 11h14M7.5 20v-3M16.5 20v-3M8 14h.01M16 14h.01',
+  cart:'M3 4h2.2l2.4 11h10.6L21 7.5H6.2M9 20a1 1 0 1 0 0-.01M17 20a1 1 0 1 0 0-.01',
+  cash:'M3 7h18v10H3zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6 10v4M18 10v4',
+  heart:'M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.6A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11zM7.5 11.5h2.5l1-2 2 4 1-2h2.5',
+  pill:'M8.5 4.5l11 11a3.5 3.5 0 0 1-5 5l-11-11a3.5 3.5 0 0 1 5-5zM9 15l6-6',
+  sound:'M4 9h4l5-4v14l-5-4H4zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11',
+  soundoff:'M4 9h4l5-4v14l-5-4H4zM17 9.5l5 5M22 9.5l-5 5'
+};
+const ico = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]||ICONS.info}"/></svg>`;
+
+// img: foto de la carpeta media/ que va de fondo en la tarjeta y en la cabecera
+const SECTIONS = {
+  albergue:  {c:'var(--c-alb)', icon:'bed',    img:'media/albergue.jpg'},
+  asistente: {c:'var(--c-ast)', icon:'chat',   img:'media/asistente.jpg'},
+  desayunos: {c:'var(--c-des)', icon:'cup',    img:'media/desayunos.jpg'},
+  masajes:   {c:'var(--c-mas)', icon:'chair',  img:'media/masajes.jpg'},
+  camino:    {c:'var(--c-cam)', icon:'shell',  img:'media/camino.jpg'},
+  arzua:     {c:'var(--c-arz)', icon:'cheese', img:'media/arzua.jpg'},
+  comer:     {c:'var(--c-com)', icon:'fork',   img:'media/comer.jpg'},
+  servicios: {c:'var(--c-ser)', icon:'plus',   img:'media/servicios.jpg'}
+};
+const bgImg = s => s.img ? `;--img:url('${esc(s.img)}')` : '';
+const logoImg = () => CONFIG.theme.logo ? `<img class="lg" src="${esc(CONFIG.theme.logo)}" alt="">` : '';
+const aName = () => CONFIG.assistantName || t('s_asistente');
+// cara de la asistente: foto fija debajo y, encima, los dos vídeos que se cruzan al hablar
+const face = (videos) => CONFIG.avatar.mode !== 'video' ? logoImg()
+  : `<img class="face" src="${esc(CONFIG.avatar.poster)}" alt="">` + (videos
+    ? `<video class="vi on" muted playsinline webkit-playsinline loop autoplay preload="auto" disablepictureinpicture src="${esc(CONFIG.avatar.idleVideo)}"></video><video class="vt" muted playsinline webkit-playsinline loop preload="auto" disablepictureinpicture src="${esc(CONFIG.avatar.talkVideo)}"></video>`
+    : `<video class="vi on" muted playsinline webkit-playsinline loop autoplay preload="auto" disablepictureinpicture src="${esc(CONFIG.avatar.idleVideo)}"></video>`);
+/* iPhone/Safari: el vídeo solo arranca solo si va silenciado e inline, marcado por código
+   además de en el HTML; si aun así lo bloquea (modo ahorro), se reintenta al primer toque. */
+function startVideos(){
+  document.querySelectorAll('.orb video').forEach(v => {
+    v.muted = true; v.defaultMuted = true; v.playsInline = true;
+    v.setAttribute('muted',''); v.setAttribute('playsinline','');
+    if (v.classList.contains('vi')) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+  });
+}
+document.addEventListener('pointerdown', () => {
+  document.querySelectorAll('.orb video.vi').forEach(v => { if (v.paused) v.play().catch(() => {}); });
+  document.querySelectorAll('.orb video.vt').forEach(v => { if (v.readyState < 2) v.load(); });
+}, {passive:true});
+
+function stars(n, seed){
+  let s = seed || 7, out = '';
+  const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < n; i++){
+    const x = r()*1000, y = r()*600, band = Math.abs(y - (420 - x*0.35)) < 90;
+    if (!band && r() < .45) continue;
+    out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r()*1.6+.4).toFixed(2)}" fill="#fff" opacity="${(r()*.6+.3).toFixed(2)}"/>`;
+  }
+  return out;
+}
+const SKY = `<svg class="sky" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="mw" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7B61FF" stop-opacity="0"/><stop offset=".5" stop-color="#B9A8FF" stop-opacity=".35"/><stop offset="1" stop-color="#2F7BF6" stop-opacity="0"/></linearGradient>
+  <radialGradient id="gl" cx=".85" cy=".1" r=".6"><stop offset="0" stop-color="#2F4BA8" stop-opacity=".8"/><stop offset="1" stop-color="#101A3A" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1000" height="600" fill="url(#gl)"/>
+  <path d="M-50 560 C 250 430, 600 300, 1050 60 L 1050 190 C 650 380, 300 520, -50 640Z" fill="url(#mw)"/>
+  ${stars(260, 11)}
+  <g transform="translate(840 470) rotate(-18)" opacity=".95"><path d="M0 -26 H70 V-46 L118 0 L70 46 V26 H0Z" fill="#FFC629"/></g>
+</svg>`;
+
+/* =====================================================================
+   5 · VISTAS
+   ===================================================================== */
+function greeting(){ const h = new Date().getHours(); return t(h < 13 ? 'morning' : h < 21 ? 'afternoon' : 'evening'); }
+
+function cardHTML(id, extra=''){
+  const s = SECTIONS[id];
+  return `<button class="card ${extra}" style="--c:${s.c}${bgImg(s)}" data-go="${id}">
+    <span class="ic">${ico(s.icon)}</span>
+    <span class="body"><h2>${esc(t('s_'+id))}</h2><p>${esc(t('s_'+id+'_d'))}</p></span></button>`;
+}
+
+function viewHome(){
+  const c = DATA.camino;
+  return `<section class="hero">${CONFIG.theme.shell ? `<img class="shell" src="${esc(CONFIG.theme.shell)}" alt="">` : ''}<div class="txt">
+      <div class="hi">${esc(greeting())}</div>
+      <h1>${esc(t('hero'))}</h1>
+      <p>${esc(t('heroSub'))}</p></div></section>
+    <div class="wrap homebody">
+      <button class="dist" data-go="camino">
+        <span class="km">${kmFmt(c.cathedral)}<small>km</small></span>
+        <span class="lb">${esc(t('toCathedral'))}${c.confirmed ? '' : chip({p:1})}<span class="sub">≈ ${esc(hoursFmt(c.cathedral))} ${esc(t('walking'))}</span></span>
+        <span class="go">${ico('next')}</span>
+      </button>
+      <button class="card wide ast" data-go="asistente">
+          <span class="orb" id="orbHome">${face(false)}</span>
+          <span class="body"><h2>${esc(t('askLua',{n:aName()}))}</h2><p>${esc(t('askLuaSub'))}</p>
+          <span class="mini">${['q_santiago','q_wifi','q_eat'].map(q=>`<span>${esc(t(q))}</span>`).join('')}</span></span>
+          <span class="ic">${ico('mic')}</span>
+      </button>
+      <div class="grid homegrid">
+        ${cardHTML('albergue')}${cardHTML('camino')}${cardHTML('desayunos')}${cardHTML('masajes')}${cardHTML('arzua')}${cardHTML('comer')}
+        ${cardHTML('servicios')}
+        <button class="card langcard" style="--c:#3A2A24" data-lang="1">
+          <span class="ic">${ico('globe')}</span>
+          <span class="body"><h2>${esc(t('language'))}</h2><p>${CONFIG.langs.map(c => esc(LANG_NAMES[c])).join(' · ')}</p></span></button>
+      </div>
+    </div>`;
+}
+
+function head(id, intro){
+  const s = SECTIONS[id];
+  return `<section class="head" style="--c:${s.c}${bgImg(s)}">
+    <button class="back" data-go="">${ico('back')}${esc(t('back'))}</button>
+    <div class="row"><span class="ic">${ico(s.icon)}</span><h1>${esc(t('s_'+id))}</h1></div>
+    ${intro ? `<p>${esc(intro)}</p>` : ''}</section>`;
+}
+
+function item(o){
+  // o: {icon, title, text, p, addr, hours, maps, phone, extra}
+  if (!visible(o)) return '';
+  const meta = [];
+  if (has(o.addr)) meta.push(`<span>${ico('pin')}${esc(o.addr)}</span>`);
+  if (has(o.hours)) meta.push(`<span>${ico('clock')}${esc(o.hours)}</span>`);
+  if (o.p && !has(o.addr) && o.where !== false) meta.push(`<span>${ico('info')}${esc(t('ask'))}</span>`);
+  const maps = (!kiosk && has(o.maps)) ? `<a class="maps" href="${esc(o.maps)}" target="_blank" rel="noopener">${ico('pin')}${esc(t('directions'))}</a>` : '';
+  return `<article class="item"><span class="ic">${ico(o.icon)}</span><div>
+    <h3>${esc(o.title)}${chip(o)}</h3>
+    ${has(o.text) ? `<p>${esc(o.text)}</p>` : ''}
+    ${o.img ? `<img class="thumb" src="${esc(o.img)}" alt="" loading="lazy">` : ''}
+    ${o.extra || ''}
+    ${meta.length ? `<div class="meta">${meta.join('')}</div>` : ''}${maps}</div></article>`;
+}
+
+const GALLERY = [
+  ['media/habitacion.jpg', M('Habitaciones','Habitacións','Dorms','Schlafsäle','Dortoirs','Camerate','도미토리')],
+  ['media/patio.jpg', M('Terraza y jardín','Terraza e xardín','Terrace and garden','Terrasse und Garten','Terrasse et jardin','Terrazza e giardino','테라스와 정원')],
+  ['media/cocina.jpg', M('Cocina','Cociña','Kitchen','Küche','Cuisine','Cucina','주방')],
+  ['media/salon.jpg', M('Salón','Salón','Lounge','Aufenthaltsraum','Salon','Sala comune','휴게실')],
+  ['media/banos.jpg', M('Baños','Baños','Bathrooms','Bäder','Salles de bain','Bagni','욕실')],
+  ['media/lavanderia.jpg', M('Lavandería','Lavandaría','Laundry','Waschraum','Laverie','Lavanderia','세탁실')]
+];
+const gallery = () => `<div class="gal" style="margin-top:.8rem">${GALLERY.map(([src,c]) => `<figure><img src="${esc(src)}" alt="${esc(L(c))}" loading="lazy"><figcaption>${esc(L(c))}</figcaption></figure>`).join('')}</div>`;
+function viewAlbergue(){
+  const h = DATA.hostel;
+  const contact = `<div class="meta" style="flex-direction:column;gap:.35rem">
+      <span>${ico('pin')}${esc(h.address)}</span>
+      ${h.phones.map(p => kiosk ? `<span>${ico('phone')}${esc(p)}</span>` : `<span>${ico('phone')}<a href="tel:${esc(p.replace(/\s/g,''))}" style="color:inherit">${esc(p)}</a></span>`).join('')}
+      <span>${ico('chat')}WhatsApp ${esc(h.whatsapp)}</span>
+      <span>${ico('mail')}${esc(h.email)}</span>
+      <span>${ico('star')}${esc(h.social)}</span></div>`;
+  const rows = [
+    {icon:'star', title:t('a_about'), text:t('a_about_d')},
+    {icon:'clock', title:t('a_hours'), text:fill(t('a_hours_d'),{in:h.checkin,out:h.checkout}), p:!(has(h.checkin)&&has(h.checkout))},
+    {icon:'wifi', title:t('a_wifi'), text:fill(t('a_wifi_d'),{ssid:h.wifi.ssid,pass:h.wifi.pass}), p:!has(h.wifi.ssid)},
+    {icon:'wash', title:t('a_laundry'), text:fill(t('a_laundry_d'),{wash:h.laundry.wash,dry:h.laundry.dry}), p:!has(h.laundry.wash)},
+    {icon:'bag', title:t('a_bag'), text:fill(t('a_bag_d'),{place:L(h.bag.place),time:h.bag.time}), p:!has(h.bag.time)},
+    {icon:'list', title:t('a_rules'), text:fill(t('a_rules_d'),{quiet:h.quiet}), p:!has(h.quiet)},
+    {icon:'home', title:t('a_fac'), text:t('a_fac_d'), extra:gallery()},
+    {icon:'fork', title:t('a_meals'), text:t('a_meals_d')},
+    {icon:'info', title:t('a_more'), text:t('a_more_d')},
+    {icon:'phone', title:t('a_contact'), text:'', extra:contact, maps:h.maps}
+  ];
+  return head('albergue') + `<div class="list" style="--c:${SECTIONS.albergue.c}">${rows.map(r => item(Object.assign({where:false}, r))).join('')}</div>`;
+}
+
+function price(p){ return has(p) ? esc(p) : (showDraft ? `<span class="chip" style="margin:0">${esc(t('pending'))}</span>` : ''); }
+
+function viewDesayunos(){
+  const b = DATA.breakfast;
+  const items = b.items.filter(i => showDraft || has(i.price));
+  return head('desayunos', t('d_intro')) + `<div class="list" style="--c:${SECTIONS.desayunos.c}">
+    ${(has(b.hours) || showDraft) ? `<div class="note">${ico('clock')} ${esc(t('hours'))}: <b>${esc(b.hours || '—')}</b>${has(b.hours)?'':chip({p:1})}</div>` : ''}
+    <div class="menu" style="--c:#B86E00">${items.map(i => `<div class="mi"><b>${esc(L(i.n))}</b><span class="pr">${price(i.price)}</span></div>`).join('')}</div></div>`;
+}
+
+function viewMasajes(){
+  const m = DATA.massage;
+  const rows = m.machines.map(x => item({icon:x.icon, title:L(x.n), text:L(x.d), p:x.p, where:false,
+    extra: `<div class="meta"><span>${ico('cash')}${has(x.price) ? esc(fill(t('m_price'),{price:x.price,min:x.minutes})) : esc('— €')}</span></div>`})).join('');
+  return head('masajes', t('m_intro')) + `<div class="list" style="--c:${SECTIONS.masajes.c}">${rows}
+    ${showDraft || !m.machines.some(x=>x.p) ? `<h3 class="sec-title" style="margin:.6rem 0 0">${esc(t('m_how'))}${chip({p:1})}</h3>
+    <ol class="steps">${m.steps.map(s => `<li>${esc(L(s))}</li>`).join('')}</ol>
+    <p class="note">${ico('info')} ${esc(L(m.caution))}</p>` : ''}</div>`;
+}
+
+function profileSVG(){
+  const pts = DATA.camino.profile, W = innerWidth < 600 ? 640 : 1000, H = innerWidth < 600 ? 330 : 300, pad = {l:56,r:24,t:40,b:46};
+  const maxK = pts[pts.length-1][0], minA = 200, maxA = 420;
+  const X = k => pad.l + k/maxK*(W-pad.l-pad.r), Y = a => pad.t + (1-(a-minA)/(maxA-minA))*(H-pad.t-pad.b);
+  const line = pts.map((p,i) => (i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+  const area = line + ` L${X(maxK)} ${H-pad.b} L${X(0)} ${H-pad.b}Z`;
+  const split = X(DATA.camino.stages[0].km);
+  const grid = [250,300,350,400].map(a => `<line x1="${pad.l}" x2="${W-pad.r}" y1="${Y(a)}" y2="${Y(a)}" stroke="currentColor" opacity=".12"/><text x="${pad.l-10}" y="${Y(a)+6}" text-anchor="end" font-size="${W<1000?22:17}" fill="currentColor" opacity=".55">${a}</text>`).join('');
+  const marks = DATA.camino.marks.map(([k,n],i) => {
+    const a = pts.reduce((b,p) => Math.abs(p[0]-k) < Math.abs(b[0]-k) ? p : b)[1];
+    const anchor = i === 0 ? 'start' : i === DATA.camino.marks.length-1 ? 'end' : 'middle';
+    const up = i % 2 === 0;
+    return `<circle cx="${X(k)}" cy="${Y(a)}" r="6" fill="#fff" stroke="#7E1515" stroke-width="3"/>
+      <text x="${X(k)}" y="${up ? Y(a)-16 : H-pad.b+30}" text-anchor="${anchor}" font-size="${W<1000?23:19}" font-weight="700" fill="currentColor">${esc(n)}</text>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('c_profile'))}">
+    <defs><linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8C1C1C" stop-opacity=".38"/><stop offset="1" stop-color="#8C1C1C" stop-opacity=".03"/></linearGradient></defs>
+    ${grid}<path d="${area}" fill="url(#pf)"/><path d="${line}" fill="none" stroke="#7E1515" stroke-width="4" stroke-linejoin="round"/>
+    <line x1="${split}" x2="${split}" y1="${pad.t-10}" y2="${H-pad.b}" stroke="#AA8453" stroke-width="3" stroke-dasharray="6 6"/>
+    ${marks}</svg>`;
+}
+
+function viewCamino(){
+  const c = DATA.camino, ch = c.confirmed ? '' : chip({p:1});
+  const fig = (km, label, main) => `<div class="fig ${main?'main':''}"><div class="n">${kmFmt(km)}<small> km</small></div><div class="h">≈ ${esc(hoursFmt(km))}</div><div class="l">${esc(label)}</div></div>`;
+  const stages = c.stages.map((s,i) => `<article class="stage">
+      <div class="t"><h3>${i+1}. ${esc(s.from)} → ${esc(s.to)}</h3><span class="km">${kmFmt(s.km)} km · ${esc(hoursFmt(s.km))}</span>
+      <span class="diff ${s.diff==='m'?'m':''}">${esc(t(s.diff==='m'?'c_mid':'c_easy'))}</span></div>
+      <p>${esc(L(s.d))}</p></article>`).join('');
+  return head('camino', t('c_intro',{pace:CONFIG.pace})) + `<div class="list">
+    <div class="big3">${fig(c.cathedral, t('c_cathedral'), true)}${fig(c.city, t('c_city'))}${fig(c.gozo, t('c_gozo'))}</div>
+    ${ch ? `<p class="note">${ch}</p>` : ''}
+    <h3 class="sec-title" style="margin:.6rem 0 0">${esc(t('c_stages'))}</h3>${stages}
+    <h3 class="sec-title" style="margin:.6rem 0 0">${esc(t('c_profile'))}</h3>
+    <div class="prof">${profileSVG()}<div class="cap">${esc(t('c_profile_n'))}</div></div>
+    <p class="note">${ico('info')} ${esc(t('c_tip'))}</p></div>`;
+}
+
+function viewPlaces(id, list, intro, after){
+  const rows = list.map(x => item({icon:x.icon, title:L(x.n), text:L(x.d), p:x.p, addr:x.addr, hours:x.hours, maps:x.maps, img:x.img})).join('');
+  return head(id, intro) + `<div class="list" style="--c:${SECTIONS[id].c}">${rows}${after ? `<p class="note">${esc(after)}</p>` : ''}</div>`;
+}
+
+/* ---------- asistente ---------- */
+const QUICK = [
+  ['q_santiago','santiago','var(--c-alb)'],['q_stage','stage','var(--c-cam)'],['q_wifi','wifi','var(--c-alb)'],
+  ['q_hours','hours','var(--c-alb)'],['q_breakfast','breakfast','var(--c-des)'],['q_eat','eat','var(--c-com)'],
+  ['q_pharmacy','pharmacy','var(--c-ser)'],['q_laundry','laundry','var(--c-alb)'],['q_cheese','cheese','var(--c-arz)']
+];
+function viewAsistente(){
+  return `<section class="ast-stage">
+      <button class="mute" id="muteBtn">${ico(muted?'soundoff':'sound')}${esc(t('as_mute'))}</button>
+      <div class="orb" id="orbBig">${face(true)}</div>
+      <div class="name">${esc(aName())}</div><div class="role">Albergue ${esc(CONFIG.brandName)}</div>
+      <div class="bubble" id="bubble" aria-live="polite">${esc(chat.last || t('as_hello',{n:aName()}))}</div>
+    </section>
+    <form class="ask" id="askForm" autocomplete="off">
+      <input id="askIn" type="text" enterkeyhint="send" placeholder="${esc(t('as_ph'))}" ${kiosk?'readonly inputmode="none"':''}>
+      <button class="round" type="submit" aria-label="send">${ico('send')}</button>
+      <button class="round mic" type="button" id="micBtn" aria-label="mic">${ico('mic')}</button>
+    </form>
+    <div class="status" id="status">${esc(t('as_tap'))}</div>
+    <div class="kb ${kiosk?'on':''}" id="kb"></div>
+    <div class="quick">${QUICK.map(([k,intent,c]) => `<button style="--q:${c}" data-q="${intent}">${esc(t(k))}</button>`).join('')}</div>`;
+}
+
+/* =====================================================================
+   6 · NAVEGACIÓN
+   ===================================================================== */
+let current = '';
+function render(){
+  const id = (location.hash || '').slice(1);
+  current = SECTIONS[id] ? id : '';
+  document.documentElement.lang = lang;
+  const v = $('#view');
+  const html = current === '' ? viewHome()
+    : current === 'albergue' ? viewAlbergue()
+    : current === 'desayunos' ? viewDesayunos()
+    : current === 'masajes' ? viewMasajes()
+    : current === 'camino' ? viewCamino()
+    : current === 'arzua' ? viewPlaces('arzua', DATA.arzua.filter(visible), t('ar_intro'))
+    : current === 'comer' ? viewPlaces('comer', DATA.food.filter(visible), t('f_intro'), showDraft ? t('f_more') : '')
+    : current === 'servicios' ? viewPlaces('servicios', DATA.services.filter(visible), t('sv_intro'))
+    : viewAsistente();
+  $('#app').classList.toggle('fit', current === '');
+  v.innerHTML = `<div class="view">${html}</div>`;
+  renderNav();
+  $('#langCode').textContent = lang.toUpperCase();
+  $('#draft').hidden = !showDraft; $('#draft').textContent = t('draftBanner');
+  if (current === 'asistente') mountAssistant();
+  startVideos();
+  window.scrollTo(0,0);
+}
+function go(id){ if (('#'+id) === location.hash || (!id && !location.hash)) render(); else location.hash = id; }
+window.addEventListener('hashchange', () => { stopAll(); render(); });
+
+function renderNav(){
+  const b = (id, icon, label, mid) => `<button class="${current===id?'on':''} ${mid?'mid':''}" data-go="${id}">${mid ? `<span class="b">${ico(icon)}</span>` : ico(icon)}<span>${esc(label)}</span></button>`;
+  $('#nav').innerHTML = b('', 'home', t('home')) + b('camino','shell', t('s_camino')) + b('asistente','mic', aName(), true)
+    + b('albergue','bed', t('s_albergue')) + `<button data-lang="1">${ico('globe')}<span>${esc(t('language'))}</span></button>`;
+}
+
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); return; }
+  if (e.target.closest('[data-lang]')) { openLang(); return; }
+  const q = e.target.closest('[data-q]'); if (q) { ask(q.textContent, q.dataset.q); return; }
+  const l = e.target.closest('[data-setlang]'); if (l) { setLang(l.dataset.setlang); return; }
+  const op = e.target.closest('[data-open]'); if (op) { go(op.dataset.open); return; }
+});
+$('#langBtn').addEventListener('click', openLang);
+$('#langIco').innerHTML = ico('globe');
+function openLang(){
+  $('#langTitle').textContent = t('chooseLang');
+  $('#langs').innerHTML = CONFIG.langs.map(c => `<button class="${c===lang?'on':''}" data-setlang="${c}" lang="${c}"><span>${esc(LANG_NAMES[c])}</span><span>${c.toUpperCase()}</span></button>`).join('');
+  $('#langSheet').classList.add('on');
+}
+$('#langSheet').addEventListener('click', e => { if (e.target.id === 'langSheet') $('#langSheet').classList.remove('on'); });
+function setLang(c){
+  lang = c; try { localStorage.setItem('vl-lang', c); } catch(e){}
+  $('#langSheet').classList.remove('on'); chat.last = ''; stopAll(); render();
+}
+
+/* =====================================================================
+   7 · VOZ (síntesis) — tts.php y, si falla, la voz del navegador
+   ===================================================================== */
+let muted = false;
+const TTS = {audio:null, ctx:null, analyser:null, src:null, raf:0, unlocked:false, serverOk:true};
+const canServer = () => CONFIG.voice.endpoint && /^https?:$/.test(location.protocol) && TTS.serverOk;
+
+function unlockAudio(){
+  if (TTS.unlocked) return; TTS.unlocked = true;
+  try {
+    TTS.audio = new Audio();
+    TTS.audio.setAttribute('playsinline','');
+    TTS.audio.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+    TTS.audio.play().catch(()=>{});
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (C) { TTS.ctx = new C(); TTS.ctx.resume && TTS.ctx.resume(); }
+  } catch(e){}
+  try { if ('speechSynthesis' in window) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } } catch(e){}
+}
+document.addEventListener('pointerdown', unlockAudio, {once:false, passive:true});
+
+function setLevel(v){ document.querySelectorAll('.orb').forEach(o => o.style.setProperty('--lvl', v.toFixed(3))); }
+function talking(on){
+  document.querySelectorAll('.orb').forEach(o => {
+    const vi = o.querySelector('video.vi'), vt = o.querySelector('video.vt');
+    if (!vi || !vt) return;
+    if (on) { try { vt.currentTime = 0; } catch(e){} vt.play().catch(()=>{}); vt.classList.add('on'); vi.classList.remove('on'); }
+    else { vt.classList.remove('on'); vi.classList.add('on'); vi.play().catch(()=>{}); setTimeout(() => vt.pause(), 350); }
+  });
+  if (!on) { cancelAnimationFrame(TTS.raf); setLevel(0); }
+}
+function levelLoop(){
+  if (!TTS.analyser) return;
+  const d = new Uint8Array(TTS.analyser.frequencyBinCount); TTS.analyser.getByteFrequencyData(d);
+  let s = 0; for (let i = 2; i < 30; i++) s += d[i];
+  setLevel(Math.min(1, s/28/120)); TTS.raf = requestAnimationFrame(levelLoop);
+}
+let fakeT = 0;
+function fakeLevel(on){ clearInterval(fakeT); if (on) fakeT = setInterval(() => setLevel(.25 + Math.random()*.55), 120); else setLevel(0); }
+
+async function speakServer(text){
+  const r = await fetch(CONFIG.voice.endpoint, {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({text, lang, rate: CONFIG.voice.rate})});
+  if (!r.ok) throw new Error('tts ' + r.status);
+  const blob = await r.blob();
+  if (blob.size < 512 || blob.type.indexOf('audio') < 0) throw new Error('tts sin audio');
+  const url = URL.createObjectURL(blob);
+  const a = TTS.audio || (TTS.audio = new Audio());
+  if (TTS.ctx && !TTS.src) {
+    try { TTS.src = TTS.ctx.createMediaElementSource(a); TTS.analyser = TTS.ctx.createAnalyser(); TTS.analyser.fftSize = 256;
+      TTS.src.connect(TTS.analyser); TTS.analyser.connect(TTS.ctx.destination); } catch(e){ TTS.analyser = null; }
+  }
+  if (TTS.ctx && TTS.ctx.state === 'suspended') { try { await TTS.ctx.resume(); } catch(e){} }
+  a.src = url;
+  return new Promise((res, rej) => {
+    a.onplaying = () => { talking(true); if (TTS.analyser) levelLoop(); else fakeLevel(true); };
+    a.onended = () => { talking(false); fakeLevel(false); URL.revokeObjectURL(url); res(); };
+    a.onerror = () => { talking(false); fakeLevel(false); URL.revokeObjectURL(url); rej(new Error('audio')); };
+    a.play().catch(rej);
+  });
+}
+/* Voz del navegador: puntúa todas las voces instaladas y se queda con la más natural.
+   Prioridad: neuronales de Edge («Online (Natural)»), mejoradas/premium de iPhone y Mac,
+   voces de Google en Chrome; siempre femeninas; nunca las masculinas ni las de efectos. */
+const FEMALE = /female|mujer|femme|frau|donna|elvira|ximena|dalia|abril|irene|estrella|triana|vera|laia|sabela|monica|mónica|paulina|marisol|lucia|lucía|helena|laura|sonia|libby|maisie|ava|aria|jenny|emma|michelle|samantha|karen|serena|kate|moira|tessa|fiona|katja|amala|seraphina|anna|petra|marlene|vicki|denise|eloise|vivienne|amelie|amélie|audrey|aurelie|marie|celine|elsa|isabella|fiammetta|alice|federica|paola|sunhi|sun-hi|yuna|sora|jimin|seoyeon|nora/i;
+const MALE = /\b(male|hombre|homme|mann|uomo|jorge|juan|pablo|diego|raul|raúl|alvaro|álvaro|carlos|enrique|antonio|roi|ryan|guy|daniel|david|mark|george|james|thomas|tom|aaron|arthur|oliver|conrad|stefan|killian|henri|remy|paul|cosimo|luca|giorgio|benigno|injoon|hyunsu)\b/i;
+const NOVELTY = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;
+function scoreVoice(v){
+  const n = v.name; let sc = 0;
+  if (NOVELTY.test(n)) return -999;
+  if (/natural|neural/i.test(n)) sc += 60;           // Edge: «Microsoft Elvira Online (Natural)»
+  if (/premium/i.test(n)) sc += 55;                  // iPhone / Mac
+  if (/enhanced|mejorada|améliorée|verbessert|migliorata/i.test(n)) sc += 45;
+  if (/online/i.test(n)) sc += 15;
+  if (/google/i.test(n)) sc += 30;                   // Chrome
+  if (/siri/i.test(n)) sc += 25;
+  if (FEMALE.test(n)) sc += 40;
+  if (MALE.test(n)) sc -= 120;
+  if (/microsoft/i.test(n) && !/natural|online/i.test(n)) sc -= 20;   // voces SAPI antiguas de Windows
+  if (v.localService === false) sc += 5;
+  return sc;
+}
+function pickVoice(code){
+  const vs = speechSynthesis.getVoices(); if (!vs.length) return null;
+  const c = code.toLowerCase(), base = c.slice(0,2);
+  const cand = vs.filter(v => v.lang.replace('_','-').toLowerCase().indexOf(base) === 0);
+  if (!cand.length) return null;
+  cand.sort((x,y) => (scoreVoice(y) + (y.lang.replace('_','-').toLowerCase() === c ? 8 : 0)) - (scoreVoice(x) + (x.lang.replace('_','-').toLowerCase() === c ? 8 : 0)));
+  return cand[0];
+}
+let voicesReady = null;
+function voicesLoaded(){
+  if (!('speechSynthesis' in window)) return Promise.resolve();
+  if (speechSynthesis.getVoices().length) return Promise.resolve();
+  return voicesReady || (voicesReady = new Promise(r => { speechSynthesis.onvoiceschanged = () => r(); setTimeout(r, 1500); }));
+}
+// Trocea por frases: suena con pausas naturales y evita que Chrome corte a los ~15 s
+function sentences(text){
+  const parts = String(text).replace(/\s+/g,' ').match(/[^.!?。¡¿]+[.!?。]*|[¡¿][^.!?]+[.!?]*/g) || [text];
+  const out = []; let cur = '';
+  for (const p of parts.map(x => x.trim()).filter(Boolean)) { if ((cur + ' ' + p).length < 180) cur = (cur ? cur + ' ' : '') + p; else { if (cur) out.push(cur); cur = p; } }
+  if (cur) out.push(cur);
+  return out;
+}
+async function speakBrowser(text){
+  if (!('speechSynthesis' in window)) return;
+  await voicesLoaded();
+  speechSynthesis.cancel();
+  let code = CONFIG.voice.browserLang[lang], v = pickVoice(code);
+  if (!v && CONFIG.voice.browserFallback[lang]) { code = CONFIG.voice.browserFallback[lang]; v = pickVoice(code); }
+  const natural = v && /natural|neural|premium|enhanced|mejorada|google|siri/i.test(v.name);
+  const chunks = sentences(text), myTurn = ++speakBrowser.turn;
+  talking(true); fakeLevel(true);
+  for (const chunk of chunks) {
+    if (myTurn !== speakBrowser.turn) break;
+    await new Promise(res => {
+      const u = new SpeechSynthesisUtterance(chunk);
+      u.lang = code; if (v) u.voice = v;
+      u.rate = CONFIG.voice.rate * (natural ? 1 : 0.95);   // las voces básicas suenan menos robóticas un pelín más lentas
+      u.pitch = 1;
+      u.onend = u.onerror = () => res();
+      speechSynthesis.speak(u);
+    });
+  }
+  if (myTurn === speakBrowser.turn) { talking(false); fakeLevel(false); }
+}
+speakBrowser.turn = 0;
+async function speak(text){
+  if (muted || !text) return;
+  stopSpeech();
+  if (canServer()) {
+    try { await speakServer(text); return; }
+    catch(e){ console.warn('[tótem] tts.php no disponible, uso la voz del navegador:', e.message); TTS.serverOk = false; }
+  }
+  await speakBrowser(text);
+}
+function stopSpeech(){
+  try { if (TTS.audio) { TTS.audio.pause(); } } catch(e){}
+  speakBrowser.turn++;
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch(e){}
+  talking(false); fakeLevel(false);
+}
+if ('speechSynthesis' in window) { speechSynthesis.getVoices(); }
+
+/* =====================================================================
+   8 · ESCUCHA (micrófono)
+   ===================================================================== */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const STT = {rec:null, on:false};
+function setStatus(s){ const el = $('#status'); if (el) el.textContent = s; }
+function micUI(on){ STT.on = on; const b = $('#micBtn'); if (b) b.classList.toggle('on', on); document.querySelectorAll('.orb').forEach(o => o.classList.toggle('listen', on)); }
+function listen(){
+  if (STT.on) { try { STT.rec.stop(); } catch(e){} return; }
+  if (!SR) { setStatus(t('as_nomic')); toast(t('as_nomic')); return; }
+  stopSpeech();
+  const r = new SR(); STT.rec = r;
+  r.lang = CONFIG.voice.browserLang[lang]; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+  let finalTxt = '';
+  r.onstart = () => { micUI(true); setStatus(t('as_listen')); };
+  r.onresult = e => {
+    let txt = ''; for (let i = 0; i < e.results.length; i++) { txt += e.results[i][0].transcript; if (e.results[i].isFinal) finalTxt = txt; }
+    const inp = $('#askIn'); if (inp) inp.value = txt;
+  };
+  r.onerror = e => { micUI(false); setStatus(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? t('as_denied') : t('as_tap')); };
+  r.onend = () => { micUI(false); const v = (finalTxt || ($('#askIn')||{}).value || '').trim(); if (v) ask(v); else setStatus(t('as_tap')); };
+  try { r.start(); } catch(e){ micUI(false); setStatus(t('as_nomic')); }
+}
+
+/* =====================================================================
+   9 · CEREBRO DEL ASISTENTE — responde con los mismos datos del tótem
+   ===================================================================== */
+const norm = s => ' ' + String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[¿?¡!.,;:()"']/g,' ').replace(/\s+/g,' ') + ' ';
+const KW = {
+  santiago:['santiago','catedral','cathedral','kathedrale','cattedrale','obradoiro','falta','faltan','quedan','queda','kilometr','quilometr','chilometr','distanc','how far','wie weit','loin','manca','산티아고','대성당','거리','남았'],
+  stage:['etapa','stage','etappe','etape','tappa','perfil','profile','pedrouzo','manana','mana','tomorrow','morgen','demain','domani','dificil','difficult','다음','구간','내일'],
+  hours:['hora','horario','salir','salida','saida','entrada','check','abre','cierra','pecha','leave','checkout','uhr','heure','partir','orario','체크','퇴실','시간'],
+  wifi:['wifi','wi-fi','wi fi','internet','clave','contrasena','contrasinal','password','passwort','mot de passe','와이파이','비밀번호'],
+  laundry:['lavar','lavadora','secadora','ropa','roupa','lavanderia','lavandaria','laundry','wash','dryer','wasch','trockner','lessive','linge','laver','lavatrice','bucato','세탁','빨래'],
+  bag:['mochila','backpack','rucksack','sac','zaino','transporte','transfer','배낭'],
+  meals:['picnic','bocadillo','celiac','celiaco','vegan','vegano','vegetarian','vegetariano','vexetariano','gluten','glutenfrei','sans gluten','senza glutine','encargo','reserva','비건','채식','글루텐'],
+  rules:['norma','regla','rule','regel','regle','regol','silencio','silence','quiet','ruhe','규칙'],
+  facilities:['ascensor','aparcamiento','aparcadoiro','parking','parken','cocina','cocinar','cocina','kitchen','cook','kuche','kueche','cuisine','cucina','jardin','garden','lift','elevator','aufzug','ascenseur','ascensore','주차','주방','엘리베이터'],
+  contact:['telefono','llamar','chamar','contact','phone','kontakt','telefon','appeler','chiamare','email','correo','direccion','enderezo','address','adresse','indirizzo','연락','전화','주소'],
+  breakfast:['desayun','almorzo','breakfast','fruhstuck','fruehstueck','petit','colazione','cafe','coffee','kaffee','caffe','tostada','toast','zumo','juice','아침','커피'],
+  massage:['masaj','masax','massag','sillon','piernas','pernas','legs','beine','jambes','gambe','마사지'],
+  pharmacy:['farmacia','pharmacy','apotheke','pharmacie','약국','medicin','medicamento','ampolla','blister'],
+  health:['medico','salud','saude','doctor','arzt','medecin','urgenc','hospital','enfermer','nurse','병원','의사'],
+  sos:['112','emergen','notfall','urgence','emergenza','policia','police','응급'],
+  church:['iglesia','igrexa','misa','church','mass','kirche','messe','eglise','chiesa','교회','성당','미사'],
+  atm:['cajero','caixeiro','dinero','cartos','atm','cash','geldautomat','geld','distributeur','argent','bancomat','soldi','현금'],
+  shop:['supermercado','super','tienda','compra','comprar','shop','grocery','einkauf','supermarkt','magasin','courses','supermercato','spesa','마트','슈퍼'],
+  bus:['bus','autobus','pullman','autocar','taxi','버스'],
+  eat:['comer','cenar','cear','comida','cena','restaurant','eat','dinner','lunch','essen','abendessen','manger','diner','mangiare','pranzo','식당','저녁','nene','plaza'],
+  cheese:['queso','queixo','cheese','kase','kaese','fromage','formaggio','치즈'],
+  see:['ver','visitar','visita','see','visit','sehen','besuch','voir','visiter','vedere','madalena','iglesia','monument','que hacer','what to do','관광','볼거리'],
+  hi:['hola','ola','hello','hi','hey','hallo','bonjour','salut','ciao','buenos dias','안녕'],
+  thanks:['gracias','grazas','thank','danke','merci','grazie','감사','고마']
+};
+const ascii = s => /^[\x00-\x7f]+$/.test(s);
+function detect(text){
+  const n = norm(text); let best = null, score = 0;
+  for (const k in KW) {
+    let s = 0;
+    for (const w of KW[k]) { const ww = norm(w).trim(); if (!ww) continue;
+      if (ascii(ww) ? n.includes(' ' + ww) : n.includes(ww)) s += ww.length + (k === 'hi' || k === 'thanks' ? -2 : 0); }
+    if (s > score) { score = s; best = k; }
+  }
+  return score >= 2 ? best : null;
+}
+const svc = id => DATA.services.find(s => s.id === id);
+function place(x){
+  // texto hablado para un servicio o lugar
+  if (x.p && !has(x.addr)) return {text: L(x.n) + '. ' + t('as_pending'), pending:true};
+  return {text: [L(x.n), L(x.d), x.addr, has(x.hours) ? t('hours') + ': ' + x.hours : ''].filter(Boolean).join('. ')};
+}
+function listJoin(arr){
+  if (arr.length < 2) return arr.join('');
+  const and = {es:' y ', gl:' e ', en:' and ', de:' und ', fr:' et ', it:' e ', ko:', '}[lang] || ', ';
+  return arr.slice(0,-1).join(', ') + and + arr[arr.length-1];
+}
+function answer(intent){
+  const h = DATA.hostel, c = DATA.camino;
+  const P = (cond, txt) => cond ? txt : t('as_pending');
+  switch (intent) {
+    case 'santiago': return {text:t('a_santiago',{km:kmFmt(c.cathedral), h:hoursFmt(c.cathedral), gozo:kmFmt(c.gozo)}), open:'camino'};
+    case 'stage': { const s = c.stages[0]; return {text:t('a_stage',{from:s.from,to:s.to,km:kmFmt(s.km),h:hoursFmt(s.km),d:L(s.d)}), open:'camino'}; }
+    case 'hours': return {text:P(has(h.checkin), fill(t('a_hours_d'),{in:h.checkin,out:h.checkout})), open:'albergue'};
+    case 'wifi': return {text:P(has(h.wifi.ssid), fill(t('a_wifi_d'),{ssid:h.wifi.ssid,pass:h.wifi.pass})), open:'albergue'};
+    case 'laundry': return {text:P(has(h.laundry.wash), fill(t('a_laundry_d'),{wash:h.laundry.wash,dry:h.laundry.dry})), open:'albergue'};
+    case 'bag': return {text:P(has(h.bag.time), fill(t('a_bag_d'),{place:L(h.bag.place),time:h.bag.time})), open:'albergue'};
+    case 'rules': return {text:P(has(h.quiet), fill(t('a_rules_d'),{quiet:h.quiet})), open:'albergue'};
+    case 'facilities': return {text:t('a_fac_d'), open:'albergue'};
+    case 'meals': return {text:t('a_meals_d'), open:'albergue'};
+    case 'contact': return {text:`${h.address}. ${h.phones[0]}. WhatsApp ${h.whatsapp}. ${h.email}`, open:'albergue'};
+    case 'breakfast': { const it = DATA.breakfast.items.slice(0,5).map(i => L(i.n).toLowerCase());
+      return {text:t('a_breakfast',{list:listJoin(it)}) + (has(DATA.breakfast.hours) ? ' ' + t('hours') + ': ' + DATA.breakfast.hours + '.' : ''), open:'desayunos'}; }
+    case 'massage': return {text:DATA.massage.machines.map(m => L(m.n) + ': ' + L(m.d)).join(' '), open:'masajes'};
+    case 'eat': { const f = DATA.food.filter(x => !x.p || showDraft);
+      return {text:t('a_food',{list:listJoin(f.map(x => x.n))}) + ' ' + L(f[0].d), open:'comer'}; }
+    case 'cheese': return {text:L(DATA.arzua[0].d), open:'arzua'};
+    case 'see': return {text:DATA.arzua.slice(1,4).map(x => L(x.n) + ': ' + L(x.d)).join(' '), open:'arzua'};
+    case 'sos': return {text:L(svc('sos').n) + '. ' + L(svc('sos').d), open:'servicios'};
+    case 'pharmacy': case 'health': case 'church': case 'atm': case 'shop': case 'bus':
+      return Object.assign(place(svc(intent)), {open:'servicios'});
+    case 'hi': return {text:t('a_hi')};
+    case 'thanks': return {text:t('a_thanks')};
+  }
+  return null;
+}
+async function aiAnswer(text){
+  if (!CONFIG.ai.endpoint) return null;
+  try {
+    const hd = Object.assign({'Content-Type':'application/json'}, CONFIG.ai.apiKey ? {Authorization:'Bearer ' + CONFIG.ai.apiKey} : {});
+    const r = await fetch(CONFIG.ai.endpoint, {method:'POST', headers:hd, body:JSON.stringify({lang, centro:'Albergue Vía Láctea',
+      messages: chat.history.slice(-8).concat([{role:'user', content:text}])})});
+    if (!r.ok) return null; const d = await r.json();
+    return d.reply ? {text:d.reply, open:d.action || null} : null;
+  } catch(e){ return null; }
+}
+const chat = {history:[], last:''};
+async function ask(text, intent){
+  if (current !== 'asistente') { go('asistente'); setTimeout(() => ask(text, intent), 60); return; }
+  text = String(text || '').trim(); if (!text) return;
+  const inp = $('#askIn'); if (inp) inp.value = '';
+  const bub = $('#bubble'); bub.className = 'bubble user'; bub.textContent = text;
+  setStatus(t('as_think'));
+  let a = null;
+  if (!intent) a = await aiAnswer(text);
+  if (!a) a = answer(intent || detect(text));
+  if (!a) a = {text:t('as_unknown')};
+  chat.history.push({role:'user', content:text}, {role:'assistant', content:a.text});
+  chat.last = a.text;
+  bub.className = 'bubble';
+  bub.innerHTML = esc(a.text) + (a.open && SECTIONS[a.open] ? `<br><button class="open" data-open="${a.open}">${esc(t('as_open'))}: ${esc(t('s_'+a.open))} ${ico('next')}</button>` : '');
+  setStatus(t('as_tap'));
+  speak(a.text);
+}
+
+/* ---------- teclado en pantalla ---------- */
+const KEYS = { abc:['qwertyuiop','asdfghjklñ','zxcvbnm'], acc:['áéíóúüàèìò','âêôçãõäöß','¿?¡!,.\''] };
+let kbSet = 'abc';
+function kbRender(){
+  const k = $('#kb'); if (!k) return;
+  const rows = KEYS[kbSet].map((r,i) => `<div class="r">${[...r].map(c => `<button type="button" data-k="${esc(c)}">${esc(c)}</button>`).join('')}${i===2?`<button type="button" class="w" data-k="BK">⌫</button>`:''}</div>`).join('');
+  k.innerHTML = rows + `<div class="r"><button type="button" class="w" data-k="SET">${kbSet==='abc'?'áé?':'abc'}</button><button type="button" class="sp" data-k=" ">␣</button><button type="button" class="ok" data-k="OK">${ico('send')}</button></div>`
+    + (lang === 'ko' ? `<p class="note" style="text-align:center;margin:.3rem 0 0">${esc(t('as_kbko'))}</p>` : '');
+}
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('#kb [data-k]'); if (!b) return; e.preventDefault();
+  const inp = $('#askIn'), k = b.dataset.k;
+  if (k === 'BK') inp.value = inp.value.slice(0,-1);
+  else if (k === 'SET') { kbSet = kbSet === 'abc' ? 'acc' : 'abc'; kbRender(); }
+  else if (k === 'OK') ask(inp.value);
+  else inp.value += k;
+});
+
+function mountAssistant(){
+  kbRender();
+  $('#askForm').addEventListener('submit', e => { e.preventDefault(); ask($('#askIn').value); });
+  $('#micBtn').addEventListener('click', listen);
+  $('#muteBtn').addEventListener('click', () => { muted = !muted; if (muted) stopSpeech(); $('#muteBtn').innerHTML = ico(muted?'soundoff':'sound') + esc(t('as_mute')); });
+  if (!SR) setStatus(t('as_nomic'));
+}
+
+function stopAll(){ stopSpeech(); if (STT.on && STT.rec) { try { STT.rec.abort(); } catch(e){} micUI(false); } }
+
+/* =====================================================================
+   10 · TÓTEM: inactividad y pantalla de reclamo
+   ===================================================================== */
+let idleT = 0, attractT = 0, helloT = 0;
+function resetIdle(){
+  if (!kiosk) return;
+  clearTimeout(idleT); clearTimeout(attractT);
+  idleT = setTimeout(() => {
+    stopAll(); chat.history = []; chat.last = ''; lang = CONFIG.defaultLang; $('#langSheet').classList.remove('on');
+    if (location.hash) location.hash = ''; else render();
+    attractT = setTimeout(showAttract, Math.max(0, (CONFIG.attractSeconds - CONFIG.idleSeconds)) * 1000 + 1000);
+  }, CONFIG.idleSeconds * 1000);
+}
+function showAttract(){
+  const a = $('#attract'); a.classList.add('on');
+  let i = 0; clearInterval(helloT);
+  const tick = () => { const c = CONFIG.langs[i % CONFIG.langs.length]; $('#attractHello').textContent = I18N.hero[c]; $('#attractHello').lang = c; $('#attractTap').textContent = I18N.tapStart[c]; i++; };
+  tick(); helloT = setInterval(tick, 2600);
+  $('#attractKm').textContent = `Santiago · ${kmFmt(DATA.camino.cathedral)} km`;
+}
+$('#attract').addEventListener('pointerdown', () => { $('#attract').classList.remove('on'); clearInterval(helloT); resetIdle(); });
+if (kiosk) {
+  ['pointerdown','keydown','touchstart'].forEach(ev => document.addEventListener(ev, resetIdle, {passive:true}));
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  resetIdle(); setTimeout(showAttract, 400);
+}
+
+/* =====================================================================
+   11 · ARRANQUE
+   ===================================================================== */
+function toast(s){ const el = $('#toast'); el.textContent = s; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 3200); }
+function clock(){ $('#clock').textContent = new Date().toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'}); }
+(function brand(){
+  const r = document.documentElement.style;
+  if (CONFIG.theme.night) r.setProperty('--night', CONFIG.theme.night);
+  if (CONFIG.theme.arrow) r.setProperty('--arrow', CONFIG.theme.arrow);
+  if (CONFIG.theme.wine) r.setProperty('--wine', CONFIG.theme.wine);
+  $('#brandName').textContent = CONFIG.brandName;
+  if (CONFIG.theme.logo) { $('#logo').classList.add('img'); $('#logo').innerHTML = `<img src="${esc(CONFIG.theme.logo)}" alt="${esc('Albergue ' + CONFIG.brandName)}">`; $('#brandName').hidden = true; }
+  else $('#logo').innerHTML = ico('star');
+})();
+clock(); setInterval(clock, 15000);
+render();
+}
+</script>
+</body>
+</html>
