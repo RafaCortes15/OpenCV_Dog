@@ -235,6 +235,7 @@ svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stro
 .app.fit .card.ast{flex:none;min-height:0;padding:clamp(.7rem,1.6vh,1.5rem) 1.1rem;gap:1rem}
 .app.fit .card.ast .orb{width:clamp(3.6rem,8.5vh,8rem);height:clamp(3.6rem,8.5vh,8rem)}
 .app.fit .card.ast h2{font-size:clamp(1.25rem,min(5vw,3vh),2.1rem)}
+.app:not(.fit) .homegrid{grid-auto-rows:minmax(10rem,auto)}
 .homegrid{flex:1;min-height:0;grid-auto-rows:minmax(0,1fr);gap:clamp(.5rem,1.1vh,1rem)}
 .homegrid .card{min-height:0;height:100%;padding:clamp(.6rem,1.4vh,1.2rem);gap:.4rem;container-type:size}
 .homegrid .card h2{font-size:clamp(1.05rem,min(4.6vw,2.6vh),2rem)}
@@ -844,7 +845,7 @@ function render(){
     : current === 'comer' ? viewPlaces('comer', DATA.food.filter(visible), t('f_intro'), showDraft ? t('f_more') : '')
     : current === 'servicios' ? viewPlaces('servicios', DATA.services.filter(visible), t('sv_intro'))
     : viewAsistente();
-  $('#app').classList.toggle('fit', current === '');
+  applyFit();
   v.innerHTML = `<div class="view">${html}</div>`;
   renderNav();
   $('#langCode').textContent = lang.toUpperCase();
@@ -853,6 +854,11 @@ function render(){
   startVideos();
   window.scrollTo(0,0);
 }
+// La portada a pantalla completa es para pantallas verticales (tótem, móvil). En un monitor
+// horizontal se deja desplazar con normalidad, para que no se aplaste.
+const fitOK = () => innerHeight >= innerWidth * 0.8;
+function applyFit(){ $('#app').classList.toggle('fit', current === '' && fitOK()); }
+addEventListener('resize', applyFit);
 function go(id){ if (('#'+id) === location.hash || (!id && !location.hash)) render(); else location.hash = id; }
 window.addEventListener('hashchange', () => { stopAll(); render(); });
 

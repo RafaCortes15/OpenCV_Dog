@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vista tótem · Albergue Vía Láctea</title>
+<style>
+/* Vista previa del tótem en un monitor horizontal.
+   vista.html                → pantalla vertical 1080×1920 a escala, centrada
+   vista.html?rotar=90       → toda la app girada 90° para un monitor físicamente en vertical
+   vista.html?rotar=-90      → igual, girada hacia el otro lado
+   Añade &kiosk=1 para probar también el modo tótem (reclamo, teclado, reinicio). */
+html,body{margin:0;height:100%;background:#1a0b0a;overflow:hidden}
+.stage{position:fixed;left:50%;top:50%;transform-origin:0 0}
+iframe{display:block;border:0;background:#F8F5F0}
+.bar{position:fixed;right:12px;top:12px;display:flex;gap:8px;z-index:2;opacity:.25;transition:opacity .2s;font:600 13px/1 system-ui,sans-serif}
+.bar:hover{opacity:1}
+.bar a,.bar button{color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:9px 14px;text-decoration:none;cursor:pointer;font:inherit}
+.frame{position:absolute;inset:-10px;border-radius:26px;border:10px solid #000;pointer-events:none;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="?">Escala</a><a href="?rotar=90">Girar 90°</a><a href="?rotar=-90">Girar −90°</a>
+  <button id="fs">Pantalla completa</button>
+</div>
+<div class="stage" id="stage"><iframe id="app" allow="microphone; autoplay; fullscreen" title="Tótem"></iframe><div class="frame" id="frame"></div></div>
+<script>
+{
+  const q = new URLSearchParams(location.search);
+  const rot = parseInt(q.get('rotar') || '0', 10);
+  const W = 1080, H = 1920;                       // tótem 27" vertical
+  const app = document.getElementById('app'), stage = document.getElementById('stage');
+  app.src = 'index.html' + (q.get('kiosk') === '1' ? '?kiosk=1' : '') + location.hash;
+  if (rot) document.getElementById('frame').remove();
+  function layout(){
+    const vw = innerWidth, vh = innerHeight;
+    if (rot) {
+      // El iframe tiene el tamaño de la pantalla con los lados cambiados y se gira entero:
+      // dentro, la app ve una pantalla vertical de verdad.
+      app.style.width = vh + 'px'; app.style.height = vw + 'px';
+      stage.style.left = '0'; stage.style.top = '0';
+      stage.style.transform = rot > 0 ? `translate(${vw}px,0) rotate(90deg)` : `translate(0,${vh}px) rotate(-90deg)`;
+    } else {
+      const s = Math.min((vw - 40) / W, (vh - 40) / H);
+      app.style.width = W + 'px'; app.style.height = H + 'px';
+      stage.style.left = '50%'; stage.style.top = '50%';
+      stage.style.transform = `scale(${s}) translate(${-W/2}px,${-H/2}px)`;
+    }
+  }
+  addEventListener('resize', layout); layout();
+  document.getElementById('fs').onclick = () => { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(()=>{}); };
+}
+</script>
+</body>
+</html>
