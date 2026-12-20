@@ -461,8 +461,8 @@ const I18N = {
   s_albergue: M('El albergue','O albergue','The hostel','Die Herberge','L\'auberge','L\'ostello','알베르게'),
   s_albergue_d: M('Horarios, wifi, lavandería, normas','Horarios, wifi, lavandaría, normas','Times, wifi, laundry, rules','Zeiten, WLAN, Wäsche, Regeln','Horaires, wifi, linge, règles','Orari, wifi, lavanderia, regole','시간, 와이파이, 세탁, 규칙'),
   s_asistente: M('Asistente','Asistente','Assistant','Assistentin','Assistante','Assistente','도우미'),
-  s_desayunos: M('Desayunos','Almorzos','Breakfast','Frühstück','Petit-déjeuner','Colazione','아침 식사'),
-  s_desayunos_d: M('Carta y precios','Carta e prezos','Menu and prices','Karte und Preise','Carte et prix','Menù e prezzi','메뉴와 가격'),
+  s_desayunos: M('Comidas','Comidas','Meals','Essen','Repas','Pasti','식사'),
+  s_desayunos_d: M('Picnic, desayuno y menú','Picnic, almorzo e menú','Picnic, breakfast, set menu','Picknick, Frühstück, Menü','Pique-nique, petit-déj., menu','Picnic, colazione, menù','피크닉, 아침, 정식'),
   s_masajes: M('Masaje','Masaxe','Massage','Massage','Massage','Massaggio','마사지'),
   s_masajes_d: M('Máquinas, precios y uso','Máquinas, prezos e uso','Machines, prices, how to','Geräte, Preise, Bedienung','Appareils, prix, mode d\'emploi','Macchine, prezzi, uso','기계, 가격, 이용법'),
   s_camino: M('El Camino','O Camiño','The Camino','Der Weg','Le Chemin','Il Cammino','까미노'),
@@ -774,12 +774,10 @@ function viewAlbergue(){
 
 function price(p){ return has(p) ? esc(p) : (showDraft ? `<span class="chip" style="margin:0">${esc(t('pending'))}</span>` : ''); }
 
+// Sección «Comidas» (la ruta sigue siendo #desayunos): picnic, desayuno y menú por encargo
 function viewDesayunos(){
-  const b = DATA.breakfast;
-  const items = b.items.filter(i => showDraft || has(i.price));
-  return head('desayunos', t('d_intro')) + `<div class="list" style="--c:${SECTIONS.desayunos.c}">
-    ${(has(b.hours) || showDraft) ? `<div class="note">${ico('clock')} ${esc(t('hours'))}: <b>${esc(b.hours || '—')}</b>${has(b.hours)?'':chip({p:1})}</div>` : ''}
-    <div class="menu" style="--c:#B86E00">${items.map(i => `<div class="mi"><b>${esc(L(i.n))}</b><span class="pr">${price(i.price)}</span></div>`).join('')}</div></div>`;
+  return head('desayunos', t('a_meals_d')) + `<div class="list" style="--c:${SECTIONS.desayunos.c}">
+    <div class="menu" style="--c:#8A5A12">${DATA.meals.map(m => `<div class="mi"><b>${esc(L(m.n))}</b><span class="pr">${esc(m.price)}</span></div>`).join('')}</div></div>`;
 }
 
 function viewMasajes(){
@@ -1151,10 +1149,8 @@ function answer(intent){
     case 'bag': return {text:t('a_bag_d'), open:'albergue'};
     case 'rules': return {text:P(has(h.quiet), fill(t('a_rules_d'),{quiet:h.quiet})), open:'albergue'};
     case 'facilities': return {text:FACILITIES.map(f => L(f.h) + ': ' + L(f.d)).join(' '), open:'albergue'};
-    case 'meals': return {text:t('a_meals_d') + ' ' + DATA.meals.map(m => L(m.n) + ': ' + m.price).join('. ') + '.', open:'albergue'};
+    case 'meals': case 'breakfast': return {text:t('a_meals_d') + ' ' + DATA.meals.map(m => L(m.n) + ': ' + m.price).join('. ') + '.', open:'desayunos'};
     case 'contact': return {text:`${h.address}. ${h.phones[0]}. WhatsApp ${h.whatsapp}. ${h.email}`, open:'albergue'};
-    case 'breakfast': { const it = DATA.breakfast.items.slice(0,5).map(i => L(i.n).toLowerCase() + (i.price ? ' (' + i.price + ')' : ''));
-      return {text:t('a_breakfast',{list:listJoin(it)}) + (has(DATA.breakfast.hours) ? ' ' + t('hours') + ': ' + DATA.breakfast.hours + '.' : ''), open:'desayunos'}; }
     case 'massage': return {text:t('a_mass_d'), open:'masajes'};
     case 'eat': { const f = DATA.food.filter(x => !x.p || showDraft);
       return {text:t('a_food',{list:listJoin(f.map(x => x.n))}) + ' ' + L(f[0].d), open:'comer'}; }
