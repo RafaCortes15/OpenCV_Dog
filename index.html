@@ -487,7 +487,7 @@ const I18N = {
   a_wifi: M('Wifi','Wifi','Wifi','WLAN','Wifi','Wifi','와이파이'),
   a_wifi_d: M('Red {ssid}. Contraseña: {pass}','Rede {ssid}. Contrasinal: {pass}','Network {ssid}. Password: {pass}','Netz {ssid}. Passwort: {pass}','Réseau {ssid}. Mot de passe : {pass}','Rete {ssid}. Password: {pass}','네트워크 {ssid}, 비밀번호 {pass}'),
   a_bag: M('Transporte de mochilas','Transporte de mochilas','Backpack transfer','Rucksacktransport','Transport des sacs','Trasporto zaini','배낭 운송'),
-  a_bag_d: M('Si mandas la mochila a la siguiente etapa, déjala en {place} antes de las {time} con el sobre de la empresa de transporte.','Se mandas a mochila á seguinte etapa, déixaa en {place} antes das {time} co sobre da empresa de transporte.','Sending your pack ahead? Leave it at {place} before {time} with the transport company\'s envelope.','Rucksack vorausschicken? Bis {time} an {place} abstellen, mit dem Umschlag der Transportfirma.','Vous envoyez votre sac ? Déposez-le à {place} avant {time}, avec l\'enveloppe du transporteur.','Spedisci lo zaino? Lascialo alla {place} entro le {time}, con la busta del trasportatore.','배낭을 다음 구간으로 보내려면 {time}까지 {place}에 운송 회사 봉투와 함께 두세요.'),
+  a_bag_d: M('Disponemos de varias compañías de transporte de mochilas. Pide información en recepción.','Dispoñemos de varias compañías de transporte de mochilas. Pide información na recepción.','We work with several backpack transfer companies. Ask at reception for details.','Wir arbeiten mit mehreren Rucksacktransport-Firmen zusammen. Infos an der Rezeption.','Nous travaillons avec plusieurs sociétés de transport de sacs. Renseignez-vous à l\'accueil.','Collaboriamo con diverse ditte di trasporto zaini. Chiedi informazioni alla reception.','여러 배낭 운송 업체와 함께하고 있어요. 자세한 내용은 리셉션에 문의하세요.'),
   a_contact: M('Contacto','Contacto','Contact','Kontakt','Contact','Contatti','연락처'),
   // desayunos / masajes
   d_intro: M('Desayuno con reserva previa: pídelo en recepción. También hay máquina de café y snacks.','Almorzo con reserva previa: pídeo na recepción. Tamén hai máquina de café e snacks.','Breakfast by prior booking: ask at reception. There\'s also a coffee and snack machine.','Frühstück nach Vorbestellung an der Rezeption. Es gibt auch einen Kaffee- und Snackautomaten.','Petit-déjeuner sur réservation à l\'accueil. Il y a aussi un distributeur de café et snacks.','Colazione su prenotazione alla reception. C\'è anche un distributore di caffè e snack.','아침 식사는 리셉션에서 미리 예약하세요. 커피·간식 자판기도 있어요.'),
@@ -741,7 +741,7 @@ function viewAlbergue(){
     {icon:'clock', title:t('a_hours'), text:fill(t('a_hours_d'),{in:h.checkin,close:h.close,out:h.checkout}), p:!(has(h.checkin)&&has(h.checkout))},
     {icon:'wifi', title:t('a_wifi'), text:fill(t('a_wifi_d'),{ssid:h.wifi.ssid,pass:h.wifi.pass}), p:!has(h.wifi.ssid)},
     {icon:'wash', title:t('a_laundry'), text:fill(t('a_laundry_d'),{wash:h.laundry.wash,dry:h.laundry.dry}), p:!has(h.laundry.wash)},
-    {icon:'bag', title:t('a_bag'), text:fill(t('a_bag_d'),{place:L(h.bag.place),time:h.bag.time}), p:!has(h.bag.time)},
+    {icon:'bag', title:t('a_bag'), text:t('a_bag_d')},
     {icon:'list', title:t('a_rules'), text:fill(t('a_rules_d'),{quiet:h.quiet}), p:!has(h.quiet)},
     {icon:'home', title:t('a_fac'), text:t('a_fac_d'), extra:gallery()},
     {icon:'fork', title:t('a_meals'), text:t('a_meals_d')},
@@ -1127,7 +1127,7 @@ function answer(intent){
     case 'hours': return {text:P(has(h.checkin), fill(t('a_hours_d'),{in:h.checkin,close:h.close,out:h.checkout})), open:'albergue'};
     case 'wifi': return {text:P(has(h.wifi.ssid), fill(t('a_wifi_d'),{ssid:h.wifi.ssid,pass:h.wifi.pass})), open:'albergue'};
     case 'laundry': return {text:P(has(h.laundry.wash), fill(t('a_laundry_d'),{wash:h.laundry.wash,dry:h.laundry.dry})), open:'albergue'};
-    case 'bag': return {text:P(has(h.bag.time), fill(t('a_bag_d'),{place:L(h.bag.place),time:h.bag.time})), open:'albergue'};
+    case 'bag': return {text:t('a_bag_d'), open:'albergue'};
     case 'rules': return {text:P(has(h.quiet), fill(t('a_rules_d'),{quiet:h.quiet})), open:'albergue'};
     case 'facilities': return {text:t('a_fac_d'), open:'albergue'};
     case 'meals': return {text:t('a_meals_d'), open:'albergue'};
