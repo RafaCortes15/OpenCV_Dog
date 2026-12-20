@@ -119,6 +119,10 @@ svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stro
 .item .ic{width:2.6rem;height:2.6rem;border-radius:.8rem;display:grid;place-items:center;color:#fff;background:var(--c)}
 .item h3{font-family:Barlow,'Noto Sans KR',sans-serif!important;font-weight:700!important;font-size:1.06rem;font-weight:700;line-height:1.25}
 .item .thumb{display:block;width:100%;max-width:26rem;aspect-ratio:2/1;object-fit:cover;border-radius:.8rem;margin-top:.7rem}
+.secs{margin:.5rem 0 0;display:grid;gap:.55rem}
+.secs div{border-left:.2rem solid var(--arrow);padding-left:.7rem}
+.secs dt{font-weight:700;color:light-dark(var(--wine),var(--gold-lt))}
+.secs dd{margin:.1rem 0 0;color:var(--soft);font-size:.96rem}
 .item p{margin:.3rem 0 0;color:var(--soft);font-size:.96rem}
 .item .meta{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin-top:.55rem;font-size:.88rem;color:var(--ink);font-weight:500}
 .item .meta span{display:inline-flex;align-items:center;gap:.3rem}
@@ -719,6 +723,19 @@ function item(o){
     ${meta.length ? `<div class="meta">${meta.join('')}</div>` : ''}${maps}</div></article>`;
 }
 
+// Instalaciones por apartados: título y texto en los siete idiomas
+const FACILITIES = [
+  {h:M('Habitaciones','Habitacións','Rooms','Zimmer','Chambres','Camere','객실'),
+   d:M('De 4, 8, 10, 12, 14, 20 y 22 personas. Camas de 90 × 190 cm. Sábanas de tela, mantas y almohadas. Armario vestidor. Calefacción. Enchufes eléctricos.','De 4, 8, 10, 12, 14, 20 e 22 persoas. Camas de 90 × 190 cm. Sabas de tea, mantas e almofadas. Armario vestidor. Calefacción. Enchufes eléctricos.','For 4, 8, 10, 12, 14, 20 and 22 people. Beds 90 × 190 cm. Cotton sheets, blankets and pillows. Wardrobe. Heating. Power sockets.','Für 4, 8, 10, 12, 14, 20 und 22 Personen. Betten 90 × 190 cm. Stoffbettwäsche, Decken und Kissen. Kleiderschrank. Heizung. Steckdosen.','Pour 4, 8, 10, 12, 14, 20 et 22 personnes. Lits de 90 × 190 cm. Draps en tissu, couvertures et oreillers. Armoire. Chauffage. Prises électriques.','Da 4, 8, 10, 12, 14, 20 e 22 persone. Letti 90 × 190 cm. Lenzuola in tessuto, coperte e cuscini. Armadio. Riscaldamento. Prese elettriche.','4·8·10·12·14·20·22인실. 90×190cm 침대. 면 시트, 담요, 베개. 옷장. 난방. 전기 콘센트.')},
+  {h:M('Baños','Baños','Bathrooms','Bäder','Salles de bain','Bagni','욕실'),
+   d:M('Independientes para hombres y mujeres. Duchas independientes. Agua caliente. Útiles de aseo: secador de pelo, jabón de manos, servicio de toallas y amenities.','Independentes para homes e mulleres. Duchas independentes. Auga quente. Útiles de aseo: secador de pelo, xabón de mans, servizo de toallas e amenities.','Separate for men and women. Individual showers. Hot water. Toiletries: hairdryer, hand soap, towel service and amenities.','Getrennt für Männer und Frauen. Einzelduschen. Warmwasser. Pflegeartikel: Föhn, Handseife, Handtuchservice und Amenities.','Séparées hommes et femmes. Douches individuelles. Eau chaude. Produits d\'hygiène : sèche-cheveux, savon pour les mains, service de serviettes et amenities.','Separati per uomini e donne. Docce singole. Acqua calda. Prodotti per l\'igiene: asciugacapelli, sapone per le mani, servizio asciugamani e amenities.','남녀 분리. 개별 샤워실. 온수. 세면용품: 헤어드라이어, 핸드솝, 수건 서비스, 어메니티.')},
+  {h:M('Cocina','Cociña','Kitchen','Küche','Cuisine','Cucina','주방'),
+   d:M('Dos cocinas totalmente equipadas. Frigoríficos y congelador. Microondas.','Dúas cociñas totalmente equipadas. Frigoríficos e conxelador. Microondas.','Two fully equipped kitchens. Fridges and freezer. Microwave.','Zwei voll ausgestattete Küchen. Kühlschränke und Gefrierschrank. Mikrowelle.','Deux cuisines entièrement équipées. Réfrigérateurs et congélateur. Micro-ondes.','Due cucine completamente attrezzate. Frigoriferi e congelatore. Microonde.','완비된 주방 2곳. 냉장고와 냉동고. 전자레인지.')},
+  {h:M('Comedor','Comedor','Dining','Speiseräume','Salle à manger','Sala da pranzo','식당'),
+   d:M('Tres comedores independientes. Máquina expendedora de snacks, café y bebidas. Cuatro salas de estar.','Tres comedores independentes. Máquina expendedora de snacks, café e bebidas. Catro salas de estar.','Three separate dining rooms. Vending machine with snacks, coffee and drinks. Four lounges.','Drei separate Speiseräume. Automat für Snacks, Kaffee und Getränke. Vier Aufenthaltsräume.','Trois salles à manger indépendantes. Distributeur de snacks, café et boissons. Quatre salons.','Tre sale da pranzo indipendenti. Distributore di snack, caffè e bevande. Quattro salotti.','독립된 식당 3곳. 간식·커피·음료 자판기. 휴게실 4곳.')},
+  {h:M('Terraza','Terraza','Terrace','Terrasse','Terrasse','Terrazza','테라스'),
+   d:M('Terraza al aire libre para descansar.','Terraza ao aire libre para descansar.','Open-air terrace to relax.','Terrasse im Freien zum Ausruhen.','Terrasse en plein air pour se détendre.','Terrazza all\'aperto per riposare.','쉬어 갈 수 있는 야외 테라스.')},
+];
 const GALLERY = [
   ['media/habitacion.jpg', M('Habitaciones','Habitacións','Dorms','Schlafsäle','Dortoirs','Camerate','도미토리')],
   ['media/patio.jpg', M('Terraza y jardín','Terraza e xardín','Terrace and garden','Terrasse und Garten','Terrasse et jardin','Terrazza e giardino','테라스와 정원')],
@@ -743,7 +760,7 @@ function viewAlbergue(){
     {icon:'wash', title:t('a_laundry'), text:fill(t('a_laundry_d'),{wash:h.laundry.wash,dry:h.laundry.dry}), p:!has(h.laundry.wash)},
     {icon:'bag', title:t('a_bag'), text:t('a_bag_d')},
     {icon:'list', title:t('a_rules'), text:fill(t('a_rules_d'),{quiet:h.quiet}), p:!has(h.quiet)},
-    {icon:'home', title:t('a_fac'), text:t('a_fac_d')},
+    {icon:'home', title:t('a_fac'), text:'', extra:`<dl class="secs">${FACILITIES.map(f => `<div><dt>${esc(L(f.h))}</dt><dd>${esc(L(f.d))}</dd></div>`).join('')}</dl>`},
     {icon:'fork', title:t('a_meals'), text:t('a_meals_d')},
     {icon:'info', title:t('a_more'), text:t('a_more_d')},
     {icon:'phone', title:t('a_contact'), text:'', extra:contact, maps:h.maps}
@@ -1129,7 +1146,7 @@ function answer(intent){
     case 'laundry': return {text:P(has(h.laundry.wash), fill(t('a_laundry_d'),{wash:h.laundry.wash,dry:h.laundry.dry})), open:'albergue'};
     case 'bag': return {text:t('a_bag_d'), open:'albergue'};
     case 'rules': return {text:P(has(h.quiet), fill(t('a_rules_d'),{quiet:h.quiet})), open:'albergue'};
-    case 'facilities': return {text:t('a_fac_d'), open:'albergue'};
+    case 'facilities': return {text:FACILITIES.map(f => L(f.h) + ': ' + L(f.d)).join(' '), open:'albergue'};
     case 'meals': return {text:t('a_meals_d'), open:'albergue'};
     case 'contact': return {text:`${h.address}. ${h.phones[0]}. WhatsApp ${h.whatsapp}. ${h.email}`, open:'albergue'};
     case 'breakfast': { const it = DATA.breakfast.items.slice(0,5).map(i => L(i.n).toLowerCase());
