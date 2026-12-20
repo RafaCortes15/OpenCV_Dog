@@ -28,10 +28,11 @@ iframe{display:block;border:0;background:#F8F5F0}
 <script>
 {
   const q = new URLSearchParams(location.search);
+  const keep = new URLSearchParams(); if (q.get('rotar')) keep.set('rotar', q.get('rotar'));
   const rot = parseInt(q.get('rotar') || '0', 10);
   const W = 1080, H = 1920;                       // tótem 27" vertical
   const app = document.getElementById('app'), stage = document.getElementById('stage');
-  app.src = 'index.html?normal=1' + (q.get('kiosk') === '1' ? '&kiosk=1' : '') + location.hash;
+  app.src = 'index.html?normal=1&v=' + Date.now() + (q.get('kiosk') === '1' ? '&kiosk=1' : '') + location.hash;   // v= evita que el navegador muestre una versión vieja
   if (rot) document.getElementById('frame').remove();
   function layout(){
     const vw = innerWidth, vh = innerHeight;

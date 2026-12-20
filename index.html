@@ -299,7 +299,7 @@ svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stro
 (function(){
   try {
     if (window.top === window && innerWidth > innerHeight * 1.15 && innerWidth >= 900 && !/[?&](normal|kiosk)=1/.test(location.search))
-      location.replace('vista.html' + location.hash);
+      location.replace('vista.html?v=' + Date.now() + location.hash);
   } catch(e){}
 })();
 </script>
