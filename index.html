@@ -343,7 +343,7 @@ const DATA = {
     email: 'info@alberguevialactea.com',
     maps: 'https://maps.google.com/?q=42.925438,-8.164147',
     checkin: '12:00', close: '22:00', checkout: '10:00', quiet: null,   // close: cierre de puerta (luego se entra con código)
-    laundry: { wash: null, dry: null },                   // '3 €', '2 €'
+    laundry: { wash: '4 €', dry: '4 €' },
     wifi: { ssid: null, pass: null },
     bag: { time: null, place: M('recepción','recepción','reception','der Rezeption','l\'accueil','reception','리셉션') }
   },
@@ -483,7 +483,7 @@ const I18N = {
   a_rules: M('Normas','Normas','House rules','Hausregeln','Règles','Regole','이용 규칙'),
   a_rules_d: M('Silencio a partir de las {quiet}. Las botas y los bastones se quedan en la zona de entrada.','Silencio a partir das {quiet}. As botas e os bastóns quedan na zona de entrada.','Quiet from {quiet}. Boots and poles stay in the entrance area.','Nachtruhe ab {quiet}. Schuhe und Stöcke bleiben im Eingangsbereich.','Silence à partir de {quiet}. Chaussures et bâtons restent à l\'entrée.','Silenzio dalle {quiet}. Scarponi e bastoncini restano all\'ingresso.','{quiet}부터 정숙 시간입니다. 등산화와 스틱은 입구에 두세요.'),
   a_laundry: M('Lavandería','Lavandaría','Laundry','Wäsche','Laverie','Lavanderia','세탁'),
-  a_laundry_d: M('Lavadora, secadora, lavadero para lavar a mano y tendedero. Lavado {wash}, secado {dry}.','Lavadora, secadora, lavadoiro para lavar a man e tendal. Lavado {wash}, secado {dry}.','Washer, dryer, a sink for hand-washing and a clothesline. Wash {wash}, dry {dry}.','Waschmaschine, Trockner, Waschbecken für Handwäsche und Wäscheleine. Waschen {wash}, Trocknen {dry}.','Lave-linge, sèche-linge, bac pour laver à la main et étendoir. Lavage {wash}, séchage {dry}.','Lavatrice, asciugatrice, lavatoio per il bucato a mano e stendibiancheria. Lavaggio {wash}, asciugatura {dry}.','세탁기, 건조기, 손빨래 공간, 빨랫줄이 있어요. 세탁 {wash}, 건조 {dry}.'),
+  a_laundry_d: M('Lavadora {wash}. Secadora {dry}. Lavadero para lavar a mano y tendedero.','Lavadora {wash}. Secadora {dry}. Lavadoiro para lavar a man e tendal.','Washing machine {wash}. Dryer {dry}. Sink for hand-washing and a clothesline.','Waschmaschine {wash}. Trockner {dry}. Waschbecken für Handwäsche und Wäscheleine.','Lave-linge {wash}. Sèche-linge {dry}. Bac pour laver à la main et étendoir.','Lavatrice {wash}. Asciugatrice {dry}. Lavatoio per il bucato a mano e stendibiancheria.','세탁기 {wash}, 건조기 {dry}. 손빨래 공간과 빨랫줄도 있어요.'),
   a_wifi: M('Wifi','Wifi','Wifi','WLAN','Wifi','Wifi','와이파이'),
   a_wifi_d: M('Red {ssid}. Contraseña: {pass}','Rede {ssid}. Contrasinal: {pass}','Network {ssid}. Password: {pass}','Netz {ssid}. Passwort: {pass}','Réseau {ssid}. Mot de passe : {pass}','Rete {ssid}. Password: {pass}','네트워크 {ssid}, 비밀번호 {pass}'),
   a_bag: M('Transporte de mochilas','Transporte de mochilas','Backpack transfer','Rucksacktransport','Transport des sacs','Trasporto zaini','배낭 운송'),
