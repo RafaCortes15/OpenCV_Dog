@@ -346,7 +346,7 @@ const CONFIG = {
   kiosk: 'auto',               // true | false | 'auto' (auto = tótem si la URL lleva ?kiosk=1)
   defaultLang: 'es',
   langs: ['es','gl','en','de','fr','it','ko'],
-  idleSeconds: 90,             // tótem: sin tocar, vuelve al inicio y al idioma por defecto
+  idleSeconds: 30,             // sin usar, vuelve siempre a la pantalla principal (tótem: también al idioma por defecto)
   attractSeconds: 60,          // tótem: después, pantalla de reclamo
   pace: 4,                     // km/h para pasar kilómetros a horas de marcha
   assistantName: '',          // vacío = «Asistente» en cada idioma; o pon un nombre propio
@@ -1026,6 +1026,7 @@ document.addEventListener('pointerdown', unlockAudio, {once:false, passive:true}
 
 function setLevel(v){ document.querySelectorAll('.orb').forEach(o => o.style.setProperty('--lvl', v.toFixed(3))); }
 function talking(on){
+  TTS.speaking = on;
   document.querySelectorAll('.orb').forEach(o => {
     const vi = o.querySelector('video.vi'), vt = o.querySelector('video.vt');
     if (!vi || !vt) return;
@@ -1068,7 +1069,7 @@ async function speakServer(text){
    Prioridad: neuronales de Edge («Online (Natural)»), mejoradas/premium de iPhone y Mac,
    voces de Google en Chrome; siempre femeninas; nunca las masculinas ni las de efectos. */
 const FEMALE = /female|mujer|femme|frau|donna|elvira|ximena|dalia|abril|irene|estrella|triana|vera|laia|sabela|monica|mónica|paulina|marisol|lucia|lucía|helena|laura|sonia|libby|maisie|ava|aria|jenny|emma|michelle|samantha|karen|serena|kate|moira|tessa|fiona|katja|amala|seraphina|anna|petra|marlene|vicki|denise|eloise|vivienne|amelie|amélie|audrey|aurelie|marie|celine|elsa|isabella|fiammetta|alice|federica|paola|sunhi|sun-hi|yuna|sora|jimin|seoyeon|nora/i;
-const MALE = /\b(male|hombre|homme|mann|uomo|jorge|juan|pablo|diego|raul|raúl|alvaro|álvaro|carlos|enrique|antonio|roi|ryan|guy|daniel|david|mark|george|james|thomas|tom|aaron|arthur|oliver|conrad|stefan|killian|henri|remy|paul|cosimo|luca|giorgio|benigno|injoon|hyunsu)\b/i;
+const MALE = /\b(male|hombre|homme|mann|uomo|jorge|juan|pablo|diego|raul|raúl|alvaro|álvaro|carlos|enrique|antonio|roi|ryan|guy|daniel|david|mark|george|james|thomas|tom|aaron|arthur|oliver|conrad|stefan|killian|henri|remy|paul|cosimo|luca|giorgio|benigno|injoon|hyunsu|arnau|dario|darío|elias|elías|nil|saul|saúl|teo|tristan|gerardo|tomas|tomás|emilio|andres|andrés|alonso|mateo|federico|gonzalo|lorenzo|javier|victor|víctor|rodrigo|sergio|marcelo|luciano|mario|manuel|mauricio|eduardo|cristian|nelson|roberto|yago|alex|luis|jose|josé|francisco|sebastian|sebastián|gabriel|reed|rocko|eddy|grandpa|florian|conrad|ralf|klaus|hans|jan|lukas|nicolas|nicolás|thierry|alain|jerome|diego|rinaldo|gianni|benjamin|william|liam|noah|christopher|eric|roger|steffan|brian|andrew|jacob|tony|davis|jason|hyunsu|gookmin|bongjin)\b/i;
 const NOVELTY = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;
 function scoreVoice(v){
   const n = v.name; let sc = 0;
@@ -1077,10 +1078,10 @@ function scoreVoice(v){
   if (/premium/i.test(n)) sc += 55;                  // iPhone / Mac
   if (/enhanced|mejorada|améliorée|verbessert|migliorata/i.test(n)) sc += 45;
   if (/online/i.test(n)) sc += 15;
-  if (/google/i.test(n)) sc += 30;                   // Chrome
+  if (/google/i.test(n)) sc += /male/i.test(n) ? 30 : 140;   // Chrome: las voces Google son de mujer salvo «Male»
   if (/siri/i.test(n)) sc += 25;
-  if (FEMALE.test(n)) sc += 40;
-  if (MALE.test(n)) sc -= 120;
+  if (FEMALE.test(n)) sc += 150;                     // siempre voz de mujer
+  if (MALE.test(n)) sc -= 400;
   if (/microsoft/i.test(n) && !/natural|online/i.test(n)) sc -= 20;   // voces SAPI antiguas de Windows
   if (v.localService === false) sc += 5;
   return sc;
@@ -1097,7 +1098,11 @@ let voicesReady = null;
 function voicesLoaded(){
   if (!('speechSynthesis' in window)) return Promise.resolve();
   if (speechSynthesis.getVoices().length) return Promise.resolve();
-  return voicesReady || (voicesReady = new Promise(r => { speechSynthesis.onvoiceschanged = () => r(); setTimeout(r, 1500); }));
+  // espera a que el navegador cargue sus voces: sin ellas usaría su voz por defecto (a veces de hombre)
+  return voicesReady || (voicesReady = new Promise(r => {
+    const t0 = Date.now(), poll = () => { if (speechSynthesis.getVoices().length || Date.now() - t0 > 4000) r(); else setTimeout(poll, 120); };
+    speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', () => r()); poll();
+  }));
 }
 // Trocea por frases: suena con pausas naturales y evita que Chrome corte a los ~15 s
 function sentences(text){
@@ -1312,14 +1317,18 @@ function stopAll(){ stopSpeech(); if (STT.on && STT.rec) { try { STT.rec.abort()
    10 · TÓTEM: inactividad y pantalla de reclamo
    ===================================================================== */
 let idleT = 0, attractT = 0, helloT = 0;
+const busy = () => STT.on || TTS.speaking || ('speechSynthesis' in window && speechSynthesis.speaking) || (TTS.audio && !TTS.audio.paused && !TTS.audio.ended);
 function resetIdle(){
-  if (!kiosk) return;
   clearTimeout(idleT); clearTimeout(attractT);
-  idleT = setTimeout(() => {
-    stopAll(); chat.history = []; chat.last = ''; lang = CONFIG.defaultLang; $('#langSheet').classList.remove('on');
-    if (location.hash) location.hash = ''; else render();
-    attractT = setTimeout(showAttract, Math.max(0, (CONFIG.attractSeconds - CONFIG.idleSeconds)) * 1000 + 1000);
-  }, CONFIG.idleSeconds * 1000);
+  idleT = setTimeout(goIdle, CONFIG.idleSeconds * 1000);
+}
+function goIdle(){
+  if (busy()) { resetIdle(); return; }              // mientras la asistente habla o escucha no se corta
+  const wasLang = lang;
+  stopAll(); chat.history = []; chat.last = ''; $('#langSheet').classList.remove('on');
+  if (kiosk) lang = CONFIG.defaultLang;
+  if (location.hash) location.hash = ''; else if (lang !== wasLang) render();
+  if (kiosk) attractT = setTimeout(showAttract, Math.max(0, (CONFIG.attractSeconds - CONFIG.idleSeconds)) * 1000 + 1000);
 }
 function showAttract(){
   const a = $('#attract'); a.classList.add('on');
@@ -1329,10 +1338,11 @@ function showAttract(){
   $('#attractKm').textContent = `Santiago · ${kmFmt(DATA.camino.cathedral)} km`;
 }
 $('#attract').addEventListener('pointerdown', () => { $('#attract').classList.remove('on'); clearInterval(helloT); resetIdle(); });
+['pointerdown','keydown','touchstart','wheel','scroll','input'].forEach(ev => document.addEventListener(ev, resetIdle, {passive:true, capture:true}));
+resetIdle();
 if (kiosk) {
-  ['pointerdown','keydown','touchstart'].forEach(ev => document.addEventListener(ev, resetIdle, {passive:true}));
   document.addEventListener('contextmenu', e => e.preventDefault());
-  resetIdle(); setTimeout(showAttract, 400);
+  setTimeout(showAttract, 400);
 }
 
 /* =====================================================================
