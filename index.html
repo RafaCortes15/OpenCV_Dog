@@ -294,6 +294,16 @@ svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stro
 <div class="toast" id="toast"></div>
 
 <script>
+/* En un monitor horizontal (ordenador) se abre la vista previa del tótem: la app en su
+   formato vertical 1080×1920, a escala y derecha. ?normal=1 la abre sin vista previa. */
+(function(){
+  try {
+    if (window.top === window && innerWidth > innerHeight * 1.15 && innerWidth >= 900 && !/[?&](normal|kiosk)=1/.test(location.search))
+      location.replace('vista.html' + location.hash);
+  } catch(e){}
+})();
+</script>
+<script>
 {
 /* =====================================================================
    1 · CONFIGURACIÓN — todo lo del cliente se toca aquí
