@@ -659,7 +659,7 @@ function cardHTML(id, extra=''){
 
 function viewHome(){
   const c = DATA.camino;
-  return `<section class="hero">${CONFIG.theme.shell ? `<img class="shell" src="${esc(CONFIG.theme.shell)}" alt="">` : ''}<div class="txt">
+  return `<section class="hero"><div class="txt">
       <h1>${esc(t('hero'))}</h1>
       <p>${esc(t('heroSub'))}</p></div></section>
     <div class="wrap homebody">
