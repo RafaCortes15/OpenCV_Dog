@@ -143,6 +143,11 @@ svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stro
 .svc .when span{color:var(--ink)}
 .svc svg{width:1.05em;height:1.05em;flex:none}
 .svc .tel{font-weight:700;color:var(--g);text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.svc .sched{grid-column:1/-1;display:grid;gap:.7rem;margin-top:.4rem}
+.svc .sg b{display:block;font-size:.92rem;margin-bottom:.35rem;color:var(--soft)}
+.svc .times{display:flex;flex-wrap:wrap;gap:.45rem}
+.svc .times span{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.15rem;padding:.3rem .75rem;border-radius:.6rem;background:color-mix(in srgb,var(--g) 12%,transparent);color:var(--ink);font-variant-numeric:tabular-nums}
+.svc .sched .note{display:flex;gap:.4rem;align-items:flex-start;margin:0;font-size:.85rem}
 .svc .go{color:var(--soft);text-decoration:underline;text-underline-offset:2px}
 @media (max-width:560px){ .svc .row{grid-template-columns:1fr} }
 .item p{margin:.3rem 0 0;color:var(--soft);font-size:.96rem}
@@ -463,7 +468,7 @@ const DATA = {
       {n:'Supermercado 24h Arzúa', addr:'Rúa de Lugo, 99', h:M('Máquinas expendedoras 24 h','Máquinas expendedoras 24 h','Vending machines 24 h','Automaten 24 h','Distributeurs automatiques 24 h/24','Distributori automatici 24 h','자판기 24시간'), tel:'601 650 750'},
     ]},
     {id:'bus', icon:'bus', col:'#4A3A33', g:M('Autobús a Santiago','Autobús a Santiago','Bus to Santiago','Bus nach Santiago','Bus pour Santiago','Autobus per Santiago','산티아고행 버스'), items:[
-      {n:'Monbus', addr:'Rúa de Santiago (Bar Ameixa) / Rúa do Caño', h:M('Consulta los horarios de Monbus','Consulta os horarios de Monbus','Check the Monbus timetable','Fahrplan bei Monbus','Horaires : voir Monbus','Orari: vedi Monbus','Monbus 시간표 확인'), tel:'900 929 192'},
+      {n:'Monbus', sched:[{d:M('Lunes a viernes','Luns a venres','Monday to Friday','Montag bis Freitag','Du lundi au vendredi','Dal lunedì al venerdì','월–금'), t:['06:50','07:30','08:10','10:10','12:00','16:10','17:50','21:10']},{d:M('Sábados, domingos y festivos','Sábados, domingos e festivos','Weekends and public holidays','Wochenende und Feiertage','Week-ends et jours fériés','Sabato, domenica e festivi','주말·공휴일'), t:['09:25','16:10','21:10']}], addr:'Rúa de Santiago (Bar Ameixa) / Rúa do Caño', h:null, tel:'900 929 192'},
     ]},
   ]
 };
@@ -531,6 +536,7 @@ const I18N = {
   a_bag: M('Transporte de mochilas','Transporte de mochilas','Backpack transfer','Rucksacktransport','Transport des sacs','Trasporto zaini','배낭 운송'),
   a_bag_d: M('Disponemos de varias compañías de transporte de mochilas. Pide información en recepción. Una vez contratado el servicio, deja tu mochila en recepción por la mañana y te la llevaremos a tu próximo destino.','Dispoñemos de varias compañías de transporte de mochilas. Pide información na recepción. Unha vez contratado o servizo, deixa a túa mochila na recepción pola mañá e levarémoscha ao teu próximo destino.','We work with several backpack transfer companies. Ask at reception for details. Once you\'ve booked the service, leave your backpack at reception in the morning and we\'ll take it to your next stop.','Wir arbeiten mit mehreren Rucksacktransport-Firmen zusammen. Infos an der Rezeption. Hast du den Service gebucht, gib deinen Rucksack morgens an der Rezeption ab und wir bringen ihn zu deinem nächsten Ziel.','Nous travaillons avec plusieurs sociétés de transport de sacs. Renseignez-vous à l\'accueil. Une fois le service réservé, déposez votre sac à l\'accueil le matin et nous l\'emmènerons à votre prochaine étape.','Collaboriamo con diverse ditte di trasporto zaini. Chiedi informazioni alla reception. Una volta prenotato il servizio, lascia lo zaino alla reception la mattina e lo porteremo alla tua prossima tappa.','여러 배낭 운송 업체와 함께하고 있어요. 자세한 내용은 리셉션에 문의하세요. 서비스를 신청한 뒤 아침에 배낭을 리셉션에 맡기면 다음 목적지까지 옮겨 드려요.'),
   a_see: M('Lugares de interés: {list}. Tienes los detalles en la sección.','Lugares de interese: {list}. Tes os detalles na sección.','Places of interest: {list}. Details are in the section.','Sehenswert: {list}. Details findest du im Bereich.','À voir : {list}. Les détails sont dans la rubrique.','Luoghi di interesse: {list}. I dettagli sono nella sezione.','가 볼 만한 곳: {list}. 자세한 내용은 섹션에서 확인하세요.'),
+  bus_note: M('Horarios orientativos hasta la Estación Intermodal de Santiago (40–60 min). Pueden cambiar en verano y en festivos: confírmalos en Monbus o en recepción.','Horarios orientativos ata a Estación Intermodal de Santiago (40–60 min). Poden cambiar no verán e nos festivos: confírmaos en Monbus ou na recepción.','Approximate times to Santiago Intermodal Station (40–60 min). They may change in summer and on holidays: check with Monbus or at reception.','Ungefähre Abfahrtszeiten zum Busbahnhof Santiago (40–60 Min.). Im Sommer und an Feiertagen können sie abweichen: bei Monbus oder an der Rezeption prüfen.','Horaires indicatifs jusqu\'à la gare intermodale de Santiago (40–60 min). Ils peuvent changer l\'été et les jours fériés : vérifiez auprès de Monbus ou à l\'accueil.','Orari indicativi fino alla stazione intermodale di Santiago (40–60 min). Possono cambiare d\'estate e nei festivi: verifica con Monbus o alla reception.','산티아고 인터모달 역까지의 대략적인 시간이에요(40–60분). 여름과 공휴일에는 달라질 수 있으니 Monbus나 리셉션에 확인하세요.'),
   a_tel: M('Teléfono','Teléfono','Phone','Telefon','Téléphone','Telefono','전화'),
   a_contact: M('Contacto','Contacto','Contact','Kontakt','Contact','Contatti','연락처'),
   // desayunos / masajes
@@ -878,6 +884,7 @@ function viewServicios(){
       ${g.items.map(it => `<div class="row">
         <div class="who"><b>${esc(L(it.n))}</b><span>${ico(g.id==='sos'?'info':'pin')}${esc(L(it.addr))}</span></div>
         <div class="when">${it.h ? `<span>${ico('clock')}${esc(L(it.h))}</span>` : ''}${tel(it.tel)}</div>
+        ${it.sched ? `<div class="sched">${it.sched.map(g => `<div class="sg"><b>${esc(L(g.d))}</b><div class="times">${g.t.map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`).join('')}<p class="note">${ico('info')} ${esc(t('bus_note'))}</p></div>` : ''}
       </div>`).join('')}
     </section>`).join('');
   return head('servicios', t('sv_intro')) + `<div class="list svclist">${groups}</div>`;
@@ -1179,6 +1186,7 @@ function detect(text){
       if (ascii(ww) ? n.includes(' ' + ww) : n.includes(ww)) s += ww.length + (k === 'hi' || k === 'thanks' ? -2 : 0); }
     if (s > score) { score = s; best = k; }
   }
+  if (/(^| )(bus|autobus|autobuses|bussen|pullman|autocar|monbus)( |$)|버스/.test(n)) return 'bus';   // el autobús manda aunque se nombre Santiago
   return score >= 2 ? best : null;
 }
 const svcGroup = id => DATA.services.find(g => g.id === id);
@@ -1210,7 +1218,8 @@ function answer(intent){
     case 'see': return {text:t('a_see',{list:listJoin(DATA.arzua.slice(1,6).map(x => L(x.n)))}), open:'arzua'};
     case 'sos': return {text:say(svcGroup('sos').items[0]), open:'servicios'};
     case 'pharmacy': case 'health': return {text:say(svcItem(intent)), open:'servicios'};
-    case 'church': case 'atm': case 'shop': case 'bus': return {text:svcGroup(intent).items.map(say).join(' '), open:'servicios'};
+    case 'bus': { const b = svcGroup('bus').items[0]; return {text:say(b) + ' ' + b.sched.map(g => L(g.d) + ': ' + g.t.join(', ')).join('. ') + '. ' + t('bus_note'), open:'servicios'}; }
+    case 'church': case 'atm': case 'shop': return {text:svcGroup(intent).items.map(say).join(' '), open:'servicios'};
     case 'hi': return {text:t('a_hi')};
     case 'thanks': return {text:t('a_thanks')};
   }
