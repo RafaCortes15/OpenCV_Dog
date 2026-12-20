@@ -470,6 +470,12 @@ const DATA = {
     {id:'bus', icon:'bus', col:'#4A3A33', g:M('Autobús a Santiago','Autobús a Santiago','Bus to Santiago','Bus nach Santiago','Bus pour Santiago','Autobus per Santiago','산티아고행 버스'), items:[
       {n:'Monbus', sched:[{d:M('Lunes a viernes','Luns a venres','Monday to Friday','Montag bis Freitag','Du lundi au vendredi','Dal lunedì al venerdì','월–금'), t:['06:50','07:30','08:10','10:10','12:00','16:10','17:50','21:10']},{d:M('Sábados, domingos y festivos','Sábados, domingos e festivos','Weekends and public holidays','Wochenende und Feiertage','Week-ends et jours fériés','Sabato, domenica e festivi','주말·공휴일'), t:['09:25','16:10','21:10']}], addr:'Rúa de Santiago (Bar Ameixa) / Rúa do Caño', h:null, tel:'900 929 192'},
     ]},
+    {id:'taxi', icon:'car', col:'#8A6D1E', g:M('Taxis','Taxis','Taxis','Taxis','Taxis','Taxi','택시'), items:[
+      {n:'Parada de taxis de Arzúa', addr:'Rúa Alcalde Juan Vidal', h:null, tel:'981 500 127'},
+      {n:'Taxi Jesús', addr:'Rúa Alcalde Juan Vidal, 3', h:M('24 horas · 7 plazas','24 horas · 7 prazas','24 hours · 7 seats','24 Stunden · 7 Plätze','24 h/24 · 7 places','24 ore · 7 posti','24시간 · 7인승'), tel:'633 258 958 · 667 929 515'},
+      {n:'Taxi Rivas', addr:'Rúa do Piñeiral, 10', h:M('24 horas','24 horas','24 hours','24 Stunden','24 h/24','24 ore','24시간'), tel:'617 754 440'},
+      {n:'Taxi Villanueva', addr:'Rúa Alcalde Juan Vidal, 24', h:M('24 horas · 7 plazas','24 horas · 7 prazas','24 hours · 7 seats','24 Stunden · 7 Plätze','24 h/24 · 7 places','24 ore · 7 posti','24시간 · 7인승'), tel:'666 377 155'},
+    ]},
   ]
 };
 
@@ -648,6 +654,7 @@ const ICONS = {
   bridge:'M2 17h20M4 17v-3a8 8 0 0 1 16 0v3M8 17v-2.6M12 17v-4M16 17v-2.6',
   star:'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6l-5.4 2.9 1.2-6-4.5-4.2 6.1-.7z',
   info:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 7.5h.01',
+  car:'M5 16V11l2-5h10l2 5v5M3.5 16h17M7 16v2.5M17 16v2.5M5 11h14M7.5 13.5h.01M16.5 13.5h.01',
   bus:'M5 3.5h14V17H5zM5 11h14M7.5 20v-3M16.5 20v-3M8 14h.01M16 14h.01',
   cart:'M3 4h2.2l2.4 11h10.6L21 7.5H6.2M9 20a1 1 0 1 0 0-.01M17 20a1 1 0 1 0 0-.01',
   cash:'M3 7h18v10H3zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6 10v4M18 10v4',
@@ -1170,7 +1177,8 @@ const KW = {
   church:['iglesia','igrexa','misa','church','mass','kirche','messe','eglise','chiesa','교회','성당','미사'],
   atm:['cajero','caixeiro','dinero','cartos','atm','cash','geldautomat','geld','distributeur','argent','bancomat','soldi','현금'],
   shop:['supermercado','super','tienda','compra','comprar','shop','grocery','einkauf','supermarkt','magasin','courses','supermercato','spesa','마트','슈퍼'],
-  bus:['bus','autobus','pullman','autocar','taxi','버스'],
+  taxi:['taxi','taxis','택시'],
+  bus:['bus','autobus','pullman','autocar','버스'],
   eat:['comer','cenar','cear','comida','cena','restaurant','eat','dinner','lunch','essen','abendessen','manger','diner','mangiare','pranzo','식당','저녁','nene','plaza'],
   cheese:['queso','queixo','cheese','kase','kaese','fromage','formaggio','치즈'],
   see:['cascada','fervenza','waterfall','wasserfall','cascade','cascata','폭포','embalse','encoro','reservoir','stausee','lac','bacino','호수','puente','ponte','ribadiso','bridge','brucke','pont','다리','miel','mel','honey','honig','miele','abeja','abella','bee','biene','abeille','ape','꿀','enredo','portodemouros','hortas','ver','visitar','visita','see','visit','sehen','besuch','voir','visiter','vedere','madalena','iglesia','monument','que hacer','what to do','관광','볼거리'],
@@ -1219,7 +1227,7 @@ function answer(intent){
     case 'sos': return {text:say(svcGroup('sos').items[0]), open:'servicios'};
     case 'pharmacy': case 'health': return {text:say(svcItem(intent)), open:'servicios'};
     case 'bus': { const b = svcGroup('bus').items[0]; return {text:say(b) + ' ' + b.sched.map(g => L(g.d) + ': ' + g.t.join(', ')).join('. ') + '. ' + t('bus_note'), open:'servicios'}; }
-    case 'church': case 'atm': case 'shop': return {text:svcGroup(intent).items.map(say).join(' '), open:'servicios'};
+    case 'church': case 'atm': case 'shop': case 'taxi': return {text:svcGroup(intent).items.map(say).join(' '), open:'servicios'};
     case 'hi': return {text:t('a_hi')};
     case 'thanks': return {text:t('a_thanks')};
   }
