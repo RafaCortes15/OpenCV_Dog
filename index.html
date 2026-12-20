@@ -139,6 +139,8 @@ svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stro
 .svc .who b{display:block;font-size:1.02rem}
 .svc .who span,.svc .when span,.svc .tel,.svc .go{display:inline-flex;align-items:center;gap:.35rem;font-size:.9rem;color:var(--soft)}
 .svc .who span{margin-top:.15rem}
+@media (min-width:561px){ .svc .row.hasd{grid-template-columns:minmax(0,1fr) minmax(0,auto)} .svc .row.hasd .when{align-items:flex-end;text-align:right;max-width:22rem} }
+.svc .desc{margin:.2rem 0 .1rem;color:var(--soft);font-size:.92rem;line-height:1.4}
 .svc .when{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem}
 .svc .when span{color:var(--ink)}
 .svc svg{width:1.05em;height:1.05em;flex:none}
@@ -437,11 +439,20 @@ const DATA = {
     {icon:'star', n:M('Festa do Queixo','Festa do Queixo','Cheese Festival','Käsefest','Fête du fromage','Festa del formaggio','치즈 축제'),
      d:M('Fiesta de Interés Turístico a finales de febrero o principios de marzo: queserías, catas, música y miles de visitantes.','Festa de Interese Turístico a finais de febreiro ou comezos de marzo: queixarías, catas, música e milleiros de visitantes.','A festival of tourist interest in late February or early March: cheesemakers, tastings, music and thousands of visitors.','Fest von touristischem Interesse Ende Februar oder Anfang März: Käsereien, Verkostungen, Musik und Tausende Besucher.','Fête d\'intérêt touristique fin février ou début mars : fromageries, dégustations, musique et des milliers de visiteurs.','Festa di interesse turistico tra fine febbraio e inizio marzo: caseifici, degustazioni, musica e migliaia di visitatori.','2월 말이나 3월 초에 열리는 관광 축제. 치즈 공방, 시식, 음악, 수많은 방문객으로 붐빕니다.')}
   ],
+  // Dónde comer: restaurantes y cafeterías recomendados por el albergue
   food: [
-    {icon:'fork', n:'Casa Nené', addr:'Rúa Cima do Lugar, 1', hours:null, maps:'https://maps.google.com/?q=Casa+Nené+Arzúa',
-     d:M('Cocina gallega con producto local y buenos vinos de la zona. Sus croquetas tienen fama.','Cociña galega con produto local e bos viños da zona. As súas croquetas teñen sona.','Galician cooking with local produce and good local wines. Famous for its croquetas.','Galicische Küche mit regionalen Produkten und guten Weinen. Bekannt für seine Croquetas.','Cuisine galicienne aux produits locaux et bons vins de la région. Ses croquetas sont réputées.','Cucina galiziana con prodotti locali e buoni vini della zona. Famoso per le sue crocchette.','지역 식재료로 만드는 갈리시아 요리와 좋은 와인. 크로켓이 유명합니다.')},
-    {icon:'fork', p:true, n:'Plaza', addr:null, hours:null, maps:'',
-     d:M('Recomendado por el albergue. Dirección, horario y especialidades pendientes.','Recomendado polo albergue. Enderezo, horario e especialidades pendentes.','Recommended by the hostel. Address, opening hours and specialities to come.','Von der Herberge empfohlen. Adresse, Öffnungszeiten und Spezialitäten folgen.','Recommandé par l\'auberge. Adresse, horaires et spécialités à venir.','Consigliato dall\'ostello. Indirizzo, orari e specialità in arrivo.','알베르게 추천 식당. 주소와 영업시간은 곧 추가됩니다.')}
+    {id:'rest', icon:'fork', col:'#B04A2A', g:M('Restaurantes','Restaurantes','Restaurants','Restaurants','Restaurants','Ristoranti','레스토랑'), items:[
+      {n:'Casa Chelo', addr:'Rúa Fraga do Rei, 14', tel:'981 508 248', h:null, d:M('Cocina gallega casera. Especialidad en carne a la media hora, bacalao con queso Arzúa-Ulloa y croquetas caseras.','Cociña galega caseira. Especialidade en carne á media hora, bacallau con queixo Arzúa-Ulloa e croquetas caseiras.','Home-style Galician cooking. Specialities: \'carne a la media hora\' beef, cod with Arzúa-Ulloa cheese and homemade croquetas.','Galicische Hausmannskost. Spezialitäten: Fleisch „a la media hora“, Kabeljau mit Arzúa-Ulloa-Käse und hausgemachte Croquetas.','Cuisine galicienne maison. Spécialités : viande « a la media hora », morue au fromage Arzúa-Ulloa et croquetas maison.','Cucina galiziana casalinga. Specialità: carne «a la media hora», baccalà con formaggio Arzúa-Ulloa e crocchette fatte in casa.','갈리시아 가정식. 대표 메뉴는 \'카르네 아 라 메디아 오라\', 아르수아-우요아 치즈 대구 요리, 수제 크로켓.')},
+      {n:'Casa Carballeira', addr:'Rúa Ramón Franco, 14', tel:'981 500 094', h:null, d:M('Cocina tradicional gallega desde 1959. Menú casero, carnes, pescados, guisos y opciones vegetarianas.','Cociña tradicional galega desde 1959. Menú caseiro, carnes, peixes, guisos e opcións vexetarianas.','Traditional Galician cooking since 1959. Home-style set menu, meat, fish, stews and vegetarian options.','Traditionelle galicische Küche seit 1959. Hausgemachtes Menü, Fleisch, Fisch, Eintöpfe und vegetarische Gerichte.','Cuisine galicienne traditionnelle depuis 1959. Menu maison, viandes, poissons, ragoûts et options végétariennes.','Cucina tradizionale galiziana dal 1959. Menù casalingo, carne, pesce, stufati e opzioni vegetariane.','1959년부터 이어 온 전통 갈리시아 요리. 가정식 정식, 고기, 생선, 스튜, 채식 메뉴.')},
+      {n:'Adeandré', addr:'Rúa de Santiago, 6, bajo', tel:'981 935 398', h:null, d:M('Cocina moderna de mercado: productos frescos, carnes a la brasa y platos creativos.','Cociña moderna de mercado: produtos frescos, carnes á brasa e pratos creativos.','Modern market cuisine: fresh produce, grilled meats and creative dishes.','Moderne Marktküche: frische Produkte, Fleisch vom Grill und kreative Gerichte.','Cuisine de marché moderne : produits frais, viandes grillées et plats créatifs.','Cucina di mercato moderna: prodotti freschi, carni alla brace e piatti creativi.','신선한 재료, 숯불 고기, 창의적인 요리를 내는 모던 마켓 퀴진.')},
+      {n:'Casa Nené', addr:'Rúa Cima do Lugar, 1', tel:'981 508 107', h:null, d:M('Gastronomía gallega con productos locales: carnes, pescados, mariscos y una cuidada selección de vinos.','Gastronomía galega con produtos locais: carnes, peixes, mariscos e unha coidada selección de viños.','Galician food with local produce: meat, fish, seafood and a careful wine list.','Galicische Küche mit regionalen Produkten: Fleisch, Fisch, Meeresfrüchte und eine sorgfältige Weinauswahl.','Gastronomie galicienne aux produits locaux : viandes, poissons, fruits de mer et belle sélection de vins.','Gastronomia galiziana con prodotti locali: carne, pesce, frutti di mare e un\'accurata selezione di vini.','지역 식재료로 만든 갈리시아 요리: 고기, 생선, 해산물과 엄선한 와인.')},
+      {n:'Il Fornaccio', addr:'Rúa Cima do Lugar, s/n', tel:'633 256 742', h:null, d:M('Cocina italiana auténtica, pizzas artesanales de fermentación lenta y opciones vegetarianas y veganas.','Cociña italiana auténtica, pizzas artesanais de fermentación lenta e opcións vexetarianas e veganas.','Authentic Italian cooking, slow-fermented artisan pizzas, and vegetarian and vegan options.','Authentische italienische Küche, handgemachte Pizzen mit langer Teigführung, vegetarisch und vegan.','Cuisine italienne authentique, pizzas artisanales à fermentation lente, options végétariennes et véganes.','Cucina italiana autentica, pizze artigianali a lunga lievitazione e opzioni vegetariane e vegane.','정통 이탈리아 요리, 저온 발효 수제 피자, 채식·비건 메뉴.')},
+      {n:'Lume na Boca', addr:'Rúa de Lugo, 17, bajo', tel:'981 942 619', h:null, d:M('Pizzería artesanal con pizzas de estilo napolitano, masas de fermentación lenta e ingredientes de calidad.','Pizzaría artesanal con pizzas de estilo napolitano, masas de fermentación lenta e ingredientes de calidade.','Artisan pizzeria: Neapolitan-style pizzas, slow-fermented dough and quality ingredients.','Handwerkliche Pizzeria: neapolitanische Pizzen, lang geführter Teig und hochwertige Zutaten.','Pizzeria artisanale : pizzas napolitaines, pâte à fermentation lente et ingrédients de qualité.','Pizzeria artigianale: pizze in stile napoletano, impasti a lunga lievitazione e ingredienti di qualità.','나폴리 스타일 수제 피자, 저온 발효 반죽과 좋은 재료를 쓰는 피자집.')},
+    ]},
+    {id:'cafe', icon:'cup', col:'#8A5A12', g:M('Cafeterías','Cafetarías','Cafés','Cafés','Cafés','Caffè','카페'), items:[
+      {n:'Bar Ameixa', addr:'Rúa de Santiago, 8', tel:'981 500 484', h:M('Desde las 06:00 · Domingo cerrado','Desde as 06:00 · Domingo pechado','From 06:00 · Closed on Sundays','Ab 06:00 · Sonntag geschlossen','Dès 06h00 · Fermé le dimanche','Dalle 06:00 · Domenica chiuso','06:00부터 · 일요일 휴무'), d:M('Desayunos para peregrinos: café con churros, tostadas, bocadillos y tapas. Junto a la parada del autobús.','Almorzos para peregrinos: café con churros, torradas, bocadillos e tapas. Xunto á parada do autobús.','Pilgrim breakfasts: coffee with churros, toast, sandwiches and tapas. Next to the bus stop.','Pilgerfrühstück: Kaffee mit Churros, Toast, belegte Brötchen und Tapas. Direkt an der Bushaltestelle.','Petits-déjeuners pour pèlerins : café et churros, tartines, sandwichs et tapas. À côté de l\'arrêt de bus.','Colazioni per pellegrini: caffè con churros, toast, panini e tapas. Accanto alla fermata dell\'autobus.','순례자용 아침: 커피와 추로스, 토스트, 보카디요, 타파스. 버스 정류장 바로 옆.')},
+      {n:'Café Bar Praza', addr:'Rúa de Lugo, 2', tel:'981 500 949', h:M('Todos los días desde las 06:00','Todos os días desde as 06:00','Every day from 06:00','Täglich ab 06:00','Tous les jours dès 06h00','Tutti i giorni dalle 06:00','매일 06:00부터'), d:M('Desayunos tempranos, zumos naturales, bollería, tapas, bocadillos y platos combinados frente a la plaza principal.','Almorzos cedo, zumes naturais, bollaría, tapas, bocadillos e pratos combinados fronte á praza principal.','Early breakfasts, fresh juices, pastries, tapas, sandwiches and combo plates, facing the main square.','Frühes Frühstück, frische Säfte, Gebäck, Tapas, Bocadillos und Tellergerichte, gegenüber dem Hauptplatz.','Petits-déjeuners matinaux, jus frais, viennoiseries, tapas, sandwichs et assiettes combinées face à la place principale.','Colazioni presto, spremute, brioche, tapas, panini e piatti combinati davanti alla piazza principale.','이른 아침 식사, 생과일주스, 페이스트리, 타파스, 보카디요, 콤보 플레이트. 중앙 광장 맞은편.')},
+    ]},
   ],
   // Servicios prácticos por grupos. Cada sitio: n nombre, addr dirección (o texto), h horario, tel teléfono
   services: [
@@ -883,18 +894,18 @@ function viewCamino(){
     <p class="note">${ico('info')} ${esc(t('c_tip'))}</p></div>`;
 }
 
-function viewServicios(){
+function viewServicios(){ return head('servicios', t('sv_intro')) + `<div class="list svclist">${svcGroups(DATA.services)}</div>`; }
+function svcGroups(list){
   const tel = n => n ? `<span class="tel">${ico('phone')}${esc(n)}</span>` : '';
   const maps = () => '';   // sin «Cómo llegar»: la app no sale nunca
-  const groups = DATA.services.map(g => `<section class="svc" style="--g:${g.col}">
+  return list.map(g => `<section class="svc" style="--g:${g.col}">
       <h3><span class="gi">${ico(g.icon)}</span>${esc(L(g.g))}</h3>
-      ${g.items.map(it => `<div class="row">
-        <div class="who"><b>${esc(L(it.n))}</b><span>${ico(g.id==='sos'?'info':'pin')}${esc(L(it.addr))}</span></div>
+      ${g.items.map(it => `<div class="row${it.d ? ' hasd' : ''}">
+        <div class="who"><b>${esc(L(it.n))}</b>${it.d ? `<p class="desc">${esc(L(it.d))}</p>` : ''}<span>${ico(g.id==='sos'?'info':'pin')}${esc(L(it.addr))}</span></div>
         <div class="when">${it.h ? `<span>${ico('clock')}${esc(L(it.h))}</span>` : ''}${tel(it.tel)}</div>
         ${it.sched ? `<div class="sched">${it.sched.map(g => `<div class="sg"><b>${esc(L(g.d))}</b><div class="times">${g.t.map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`).join('')}<p class="note">${ico('info')} ${esc(t('bus_note'))}</p></div>` : ''}
       </div>`).join('')}
     </section>`).join('');
-  return head('servicios', t('sv_intro')) + `<div class="list svclist">${groups}</div>`;
 }
 
 function viewPlaces(id, list, intro, after){
@@ -940,7 +951,7 @@ function render(){
     : current === 'masajes' ? viewMasajes()
     : current === 'camino' ? viewCamino()
     : current === 'arzua' ? viewPlaces('arzua', DATA.arzua.filter(visible), t('ar_intro'))
-    : current === 'comer' ? viewPlaces('comer', DATA.food.filter(visible), t('f_intro'), showDraft ? t('f_more') : '')
+    : current === 'comer' ? head('comer', t('f_intro')) + `<div class="list svclist">${svcGroups(DATA.food)}</div>`
     : current === 'servicios' ? viewServicios()
     : viewAsistente();
   applyFit();
@@ -1179,6 +1190,7 @@ const KW = {
   shop:['supermercado','super','tienda','compra','comprar','shop','grocery','einkauf','supermarkt','magasin','courses','supermercato','spesa','마트','슈퍼'],
   taxi:['taxi','taxis','택시'],
   bus:['bus','autobus','pullman','autocar','버스'],
+  cafe:['cafeteria','cafetaria','cafe bar','churros','cafes','kaffeehaus','카페'],
   eat:['comer','cenar','cear','comida','cena','restaurant','eat','dinner','lunch','essen','abendessen','manger','diner','mangiare','pranzo','식당','저녁','nene','plaza'],
   cheese:['queso','queixo','cheese','kase','kaese','fromage','formaggio','치즈'],
   see:['cascada','fervenza','waterfall','wasserfall','cascade','cascata','폭포','embalse','encoro','reservoir','stausee','lac','bacino','호수','puente','ponte','ribadiso','bridge','brucke','pont','다리','miel','mel','honey','honig','miele','abeja','abella','bee','biene','abeille','ape','꿀','enredo','portodemouros','hortas','ver','visitar','visita','see','visit','sehen','besuch','voir','visiter','vedere','madalena','iglesia','monument','que hacer','what to do','관광','볼거리'],
@@ -1220,8 +1232,8 @@ function answer(intent){
     case 'meals': case 'breakfast': return {text:t('a_meals_d') + ' ' + DATA.meals.map(m => L(m.n) + ': ' + m.price).join('. ') + '.', open:'desayunos'};
     case 'contact': return {text:`${h.address}. ${h.phones[0]}. WhatsApp ${h.whatsapp}. ${h.email}`, open:'albergue'};
     case 'massage': return {text:t('a_mass_d'), open:'masajes'};
-    case 'eat': { const f = DATA.food.filter(x => !x.p || showDraft);
-      return {text:t('a_food',{list:listJoin(f.map(x => x.n))}) + ' ' + L(f[0].d), open:'comer'}; }
+    case 'eat': return {text:t('a_food',{list:listJoin(DATA.food[0].items.map(x => x.n))}), open:'comer'};
+    case 'cafe': return {text:DATA.food[1].items.map(say).join(' '), open:'comer'};
     case 'cheese': return {text:L(DATA.arzua[0].d), open:'arzua'};
     case 'see': return {text:t('a_see',{list:listJoin(DATA.arzua.slice(1,6).map(x => L(x.n)))}), open:'arzua'};
     case 'sos': return {text:say(svcGroup('sos').items[0]), open:'servicios'};
