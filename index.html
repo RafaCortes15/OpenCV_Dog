@@ -448,10 +448,10 @@ const DATA = {
       {n:'Iglesia de Santiago', addr:'Rúa do Carme, 6', h:M('Misa: 19:00 en verano · 18:00 en invierno','Misa: 19:00 no verán · 18:00 no inverno','Mass: 19:00 in summer · 18:00 in winter','Messe: 19:00 im Sommer · 18:00 im Winter','Messe : 19h00 l\'été · 18h00 l\'hiver','Messa: 19:00 in estate · 18:00 in inverno','미사: 여름 19:00 · 겨울 18:00'), tel:'981 511 003'},
     ]},
     {id:'atm', icon:'cash', col:'#3D5A80', g:M('Bancos y cajeros','Bancos e caixeiros','Banks and cash machines','Banken und Geldautomaten','Banques et distributeurs','Banche e bancomat','은행 · ATM'), items:[
-      {n:'ABANCA', addr:'Praza de Galicia, 1', h:M('Cajero 24 h','Caixeiro 24 h','ATM 24 h','Geldautomat 24 h','Distributeur 24 h/24','Bancomat 24 h','ATM 24시간'), tel:'981 500 050'},
-      {n:'CaixaBank (La Caixa)', addr:'Praza de España, 5', h:M('Cajero 24 h','Caixeiro 24 h','ATM 24 h','Geldautomat 24 h','Distributeur 24 h/24','Bancomat 24 h','ATM 24시간'), tel:'600 404 090'},
-      {n:'Banco Santander', addr:'Rúa de Lugo, 5', h:M('Oficina L-V 08:30–14:30','Oficina L-V 08:30–14:30','Branch Mon–Fri 08:30–14:30','Filiale Mo–Fr 08:30–14:30','Agence lun–ven 08h30–14h30','Filiale lun–ven 08:30–14:30','지점 월–금 08:30–14:30'), tel:'981 500 100'},
-      {n:'Banco Sabadell', addr:'Rúa Ramón Franco, 4', h:M('Cajero 24 h','Caixeiro 24 h','ATM 24 h','Geldautomat 24 h','Distributeur 24 h/24','Bancomat 24 h','ATM 24시간'), tel:''},
+      {n:'ABANCA', addr:'Praza de Galicia, 1', h:null, tel:''},
+      {n:'CaixaBank (La Caixa)', addr:'Praza de España, 5', h:null, tel:''},
+      {n:'Banco Santander', addr:'Rúa de Lugo, 5', h:null, tel:''},
+      {n:'Banco Sabadell', addr:'Rúa Ramón Franco, 4', h:null, tel:''},
     ]},
     {id:'shop', icon:'cart', col:'#B04A2A', g:M('Supermercados','Supermercados','Supermarkets','Supermärkte','Supermarchés','Supermercati','슈퍼마켓'), items:[
       {n:'Eroski', addr:'Rúa Padre Pardo, 39', h:M('L-S 09:15–21:45','L-S 09:15–21:45','Mon–Sat 09:15–21:45','Mo–Sa 09:15–21:45','lun–sam 09:15–21:45','lun–sab 09:15–21:45','월–토 09:15–21:45'), tel:'981 508 215'},
@@ -750,7 +750,7 @@ function item(o){
   if (has(o.addr)) meta.push(`<span>${ico('pin')}${esc(o.addr)}</span>`);
   if (has(o.hours)) meta.push(`<span>${ico('clock')}${esc(o.hours)}</span>`);
   if (o.p && !has(o.addr) && o.where !== false) meta.push(`<span>${ico('info')}${esc(t('ask'))}</span>`);
-  const maps = (!kiosk && has(o.maps)) ? `<a class="maps" href="${esc(o.maps)}" target="_blank" rel="noopener">${ico('pin')}${esc(t('directions'))}</a>` : '';
+  const maps = '';   // la app no abre nunca enlaces externos
   return `<article class="item"><span class="ic">${ico(o.icon)}</span><div>
     <h3>${esc(o.title)}${chip(o)}</h3>
     ${has(o.text) ? `<p>${esc(o.text)}</p>` : ''}
@@ -785,7 +785,7 @@ function viewAlbergue(){
   const h = DATA.hostel;
   const contact = `<div class="meta" style="flex-direction:column;gap:.35rem">
       <span>${ico('pin')}${esc(h.address)}</span>
-      ${h.phones.map(p => kiosk ? `<span>${ico('phone')}${esc(p)}</span>` : `<span>${ico('phone')}<a href="tel:${esc(p.replace(/\s/g,''))}" style="color:inherit">${esc(p)}</a></span>`).join('')}
+      ${h.phones.map(p => `<span>${ico('phone')}${esc(p)}</span>`).join('')}
       <span>${ico('chat')}WhatsApp ${esc(h.whatsapp)}</span>
       <span>${ico('mail')}${esc(h.email)}</span>
       <span>${ico('star')}${esc(h.social)}</span></div>`;
@@ -862,14 +862,13 @@ function viewCamino(){
 }
 
 function viewServicios(){
-  const tel = n => !n ? '' : kiosk ? `<span class="tel">${ico('phone')}${esc(n)}</span>`
-    : `<a class="tel" href="tel:+34${esc(n.replace(/\s/g,''))}">${ico('phone')}${esc(n)}</a>`;
-  const maps = (it) => (!kiosk && it.addr && /\d|s\/n/.test(it.addr)) ? `<a class="go" href="https://maps.google.com/?q=${encodeURIComponent(it.n + ', ' + it.addr + ', Arzúa')}" target="_blank" rel="noopener">${ico('pin')}${esc(t('directions'))}</a>` : '';
+  const tel = n => n ? `<span class="tel">${ico('phone')}${esc(n)}</span>` : '';
+  const maps = () => '';   // sin «Cómo llegar»: la app no sale nunca
   const groups = DATA.services.map(g => `<section class="svc" style="--g:${g.col}">
       <h3><span class="gi">${ico(g.icon)}</span>${esc(L(g.g))}</h3>
       ${g.items.map(it => `<div class="row">
         <div class="who"><b>${esc(L(it.n))}</b><span>${ico(g.id==='sos'?'info':'pin')}${esc(L(it.addr))}</span></div>
-        <div class="when"><span>${ico('clock')}${esc(L(it.h))}</span>${tel(it.tel)}${maps(it)}</div>
+        <div class="when">${it.h ? `<span>${ico('clock')}${esc(L(it.h))}</span>` : ''}${tel(it.tel)}</div>
       </div>`).join('')}
     </section>`).join('');
   return head('servicios', t('sv_intro')) + `<div class="list svclist">${groups}</div>`;
