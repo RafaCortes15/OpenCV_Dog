@@ -365,16 +365,16 @@ const DATA = {
   },
   massage: {
     machines: [
-      {id:'chair', icon:'chair', p:true, price:null, minutes:null,
+      {id:'chair', icon:'chair', p:false, price:'2 €', minutes:6, from:true,
        n:M('Sillón de masaje','Cadeira de masaxe','Massage chair','Massagesessel','Fauteuil de massage','Poltrona massaggiante','마사지 의자'),
-       d:M('Espalda, cuello, hombros y piernas. Para soltar la carga de la mochila después de la etapa.','Costas, pescozo, ombreiros e pernas. Para soltar a carga da mochila despois da etapa.','Back, neck, shoulders and legs. Eases the load of the backpack after the stage.','Rücken, Nacken, Schultern und Beine. Löst die Last des Rucksacks nach der Etappe.','Dos, nuque, épaules et jambes. Pour relâcher le poids du sac après l\'étape.','Schiena, collo, spalle e gambe. Per sciogliere il peso dello zaino dopo la tappa.','등, 목, 어깨, 다리. 하루 걷고 난 뒤 배낭의 피로를 풀어 줍니다.')},
-      {id:'feet', icon:'foot', p:true, price:null, minutes:null,
+       d:M('Máquinas con la última tecnología para espalda, cuello, hombros y piernas. Para soltar la carga de la mochila después de la etapa.','Máquinas coa última tecnoloxía para costas, pescozo, ombreiros e pernas. Para soltar a carga da mochila despois da etapa.','Latest-technology machines for back, neck, shoulders and legs. Eases the load of the backpack after the stage.','Geräte mit neuester Technik für Rücken, Nacken, Schultern und Beine. Löst die Last des Rucksacks nach der Etappe.','Appareils dernière génération pour le dos, la nuque, les épaules et les jambes. Pour relâcher le poids du sac après l\'étape.','Macchine di ultima generazione per schiena, collo, spalle e gambe. Per sciogliere il peso dello zaino dopo la tappa.','등, 목, 어깨, 다리를 위한 최신 기술의 마사지 기계. 하루 걷고 난 뒤 배낭의 피로를 풀어 줍니다.')},
+      {id:'feet', icon:'foot', p:false, price:'2 €', minutes:null,
        n:M('Masajeador de pies y piernas','Masaxeador de pés e pernas','Foot and calf massager','Fuß- und Wadenmassagegerät','Masseur pieds et mollets','Massaggiatore piedi e polpacci','발·종아리 마사지기'),
        d:M('Presión y calor suave en plantas, tobillos y gemelos cargados.','Presión e calor suave en plantas, nocelos e xemelgos cargados.','Pressure and gentle heat for soles, ankles and tired calves.','Druck und sanfte Wärme für Fußsohlen, Knöchel und müde Waden.','Pression et chaleur douce pour la plante des pieds, les chevilles et les mollets.','Pressione e calore leggero per piante, caviglie e polpacci stanchi.','발바닥, 발목, 뭉친 종아리를 압박과 따뜻한 열로 풀어 줍니다.')}
     ],
     steps: [
       M('Siéntate bien atrás y, para los pies, descálzate.','Séntate ben atrás e, para os pés, descálzate.','Sit right back; for the foot massager, take your shoes off.','Setz dich ganz nach hinten; für die Füße Schuhe ausziehen.','Asseyez-vous bien au fond ; pour les pieds, retirez vos chaussures.','Siediti bene in fondo; per i piedi, togli le scarpe.','깊숙이 앉으세요. 발 마사지는 신발을 벗고 이용하세요.'),
-      M('Paga en la máquina con monedas.','Paga na máquina con moedas.','Pay at the machine with coins.','Mit Münzen am Gerät bezahlen.','Payez à la machine avec des pièces.','Paga alla macchina con monete.','기계에 동전을 넣어 결제하세요.'),
+      M('Paga con monedas, con tarjeta o con la aplicación.','Paga con moedas, con tarxeta ou coa aplicación.','Pay with coins, by card or with the app.','Bezahle mit Münzen, Karte oder per App.','Payez en pièces, par carte ou avec l\'application.','Paga con monete, carta o tramite l\'app.','동전, 카드, 또는 앱으로 결제하세요.'),
       M('Elige el programa. Para parar en cualquier momento, pulsa Stop.','Escolle o programa. Para parar en calquera momento, preme Stop.','Choose a programme. Press Stop to end at any time.','Programm wählen. Mit Stop jederzeit beenden.','Choisissez le programme. Appuyez sur Stop pour arrêter à tout moment.','Scegli il programma. Premi Stop per fermarla quando vuoi.','프로그램을 고르세요. 언제든 Stop을 누르면 멈춥니다.')
     ],
     caution: M('No se recomienda con lesiones recientes, embarazo o marcapasos.','Non se recomenda con lesións recentes, embarazo ou marcapasos.','Not recommended with recent injuries, pregnancy or a pacemaker.','Nicht empfohlen bei frischen Verletzungen, Schwangerschaft oder Herzschrittmacher.','Déconseillé en cas de blessure récente, de grossesse ou de stimulateur cardiaque.','Sconsigliato con lesioni recenti, gravidanza o pacemaker.','최근 부상, 임신 중이거나 심박조율기가 있으면 권장하지 않습니다.')
@@ -500,7 +500,7 @@ const I18N = {
   d_intro: M('Desayuno con reserva previa: pídelo en recepción. También hay máquina de café y snacks.','Almorzo con reserva previa: pídeo na recepción. Tamén hai máquina de café e snacks.','Breakfast by prior booking: ask at reception. There\'s also a coffee and snack machine.','Frühstück nach Vorbestellung an der Rezeption. Es gibt auch einen Kaffee- und Snackautomaten.','Petit-déjeuner sur réservation à l\'accueil. Il y a aussi un distributeur de café et snacks.','Colazione su prenotazione alla reception. C\'è anche un distributore di caffè e snack.','아침 식사는 리셉션에서 미리 예약하세요. 커피·간식 자판기도 있어요.'),
   m_intro: M('Para las piernas y la espalda después de la etapa.','Para as pernas e as costas despois da etapa.','For legs and back after the stage.','Für Beine und Rücken nach der Etappe.','Pour les jambes et le dos après l\'étape.','Per gambe e schiena dopo la tappa.','하루 걷고 난 다리와 허리를 위해.'),
   m_how: M('Cómo se usan','Como se usan','How to use them','So funktioniert es','Mode d\'emploi','Come si usano','이용 방법'),
-  m_price: M('{price} · {min} min','{price} · {min} min','{price} · {min} min','{price} · {min} Min.','{price} · {min} min','{price} · {min} min','{price} · {min}분'),
+  m_price: M('Desde {price} por {min} minutos','Desde {price} por {min} minutos','From {price} for {min} minutes','Ab {price} für {min} Minuten','À partir de {price} les {min} minutes','Da {price} per {min} minuti','{min}분에 {price}부터'),
   // camino
   c_intro: M('Lo que queda hasta el Obradoiro, caminando a {pace} km/h.','O que queda ata o Obradoiro, camiñando a {pace} km/h.','What\'s left to the Obradoiro, walking at {pace} km/h.','Was bis zum Obradoiro bleibt, bei {pace} km/h.','Ce qu\'il reste jusqu\'à l\'Obradoiro, à {pace} km/h.','Quanto manca all\'Obradoiro, camminando a {pace} km/h.','시속 {pace}km로 걸을 때 오브라도이로 광장까지 남은 거리.'),
   c_cathedral: M('Catedral','Catedral','Cathedral','Kathedrale','Cathédrale','Cattedrale','대성당'),
@@ -783,9 +783,9 @@ function viewDesayunos(){
 function viewMasajes(){
   const m = DATA.massage;
   const rows = m.machines.map(x => item({icon:x.icon, title:L(x.n), text:L(x.d), p:x.p, where:false,
-    extra: `<div class="meta"><span>${ico('cash')}${has(x.price) ? esc(fill(t('m_price'),{price:x.price,min:x.minutes})) : esc('— €')}</span></div>`})).join('');
+    extra: `<div class="meta"><span>${ico('cash')}${!has(x.price) ? esc('— €') : x.minutes ? esc(fill(t('m_price'),{price:x.price,min:x.minutes})) : esc(x.price)}</span></div>`})).join('');
   return head('masajes', t('m_intro')) + `<div class="list" style="--c:${SECTIONS.masajes.c}">${rows}
-    ${showDraft || !m.machines.some(x=>x.p) ? `<h3 class="sec-title" style="margin:.6rem 0 0">${esc(t('m_how'))}${chip({p:1})}</h3>
+    ${showDraft || !m.machines.some(x=>x.p) ? `<h3 class="sec-title" style="margin:.6rem 0 0">${esc(t('m_how'))}</h3>
     <ol class="steps">${m.steps.map(s => `<li>${esc(L(s))}</li>`).join('')}</ol>
     <p class="note">${ico('info')} ${esc(L(m.caution))}</p>` : ''}</div>`;
 }
