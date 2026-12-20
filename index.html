@@ -128,6 +128,23 @@ svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stro
 .secs div{border-left:.2rem solid var(--arrow);padding-left:.7rem}
 .secs dt{font-weight:700;color:light-dark(var(--wine),var(--gold-lt))}
 .secs dd{margin:.1rem 0 0;color:var(--soft);font-size:.96rem}
+.svclist{gap:.9rem}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:1.15rem;overflow:hidden}
+.svc h3{display:flex;align-items:center;gap:.7rem;margin:0;padding:.85rem 1.05rem;font-family:Barlow,'Noto Sans KR',sans-serif!important;font-weight:700!important;font-size:1.08rem;
+  background:color-mix(in srgb,var(--g) 10%,transparent);border-bottom:1px solid var(--line)}
+.svc .gi{width:2.3rem;height:2.3rem;border-radius:.7rem;display:grid;place-items:center;background:var(--g);color:#fff;flex:none}
+.svc .gi svg{width:1.25rem;height:1.25rem}
+.svc .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:.4rem 1.2rem;padding:.8rem 1.05rem;border-top:1px dashed var(--line)}
+.svc h3 + .row{border-top:0}
+.svc .who b{display:block;font-size:1.02rem}
+.svc .who span,.svc .when span,.svc .tel,.svc .go{display:inline-flex;align-items:center;gap:.35rem;font-size:.9rem;color:var(--soft)}
+.svc .who span{margin-top:.15rem}
+.svc .when{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem}
+.svc .when span{color:var(--ink)}
+.svc svg{width:1.05em;height:1.05em;flex:none}
+.svc .tel{font-weight:700;color:var(--g);text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.svc .go{color:var(--soft);text-decoration:underline;text-underline-offset:2px}
+@media (max-width:560px){ .svc .row{grid-template-columns:1fr} }
 .item p{margin:.3rem 0 0;color:var(--soft);font-size:.96rem}
 .item .meta{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin-top:.55rem;font-size:.88rem;color:var(--ink);font-weight:500}
 .item .meta span{display:inline-flex;align-items:center;gap:.3rem}
@@ -418,23 +435,33 @@ const DATA = {
     {icon:'fork', p:true, n:'Plaza', addr:null, hours:null, maps:'',
      d:M('Recomendado por el albergue. Dirección, horario y especialidades pendientes.','Recomendado polo albergue. Enderezo, horario e especialidades pendentes.','Recommended by the hostel. Address, opening hours and specialities to come.','Von der Herberge empfohlen. Adresse, Öffnungszeiten und Spezialitäten folgen.','Recommandé par l\'auberge. Adresse, horaires et spécialités à venir.','Consigliato dall\'ostello. Indirizzo, orari e specialità in arrivo.','알베르게 추천 식당. 주소와 영업시간은 곧 추가됩니다.')}
   ],
+  // Servicios prácticos por grupos. Cada sitio: n nombre, addr dirección (o texto), h horario, tel teléfono
   services: [
-    {id:'sos', icon:'phone', addr:null, hours:'24 h',
-     n:M('Emergencias: 112','Emerxencias: 112','Emergencies: 112','Notruf: 112','Urgences : 112','Emergenze: 112','긴급 전화: 112'),
-     d:M('Gratuito, desde cualquier teléfono, en toda Europa.','Gratuíto, desde calquera teléfono, en toda Europa.','Free from any phone, anywhere in Europe.','Kostenlos von jedem Telefon, in ganz Europa.','Gratuit depuis n\'importe quel téléphone, partout en Europe.','Gratuito da qualsiasi telefono, in tutta Europa.','유럽 어디서나 모든 전화로 무료입니다.')},
-    {id:'pharmacy', icon:'pill', p:true, addr:null, hours:null, maps:'',
-     n:M('Farmacia','Farmacia','Pharmacy','Apotheke','Pharmacie','Farmacia','약국'), d:null},
-    {id:'health', icon:'heart', p:true, addr:null, hours:null, maps:'',
-     n:M('Centro de salud','Centro de saúde','Health centre','Gesundheitszentrum','Centre de santé','Centro medico','보건소'), d:null},
-    {id:'church', icon:'church', p:true, addr:null, hours:null, maps:'',
-     n:M('Iglesia y misa','Igrexa e misa','Church and Mass','Kirche und Messe','Église et messe','Chiesa e messa','성당 · 미사'),
-     d:M('Igrexa de Santiago, en el centro.','Igrexa de Santiago, no centro.','Church of Santiago, in the centre.','Kirche Santiago, im Zentrum.','Église Santiago, au centre.','Chiesa di Santiago, in centro.','중심가의 산티아고 성당.')},
-    {id:'atm', icon:'cash', p:true, addr:null, hours:null, maps:'',
-     n:M('Cajero automático','Caixeiro automático','Cash machine','Geldautomat','Distributeur','Bancomat','현금 인출기'), d:null},
-    {id:'shop', icon:'cart', p:true, addr:null, hours:null, maps:'',
-     n:M('Supermercado','Supermercado','Supermarket','Supermarkt','Supermarché','Supermercato','슈퍼마켓'), d:null},
-    {id:'bus', icon:'bus', p:true, addr:null, hours:null, maps:'',
-     n:M('Autobús a Santiago','Autobús a Santiago','Bus to Santiago','Bus nach Santiago','Bus pour Santiago','Autobus per Santiago','산티아고행 버스'), d:null}
+    {id:'sos', icon:'phone', col:'#B3261E', g:M('Emergencias','Emerxencias','Emergencies','Notfall','Urgences','Emergenze','긴급'), items:[
+      {n:'Emergencias 112', addr:M('Gratuito en toda la Unión Europea','Gratuíto en toda a Unión Europea','Free across the European Union','Kostenlos in der ganzen EU','Gratuit dans toute l\'Union européenne','Gratuito in tutta l\'Unione europea','유럽연합 전역 무료'), h:M('24 horas','24 horas','24 hours','24 Stunden','24 h/24','24 ore','24시간'), tel:'112'},
+    ]},
+    {id:'health', icon:'heart', col:'#2E7D5B', g:M('Salud','Saúde','Health','Gesundheit','Santé','Salute','의료'), items:[
+      {n:'Farmacia No Camiño', addr:'Rúa Xosé Neira Vilas, 2', h:M('L-V 09:00–14:00 y 16:30–20:30 · S 10:00–14:00','L-V 09:00–14:00 e 16:30–20:30 · S 10:00–14:00','Mon–Fri 09:00–14:00 & 16:30–20:30 · Sat 10:00–14:00','Mo–Fr 09:00–14:00 und 16:30–20:30 · Sa 10:00–14:00','Lun–ven 09h00–14h00 et 16h30–20h30 · sam 10h00–14h00','Lun–ven 09:00–14:00 e 16:30–20:30 · sab 10:00–14:00','월–금 09:00–14:00, 16:30–20:30 · 토 10:00–14:00'), tel:'981 500 006', id:'pharmacy'},
+      {n:'Centro de Saúde', addr:'Rúa Padre Pardo, s/n', h:M('Atención ordinaria y urgencias PAC','Atención ordinaria e urxencias PAC','Regular care and PAC emergency service','Regelversorgung und Notdienst (PAC)','Consultations et urgences (PAC)','Assistenza ordinaria e urgenze (PAC)','일반 진료 및 응급(PAC)'), tel:'981 501 322', id:'health'},
+    ]},
+    {id:'church', icon:'church', col:'#8C6A3F', g:M('Iglesia','Igrexa','Church','Kirche','Église','Chiesa','성당'), items:[
+      {n:'Iglesia de Santiago', addr:'Rúa do Carme, 6', h:M('Misa: 19:00 en verano · 18:00 en invierno','Misa: 19:00 no verán · 18:00 no inverno','Mass: 19:00 in summer · 18:00 in winter','Messe: 19:00 im Sommer · 18:00 im Winter','Messe : 19h00 l\'été · 18h00 l\'hiver','Messa: 19:00 in estate · 18:00 in inverno','미사: 여름 19:00 · 겨울 18:00'), tel:'981 511 003'},
+    ]},
+    {id:'atm', icon:'cash', col:'#3D5A80', g:M('Bancos y cajeros','Bancos e caixeiros','Banks and cash machines','Banken und Geldautomaten','Banques et distributeurs','Banche e bancomat','은행 · ATM'), items:[
+      {n:'ABANCA', addr:'Praza de Galicia, 1', h:M('Cajero 24 h','Caixeiro 24 h','ATM 24 h','Geldautomat 24 h','Distributeur 24 h/24','Bancomat 24 h','ATM 24시간'), tel:'981 500 050'},
+      {n:'CaixaBank (La Caixa)', addr:'Praza de España, 5', h:M('Cajero 24 h','Caixeiro 24 h','ATM 24 h','Geldautomat 24 h','Distributeur 24 h/24','Bancomat 24 h','ATM 24시간'), tel:'600 404 090'},
+      {n:'Banco Santander', addr:'Rúa de Lugo, 5', h:M('Oficina L-V 08:30–14:30','Oficina L-V 08:30–14:30','Branch Mon–Fri 08:30–14:30','Filiale Mo–Fr 08:30–14:30','Agence lun–ven 08h30–14h30','Filiale lun–ven 08:30–14:30','지점 월–금 08:30–14:30'), tel:'981 500 100'},
+      {n:'Banco Sabadell', addr:'Rúa Ramón Franco, 4', h:M('Cajero 24 h','Caixeiro 24 h','ATM 24 h','Geldautomat 24 h','Distributeur 24 h/24','Bancomat 24 h','ATM 24시간'), tel:''},
+    ]},
+    {id:'shop', icon:'cart', col:'#B04A2A', g:M('Supermercados','Supermercados','Supermarkets','Supermärkte','Supermarchés','Supermercati','슈퍼마켓'), items:[
+      {n:'Eroski', addr:'Rúa Padre Pardo, 39', h:M('L-S 09:15–21:45','L-S 09:15–21:45','Mon–Sat 09:15–21:45','Mo–Sa 09:15–21:45','lun–sam 09:15–21:45','lun–sab 09:15–21:45','월–토 09:15–21:45'), tel:'981 508 215'},
+      {n:'Froiz', addr:'Rúa de Lugo, 51-53', h:M('L-S 09:00–21:30','L-S 09:00–21:30','Mon–Sat 09:00–21:30','Mo–Sa 09:00–21:30','lun–sam 09:00–21:30','lun–sab 09:00–21:30','월–토 09:00–21:30'), tel:'981 500 377'},
+      {n:'DIA', addr:'Rúa de Lugo, 39-41', h:M('L-S 09:00–21:00','L-S 09:00–21:00','Mon–Sat 09:00–21:00','Mo–Sa 09:00–21:00','lun–sam 09:00–21:00','lun–sab 09:00–21:00','월–토 09:00–21:00'), tel:'912 170 453'},
+      {n:'Supermercado 24h Arzúa', addr:'Rúa de Lugo, 99', h:M('Máquinas expendedoras 24 h','Máquinas expendedoras 24 h','Vending machines 24 h','Automaten 24 h','Distributeurs automatiques 24 h/24','Distributori automatici 24 h','자판기 24시간'), tel:'601 650 750'},
+    ]},
+    {id:'bus', icon:'bus', col:'#4A3A33', g:M('Autobús a Santiago','Autobús a Santiago','Bus to Santiago','Bus nach Santiago','Bus pour Santiago','Autobus per Santiago','산티아고행 버스'), items:[
+      {n:'Monbus', addr:'Rúa de Santiago (Bar Ameixa) / Rúa do Caño', h:M('Consulta los horarios de Monbus','Consulta os horarios de Monbus','Check the Monbus timetable','Fahrplan bei Monbus','Horaires : voir Monbus','Orari: vedi Monbus','Monbus 시간표 확인'), tel:'900 929 192'},
+    ]},
   ]
 };
 
@@ -500,6 +527,7 @@ const I18N = {
   a_wifi_d: M('Red {ssid}. Contraseña: {pass}','Rede {ssid}. Contrasinal: {pass}','Network {ssid}. Password: {pass}','Netz {ssid}. Passwort: {pass}','Réseau {ssid}. Mot de passe : {pass}','Rete {ssid}. Password: {pass}','네트워크 {ssid}, 비밀번호 {pass}'),
   a_bag: M('Transporte de mochilas','Transporte de mochilas','Backpack transfer','Rucksacktransport','Transport des sacs','Trasporto zaini','배낭 운송'),
   a_bag_d: M('Disponemos de varias compañías de transporte de mochilas. Pide información en recepción. Una vez contratado el servicio, deja tu mochila en recepción por la mañana y te la llevaremos a tu próximo destino.','Dispoñemos de varias compañías de transporte de mochilas. Pide información na recepción. Unha vez contratado o servizo, deixa a túa mochila na recepción pola mañá e levarémoscha ao teu próximo destino.','We work with several backpack transfer companies. Ask at reception for details. Once you\'ve booked the service, leave your backpack at reception in the morning and we\'ll take it to your next stop.','Wir arbeiten mit mehreren Rucksacktransport-Firmen zusammen. Infos an der Rezeption. Hast du den Service gebucht, gib deinen Rucksack morgens an der Rezeption ab und wir bringen ihn zu deinem nächsten Ziel.','Nous travaillons avec plusieurs sociétés de transport de sacs. Renseignez-vous à l\'accueil. Une fois le service réservé, déposez votre sac à l\'accueil le matin et nous l\'emmènerons à votre prochaine étape.','Collaboriamo con diverse ditte di trasporto zaini. Chiedi informazioni alla reception. Una volta prenotato il servizio, lascia lo zaino alla reception la mattina e lo porteremo alla tua prossima tappa.','여러 배낭 운송 업체와 함께하고 있어요. 자세한 내용은 리셉션에 문의하세요. 서비스를 신청한 뒤 아침에 배낭을 리셉션에 맡기면 다음 목적지까지 옮겨 드려요.'),
+  a_tel: M('Teléfono','Teléfono','Phone','Telefon','Téléphone','Telefono','전화'),
   a_contact: M('Contacto','Contacto','Contact','Kontakt','Contact','Contatti','연락처'),
   // desayunos / masajes
   d_intro: M('Desayuno con reserva previa: pídelo en recepción. También hay máquina de café y snacks.','Almorzo con reserva previa: pídeo na recepción. Tamén hai máquina de café e snacks.','Breakfast by prior booking: ask at reception. There\'s also a coffee and snack machine.','Frühstück nach Vorbestellung an der Rezeption. Es gibt auch einen Kaffee- und Snackautomaten.','Petit-déjeuner sur réservation à l\'accueil. Il y a aussi un distributeur de café et snacks.','Colazione su prenotazione alla reception. C\'è anche un distributore di caffè e snack.','아침 식사는 리셉션에서 미리 예약하세요. 커피·간식 자판기도 있어요.'),
@@ -833,6 +861,20 @@ function viewCamino(){
     <p class="note">${ico('info')} ${esc(t('c_tip'))}</p></div>`;
 }
 
+function viewServicios(){
+  const tel = n => !n ? '' : kiosk ? `<span class="tel">${ico('phone')}${esc(n)}</span>`
+    : `<a class="tel" href="tel:+34${esc(n.replace(/\s/g,''))}">${ico('phone')}${esc(n)}</a>`;
+  const maps = (it) => (!kiosk && it.addr && /\d|s\/n/.test(it.addr)) ? `<a class="go" href="https://maps.google.com/?q=${encodeURIComponent(it.n + ', ' + it.addr + ', Arzúa')}" target="_blank" rel="noopener">${ico('pin')}${esc(t('directions'))}</a>` : '';
+  const groups = DATA.services.map(g => `<section class="svc" style="--g:${g.col}">
+      <h3><span class="gi">${ico(g.icon)}</span>${esc(L(g.g))}</h3>
+      ${g.items.map(it => `<div class="row">
+        <div class="who"><b>${esc(L(it.n))}</b><span>${ico(g.id==='sos'?'info':'pin')}${esc(L(it.addr))}</span></div>
+        <div class="when"><span>${ico('clock')}${esc(L(it.h))}</span>${tel(it.tel)}${maps(it)}</div>
+      </div>`).join('')}
+    </section>`).join('');
+  return head('servicios', t('sv_intro')) + `<div class="list svclist">${groups}</div>`;
+}
+
 function viewPlaces(id, list, intro, after){
   const rows = list.map(x => item({icon:x.icon, title:L(x.n), text:L(x.d), p:x.p, addr:x.addr, hours:x.hours, maps:x.maps, img:x.img})).join('');
   return head(id, intro) + `<div class="list" style="--c:${SECTIONS[id].c}">${rows}${after ? `<p class="note">${esc(after)}</p>` : ''}</div>`;
@@ -877,7 +919,7 @@ function render(){
     : current === 'camino' ? viewCamino()
     : current === 'arzua' ? viewPlaces('arzua', DATA.arzua.filter(visible), t('ar_intro'))
     : current === 'comer' ? viewPlaces('comer', DATA.food.filter(visible), t('f_intro'), showDraft ? t('f_more') : '')
-    : current === 'servicios' ? viewPlaces('servicios', DATA.services.filter(visible), t('sv_intro'))
+    : current === 'servicios' ? viewServicios()
     : viewAsistente();
   applyFit();
   v.innerHTML = `<div class="view">${html}</div>`;
@@ -1131,12 +1173,9 @@ function detect(text){
   }
   return score >= 2 ? best : null;
 }
-const svc = id => DATA.services.find(s => s.id === id);
-function place(x){
-  // texto hablado para un servicio o lugar
-  if (x.p && !has(x.addr)) return {text: L(x.n) + '. ' + t('as_pending'), pending:true};
-  return {text: [L(x.n), L(x.d), x.addr, has(x.hours) ? t('hours') + ': ' + x.hours : ''].filter(Boolean).join('. ')};
-}
+const svcGroup = id => DATA.services.find(g => g.id === id);
+const svcItem = id => { for (const g of DATA.services) for (const it of g.items) if (it.id === id) return it; return null; };
+const say = it => [L(it.n), L(it.addr), L(it.h), it.tel ? (t('a_tel') + ' ' + it.tel) : ''].filter(Boolean).join('. ') + '.';
 function listJoin(arr){
   if (arr.length < 2) return arr.join('');
   const and = {es:' y ', gl:' e ', en:' and ', de:' und ', fr:' et ', it:' e ', ko:', '}[lang] || ', ';
@@ -1161,9 +1200,9 @@ function answer(intent){
       return {text:t('a_food',{list:listJoin(f.map(x => x.n))}) + ' ' + L(f[0].d), open:'comer'}; }
     case 'cheese': return {text:L(DATA.arzua[0].d), open:'arzua'};
     case 'see': return {text:DATA.arzua.slice(1,4).map(x => L(x.n) + ': ' + L(x.d)).join(' '), open:'arzua'};
-    case 'sos': return {text:L(svc('sos').n) + '. ' + L(svc('sos').d), open:'servicios'};
-    case 'pharmacy': case 'health': case 'church': case 'atm': case 'shop': case 'bus':
-      return Object.assign(place(svc(intent)), {open:'servicios'});
+    case 'sos': return {text:say(svcGroup('sos').items[0]), open:'servicios'};
+    case 'pharmacy': case 'health': return {text:say(svcItem(intent)), open:'servicios'};
+    case 'church': case 'atm': case 'shop': case 'bus': return {text:svcGroup(intent).items.map(say).join(' '), open:'servicios'};
     case 'hi': return {text:t('a_hi')};
     case 'thanks': return {text:t('a_thanks')};
   }
