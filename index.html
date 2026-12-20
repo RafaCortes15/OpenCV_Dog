@@ -342,7 +342,7 @@ const DATA = {
     social: 'Instagram @alberguevialactea · Facebook AlbergueViaLactea',
     email: 'info@alberguevialactea.com',
     maps: 'https://maps.google.com/?q=42.925438,-8.164147',
-    checkin: null, checkout: null, quiet: null,          // '12:00', '08:00', '22:00'
+    checkin: '12:00', close: '22:00', checkout: '10:00', quiet: null,   // close: cierre de puerta (luego se entra con código)
     laundry: { wash: null, dry: null },                   // '3 €', '2 €'
     wifi: { ssid: null, pass: null },
     bag: { time: null, place: M('recepción','recepción','reception','der Rezeption','l\'accueil','reception','리셉션') }
@@ -479,7 +479,7 @@ const I18N = {
   a_more_d: M('Wifi gratis de alta velocidad, ordenador con internet e impresora, botiquín, zona de masaje, máquina expendedora de café y snacks, información turística e instalaciones accesibles.','Wifi gratuíta de alta velocidade, ordenador con internet e impresora, caixa de primeiros auxilios, zona de masaxe, máquina expendedora de café e snacks, información turística e instalacións accesibles.','Free high-speed wifi, computer with internet and printer, first-aid kit, massage area, coffee and snack machine, tourist information and accessible facilities.','Kostenloses schnelles WLAN, Computer mit Internet und Drucker, Erste-Hilfe-Set, Massagebereich, Kaffee- und Snackautomat, Touristeninfo und barrierefreie Einrichtungen.','Wifi gratuit haut débit, ordinateur avec internet et imprimante, trousse de secours, espace massage, distributeur de café et snacks, info touristique et installations accessibles.','Wifi gratuito ad alta velocità, computer con internet e stampante, cassetta di pronto soccorso, zona massaggi, distributore di caffè e snack, informazioni turistiche e strutture accessibili.','무료 고속 와이파이, 인터넷 컴퓨터와 프린터, 구급상자, 마사지 공간, 커피·간식 자판기, 관광 안내, 무장애 시설이 있어요.'),
   as_role: M('Asistente del Albergue Vía Láctea','Asistente do Albergue Vía Láctea','Albergue Vía Láctea assistant','Assistentin der Herberge Vía Láctea','Assistante de l\'auberge Vía Láctea','Assistente dell\'ostello Vía Láctea','비아 락테아 알베르게 도우미'),
   a_hours: M('Entrada y salida','Entrada e saída','Check-in and check-out','Check-in und Check-out','Arrivée et départ','Check-in e check-out','체크인 · 체크아웃'),
-  a_hours_d: M('Entrada a partir de las {in}. Salida antes de las {out}.','Entrada a partir das {in}. Saída antes das {out}.','Check-in from {in}. Check-out by {out}.','Check-in ab {in}. Check-out bis {out}.','Arrivée à partir de {in}. Départ avant {out}.','Check-in dalle {in}. Check-out entro le {out}.','체크인 {in}부터, 체크아웃 {out}까지.'),
+  a_hours_d: M('Entrada a partir de las {in}. La puerta cierra a las {close}, pero puedes salir y volver a entrar con tu código de entrada. Salida hasta las {out} de la mañana.','Entrada a partir das {in}. A porta pecha ás {close}, pero podes saír e volver entrar co teu código de entrada. Saída ata as {out} da mañá.','Check-in from {in}. The door closes at {close}, but you can go out and come back in with your entry code. Check-out by {out} in the morning.','Check-in ab {in} Uhr. Die Tür schließt um {close} Uhr, mit deinem Zugangscode kannst du aber hinaus und wieder hinein. Check-out bis {out} Uhr morgens.','Arrivée à partir de {in}. La porte ferme à {close}, mais vous pouvez sortir et rentrer avec votre code d\'accès. Départ jusqu\'à {out} du matin.','Check-in dalle {in}. La porta chiude alle {close}, ma puoi uscire e rientrare con il tuo codice d\'ingresso. Check-out entro le {out} del mattino.','체크인은 {in}부터예요. 문은 {close}에 닫히지만 출입 코드로 나갔다가 다시 들어올 수 있어요. 체크아웃은 오전 {out}까지입니다.'),
   a_rules: M('Normas','Normas','House rules','Hausregeln','Règles','Regole','이용 규칙'),
   a_rules_d: M('Silencio a partir de las {quiet}. Las botas y los bastones se quedan en la zona de entrada.','Silencio a partir das {quiet}. As botas e os bastóns quedan na zona de entrada.','Quiet from {quiet}. Boots and poles stay in the entrance area.','Nachtruhe ab {quiet}. Schuhe und Stöcke bleiben im Eingangsbereich.','Silence à partir de {quiet}. Chaussures et bâtons restent à l\'entrée.','Silenzio dalle {quiet}. Scarponi e bastoncini restano all\'ingresso.','{quiet}부터 정숙 시간입니다. 등산화와 스틱은 입구에 두세요.'),
   a_laundry: M('Lavandería','Lavandaría','Laundry','Wäsche','Laverie','Lavanderia','세탁'),
@@ -738,7 +738,7 @@ function viewAlbergue(){
       <span>${ico('star')}${esc(h.social)}</span></div>`;
   const rows = [
     {icon:'star', title:t('a_about'), text:t('a_about_d')},
-    {icon:'clock', title:t('a_hours'), text:fill(t('a_hours_d'),{in:h.checkin,out:h.checkout}), p:!(has(h.checkin)&&has(h.checkout))},
+    {icon:'clock', title:t('a_hours'), text:fill(t('a_hours_d'),{in:h.checkin,close:h.close,out:h.checkout}), p:!(has(h.checkin)&&has(h.checkout))},
     {icon:'wifi', title:t('a_wifi'), text:fill(t('a_wifi_d'),{ssid:h.wifi.ssid,pass:h.wifi.pass}), p:!has(h.wifi.ssid)},
     {icon:'wash', title:t('a_laundry'), text:fill(t('a_laundry_d'),{wash:h.laundry.wash,dry:h.laundry.dry}), p:!has(h.laundry.wash)},
     {icon:'bag', title:t('a_bag'), text:fill(t('a_bag_d'),{place:L(h.bag.place),time:h.bag.time}), p:!has(h.bag.time)},
@@ -1073,7 +1073,7 @@ const norm = s => ' ' + String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ
 const KW = {
   santiago:['santiago','catedral','cathedral','kathedrale','cattedrale','obradoiro','falta','faltan','quedan','queda','kilometr','quilometr','chilometr','distanc','how far','wie weit','loin','manca','산티아고','대성당','거리','남았'],
   stage:['etapa','stage','etappe','etape','tappa','perfil','profile','pedrouzo','manana','mana','tomorrow','morgen','demain','domani','dificil','difficult','다음','구간','내일'],
-  hours:['hora','horario','salir','salida','saida','entrada','check','abre','cierra','pecha','leave','checkout','uhr','heure','partir','orario','체크','퇴실','시간'],
+  hours:['cierra','cierre','pecha','puerta','porta','door','tür','porte','codigo','code','코드','문','hora','horario','salir','salida','saida','entrada','check','abre','cierra','pecha','leave','checkout','uhr','heure','partir','orario','체크','퇴실','시간'],
   wifi:['wifi','wi-fi','wi fi','internet','clave','contrasena','contrasinal','password','passwort','mot de passe','와이파이','비밀번호'],
   laundry:['lavar','lavadora','secadora','ropa','roupa','lavanderia','lavandaria','laundry','wash','dryer','wasch','trockner','lessive','linge','laver','lavatrice','bucato','세탁','빨래'],
   bag:['mochila','backpack','rucksack','sac','zaino','transporte','transfer','배낭'],
@@ -1124,7 +1124,7 @@ function answer(intent){
   switch (intent) {
     case 'santiago': return {text:t('a_santiago',{km:kmFmt(c.cathedral), h:hoursFmt(c.cathedral), gozo:kmFmt(c.gozo)}), open:'camino'};
     case 'stage': { const s = c.stages[0]; return {text:t('a_stage',{from:s.from,to:s.to,km:kmFmt(s.km),h:hoursFmt(s.km),d:L(s.d)}), open:'camino'}; }
-    case 'hours': return {text:P(has(h.checkin), fill(t('a_hours_d'),{in:h.checkin,out:h.checkout})), open:'albergue'};
+    case 'hours': return {text:P(has(h.checkin), fill(t('a_hours_d'),{in:h.checkin,close:h.close,out:h.checkout})), open:'albergue'};
     case 'wifi': return {text:P(has(h.wifi.ssid), fill(t('a_wifi_d'),{ssid:h.wifi.ssid,pass:h.wifi.pass})), open:'albergue'};
     case 'laundry': return {text:P(has(h.laundry.wash), fill(t('a_laundry_d'),{wash:h.laundry.wash,dry:h.laundry.dry})), open:'albergue'};
     case 'bag': return {text:P(has(h.bag.time), fill(t('a_bag_d'),{place:L(h.bag.place),time:h.bag.time})), open:'albergue'};
