@@ -25,11 +25,14 @@ TYPE    Gilda Display (títulos), Barlow Condensed (cifras), Barlow (texto), Not
   --night:#4A0808; --night2:#690B0B; --wine:#690B0B; --arrow:#AA8453; --arrow-ink:#2B1A0A; --gold-lt:#E2C391;
   --c-alb:#7E1515; --c-ast:#690B0B; --c-des:#B8832C; --c-mas:#9A3E52;
   --c-cam:#8C6A3F; --c-arz:#5F6F36; --c-com:#B04A2A; --c-ser:#4A3A33;
-  --bg:light-dark(#F8F5F0,#170D0B); --card:light-dark(#FFFFFF,#241613);
-  --ink:light-dark(#222222,#F3ECE4); --soft:light-dark(#62584F,#BFB2A5);
-  --line:light-dark(#ECE3D7,#3D2924);
+  --bg:#F8F5F0; --card:#FFFFFF; --ink:#222222; --soft:#62584F; --line:#ECE3D7;
+  --accent:#690B0B; --kbbg:#E9E1D5; --onbg:#F5ECE0;
   --navh:4.6rem; --radius:1.4rem;
 }
+/* modo oscuro con variables clásicas (las pantallas táctiles suelen traer navegadores antiguos) */
+@media (prefers-color-scheme:dark){ :root:not([data-theme=light]){
+  --bg:#170D0B; --card:#241613; --ink:#F3ECE4; --soft:#BFB2A5; --line:#3D2924; --accent:#E2C391; --kbbg:#2A1915; --onbg:#3A1C17 } }
+:root[data-theme=dark]{ --bg:#170D0B; --card:#241613; --ink:#F3ECE4; --soft:#BFB2A5; --line:#3D2924; --accent:#E2C391; --kbbg:#2A1915; --onbg:#3A1C17 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{font-size:clamp(15px, 0.95vw + 11.5px, 30px);height:100%}
@@ -61,7 +64,7 @@ svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stro
 /* ---------- inicio ---------- */
 .hero{position:relative;color:#fff;padding:2rem 1.2rem 5.4rem;overflow:hidden;
   background:linear-gradient(180deg,rgba(45,5,5,.35),rgba(45,5,5,.85) 82%),url(media/hero.jpg) center 45%/cover,var(--night)}
-.hero svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.hero svg.sky{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%}
 .hero .txt{position:relative;max-width:40rem}
 .hero .shell{position:absolute;right:1.1rem;top:1.4rem;width:3.4rem;opacity:.95}
 .hero .hi{font-size:1rem;font-weight:600;color:var(--gold-lt);margin-bottom:.4rem;letter-spacing:.02em}
@@ -71,7 +74,7 @@ svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stro
 .dist{position:relative;z-index:2;margin:-3.8rem 0 1rem;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;
   width:100%;text-align:left;background:var(--card);color:var(--ink);border-radius:var(--radius);padding:1.1rem 1.2rem;
   border-top:.3rem solid var(--arrow);box-shadow:0 .9rem 2rem -1rem rgba(60,10,10,.45)}
-.dist .km{color:light-dark(var(--wine),var(--gold-lt));font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(2.2rem,7vw,3.6rem);line-height:1;white-space:nowrap}
+.dist .km{color:var(--accent);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(2.2rem,7vw,3.6rem);line-height:1;white-space:nowrap}
 .dist .km small{font-size:.45em;font-weight:700;margin-left:.15em}
 .dist .lb{font-weight:700;font-size:1.02rem;line-height:1.25}
 .dist .lb .sub{display:block;font-weight:500;opacity:.85;font-size:.92rem;margin-top:.2rem}
@@ -79,7 +82,7 @@ svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stro
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
 .card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:1.2rem;min-height:9.2rem;padding:1.05rem;border-radius:var(--radius);
   color:#fff;text-align:left;overflow:hidden;transition:transform .15s;background-color:var(--c);
-  background-image:linear-gradient(175deg,color-mix(in srgb,var(--c) 30%,transparent) 0%,color-mix(in srgb,var(--c) 96%,transparent) 64%),var(--img,none);
+  background-image:linear-gradient(175deg,var(--c30) 0%,var(--c96) 64%),var(--img,none);
   background-size:cover;background-position:var(--pos,center)}
 .card:active{transform:scale(.97)}
 .card .ic{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -94,11 +97,15 @@ svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stro
 .orb{--lvl:0;position:relative;width:4.6rem;height:4.6rem;border-radius:50%;flex:none;display:grid;place-items:center;
   background:radial-gradient(circle at 50% 35%,#9A2222,#690B0B 55%,#3A0505);border:.18rem solid var(--arrow);
   box-shadow:0 0 0 calc(.2rem + var(--lvl)*1.1rem) rgba(170,132,83,.32),0 .6rem 1.6rem rgba(0,0,0,.35);transition:box-shadow .08s}
-.orb img.face{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.orb img.face{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
 .orb img.lg{width:74%;height:auto;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
 .orb.listen{border-color:var(--gold-lt);box-shadow:0 0 0 .7rem rgba(226,195,145,.35),0 0 2.2rem rgba(226,195,145,.55);animation:pulse 1.4s ease-in-out infinite}
-.orb video{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;opacity:0;transition:opacity .3s}
+.orb video{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;border-radius:50%;object-fit:cover;opacity:0;transition:opacity .3s}
 .orb video.on{opacity:1}
+.orb video{-webkit-mask-image:-webkit-radial-gradient(circle,#fff 100%,#fff 100%)}
+.legacy .orb{overflow:hidden}
+.legacy .orb.talk img.face{animation:talkface .45s ease-in-out infinite alternate}
+@keyframes talkface{from{transform:scale(1)}to{transform:scale(1.045) translateY(-1%)}}
 @keyframes pulse{50%{transform:scale(1.05)}}
 .mini{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
 .mini span{background:rgba(255,255,255,.18);border-radius:99px;padding:.3rem .75rem;font-size:.82rem;font-weight:600}
@@ -106,7 +113,7 @@ svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stro
 
 /* ---------- secciones ---------- */
 .head{position:relative;color:#fff;padding:1.3rem 1.2rem 1.7rem;overflow:hidden;background-color:var(--c);
-  background-image:linear-gradient(180deg,color-mix(in srgb,var(--c) 45%,transparent),color-mix(in srgb,var(--c) 95%,transparent) 80%),var(--img,none);
+  background-image:linear-gradient(180deg,var(--c45),var(--c95) 80%),var(--img,none);
   background-size:cover;background-position:var(--pos,center)}
 .head h1,.head p{text-shadow:0 1px 10px rgba(0,0,0,.35)}
 .head.fitright{background-image:none}
@@ -114,6 +121,7 @@ svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stro
   background:var(--img) center 60%/cover no-repeat;opacity:.9;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
 .head.fitright > *{position:relative}
+@supports not (aspect-ratio:1){ .head.fitright::before{width:40%} .item .thumb{height:13rem} }
 .head .back{display:inline-flex;align-items:center;gap:.3rem;min-height:2.75rem;padding:0 .9rem 0 .5rem;margin-bottom:.8rem;border-radius:99px;background:rgba(0,0,0,.16);font-weight:600;font-size:.92rem}
 .head .row{display:flex;align-items:center;gap:.9rem}
 .head .ic{width:3.3rem;height:3.3rem;border-radius:1rem;background:rgba(255,255,255,.22);display:grid;place-items:center}
@@ -127,12 +135,12 @@ svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stro
 .item .thumb{display:block;width:100%;max-width:26rem;aspect-ratio:2/1;object-fit:cover;border-radius:.8rem;margin-top:.7rem}
 .secs{margin:.5rem 0 0;display:grid;gap:.55rem}
 .secs div{border-left:.2rem solid var(--arrow);padding-left:.7rem}
-.secs dt{font-weight:700;color:light-dark(var(--wine),var(--gold-lt))}
+.secs dt{font-weight:700;color:var(--accent)}
 .secs dd{margin:.1rem 0 0;color:var(--soft);font-size:.96rem}
 .svclist{gap:.9rem}
 .svc{background:var(--card);border:1px solid var(--line);border-radius:1.15rem;overflow:hidden}
 .svc h3{display:flex;align-items:center;gap:.7rem;margin:0;padding:.85rem 1.05rem;font-family:Barlow,'Noto Sans KR','Noto Sans SC',sans-serif!important;font-weight:700!important;font-size:1.08rem;
-  background:color-mix(in srgb,var(--g) 10%,transparent);border-bottom:1px solid var(--line)}
+  background:var(--g10);border-bottom:1px solid var(--line)}
 .svc .gi{width:2.3rem;height:2.3rem;border-radius:.7rem;display:grid;place-items:center;background:var(--g);color:#fff;flex:none}
 .svc .gi svg{width:1.25rem;height:1.25rem}
 .svc .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:.4rem 1.2rem;padding:.8rem 1.05rem;border-top:1px dashed var(--line)}
@@ -149,7 +157,7 @@ svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stro
 .svc .sched{grid-column:1/-1;display:grid;gap:.7rem;margin-top:.4rem}
 .svc .sg b{display:block;font-size:.92rem;margin-bottom:.35rem;color:var(--soft)}
 .svc .times{display:flex;flex-wrap:wrap;gap:.45rem}
-.svc .times span{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.15rem;padding:.3rem .75rem;border-radius:.6rem;background:color-mix(in srgb,var(--g) 12%,transparent);color:var(--ink);font-variant-numeric:tabular-nums}
+.svc .times span{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.15rem;padding:.3rem .75rem;border-radius:.6rem;background:var(--g12);color:var(--ink);font-variant-numeric:tabular-nums}
 .svc .sched .note{display:flex;gap:.4rem;align-items:flex-start;margin:0;font-size:.85rem}
 .svc .go{color:var(--soft);text-decoration:underline;text-underline-offset:2px}
 @media (max-width:560px){ .svc .row{grid-template-columns:1fr} }
@@ -185,7 +193,7 @@ svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stro
 .stage{background:var(--card);border:1px solid var(--line);border-radius:1.15rem;padding:1rem 1.1rem}
 .stage .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .8rem}
 .stage h3{font-size:1.08rem;font-weight:700}
-.stage .km{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:light-dark(var(--wine),var(--gold-lt));white-space:nowrap}
+.stage .km{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:var(--accent);white-space:nowrap}
 .diff{font-size:.78rem;font-weight:700;padding:.15rem .6rem;border-radius:99px;background:#DDF7EC;color:#0D6B4C}
 .diff.m{background:#FFEFC2;color:#7A5200}
 .stage p{margin:.45rem 0 0;color:var(--soft);font-size:.95rem}
@@ -213,7 +221,7 @@ svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stro
 .mute{position:absolute;top:1rem;right:1rem;min-height:2.6rem;padding:0 .9rem;border-radius:99px;background:rgba(255,255,255,.12);display:flex;align-items:center;gap:.4rem;font-size:.85rem;font-weight:600}
 
 /* teclado en pantalla (solo tótem) */
-.kb{display:none;padding:.6rem;background:light-dark(#E9E1D5,#2A1915);border-radius:1.2rem;margin:0 1.1rem 1rem}
+.kb{display:none;padding:.6rem;background:var(--kbbg);border-radius:1.2rem;margin:0 1.1rem 1rem}
 .kb.on{display:block}
 .kb .r{display:flex;gap:.4rem;margin-bottom:.4rem;justify-content:center}
 .kb button{flex:1;max-width:5.2rem;height:3.6rem;border-radius:.7rem;background:var(--card);font-size:1.25rem;font-weight:600;box-shadow:0 2px 0 rgba(0,0,0,.12)}
@@ -227,21 +235,21 @@ svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stro
 .nav .in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:var(--navh)}
 .nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;font-size:.74rem;font-weight:600;color:var(--soft)}
 .nav button.on{color:var(--ink)}
-.nav button.on svg{color:light-dark(var(--wine),var(--gold-lt))}
+.nav button.on svg{color:var(--accent)}
 .nav .mid span.b svg{width:1.6rem;height:1.6rem}
 .nav .mid span.b{width:3.6rem;height:3.6rem;margin-top:-1.6rem;border-radius:50%;display:grid;place-items:center;background:var(--wine);color:#fff;box-shadow:0 .5rem 1rem -.3rem rgba(105,11,11,.7);border:.25rem solid var(--card);outline:2px solid var(--arrow);outline-offset:-.4rem}
 
 /* ---------- hojas y capas ---------- */
-.sheet{position:fixed;inset:0;z-index:50;background:rgba(10,15,35,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;background:rgba(10,15,35,.55);display:none;align-items:flex-end;justify-content:center}
 .sheet.on{display:flex}
 .sheet .pane{width:100%;max-width:1080px;background:var(--card);border-radius:1.6rem 1.6rem 0 0;padding:1.3rem 1.1rem calc(1.3rem + env(safe-area-inset-bottom))}
 .sheet h2{font-size:1.3rem;margin-bottom:1rem}
 .langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
 .langs button{min-height:3.6rem;border-radius:1rem;border:2px solid var(--line);font-weight:700;font-size:1.05rem;display:flex;align-items:center;justify-content:space-between;padding:0 1.1rem}
-.langs button.on{border-color:var(--wine);background:light-dark(#F5ECE0,#3A1C17)}
-.attract{position:fixed;inset:0;z-index:60;background:linear-gradient(180deg,rgba(45,5,5,.55),rgba(45,5,5,.92)),url(media/hero.jpg) center/cover,var(--night);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}
+.langs button.on{border-color:var(--wine);background:var(--onbg)}
+.attract{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;background:linear-gradient(180deg,rgba(45,5,5,.55),rgba(45,5,5,.92)),url(media/hero.jpg) center/cover,var(--night);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}
 .attract.on{display:flex}
-.attract svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.attract svg.sky{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%}
 .attract .w{position:relative}
 .attract .logo{width:min(70vw,30rem);margin:0 auto 2.5rem;display:block}
 .attract .hello{font-family:'Gilda Display','Noto Sans KR','Noto Sans SC',serif;font-size:clamp(2.6rem,9vw,5.5rem);min-height:1.2em}
@@ -582,7 +590,7 @@ const I18N = {
   // comer / servicios
   f_intro: M('Recomendaciones del albergue, a pocos minutos andando.','Recomendacións do albergue, a poucos minutos a pé.','The hostel\'s picks, a few minutes\' walk away.','Tipps der Herberge, wenige Gehminuten entfernt.','Les adresses de l\'auberge, à quelques minutes à pied.','I consigli dell\'ostello, a pochi minuti a piedi.','알베르게가 추천하는, 걸어서 몇 분 거리의 식당.','庇护所推荐，步行几分钟即到。'),
   f_more: M('Pronto, más restaurantes y cafeterías recomendados.','Axiña, máis restaurantes e cafetarías recomendados.','More recommended restaurants and cafés coming soon.','Bald weitere empfohlene Restaurants und Cafés.','D\'autres restaurants et cafés bientôt.','Presto altri ristoranti e caffè consigliati.','추천 식당과 카페가 곧 더 추가됩니다.','更多推荐餐厅和咖啡馆即将上线。'),
-  sv_intro: M('Lo básico en Arzúa, con horario y cómo llegar.','O básico en Arzúa, con horario e como chegar.','The essentials in Arzúa, with hours and directions.','Das Wichtigste in Arzúa, mit Zeiten und Weg.','L\'essentiel à Arzúa, avec horaires et accès.','L\'essenziale ad Arzúa, con orari e indicazioni.','아르수아 필수 시설, 영업시간과 위치 안내.','Arzúa 的必备服务，附营业时间和地址。'),
+  sv_intro: M('Lo básico en Arzúa, con horario y dirección.','O básico en Arzúa, con horario e enderezo.','The essentials in Arzúa, with hours and addresses.','Das Wichtigste in Arzúa, mit Zeiten und Adressen.','L\'essentiel à Arzúa, avec horaires et adresses.','L\'essenziale ad Arzúa, con orari e indirizzi.','아르수아 필수 시설, 영업시간과 주소 안내.','Arzúa 的必备服务，附营业时间和地址。'),
   ar_intro: M('Arzúa, la tierra del queso, merece un paseo antes de cenar.','Arzúa, a terra do queixo, merece un paseo antes de cear.','Arzúa, cheese country, is worth a stroll before dinner.','Arzúa, das Käseland, lohnt einen Spaziergang vor dem Abendessen.','Arzúa, terre du fromage, mérite une balade avant le dîner.','Arzúa, terra del formaggio, merita una passeggiata prima di cena.','치즈의 고장 아르수아, 저녁 먹기 전에 한 바퀴 돌아보세요.','Arzúa 是奶酪之乡，晚饭前值得四处走走。'),
   // asistente
   as_hello: M('Hola, soy la asistente del albergue. Pregúntame lo que quieras sobre el albergue, el Camino o Arzúa.','Ola, son a asistente do albergue. Pregúntame o que queiras sobre o albergue, o Camiño ou Arzúa.','Hi, I\'m the hostel\'s assistant. Ask me anything about the hostel, the Camino or Arzúa.','Hallo, ich bin die Assistentin der Herberge. Frag mich alles über die Herberge, den Weg oder Arzúa.','Bonjour, je suis l\'assistante de l\'auberge. Posez-moi vos questions sur l\'auberge, le Chemin ou Arzúa.','Ciao, sono l\'assistente dell\'ostello. Chiedimi quello che vuoi sull\'ostello, il Cammino o Arzúa.','안녕하세요, 알베르게 도우미예요. 알베르게, 까미노, 아르수아에 대해 무엇이든 물어보세요.','你好，我是庇护所的助手。关于庇护所、朝圣之路或 Arzúa 的任何问题都可以问我。'),
@@ -694,14 +702,23 @@ const SECTIONS = {
   comer:     {c:'var(--c-com)', icon:'fork',   img:'media/comer.jpg'},
   servicios: {c:'var(--c-ser)', icon:'plus',   img:'media/servicios.jpg'}
 };
-const bgImg = s => (s.img ? `;--img:url('${esc(s.img)}')` : '') + (s.pos ? `;--pos:${s.pos}` : '');
+const hexA = (h, a) => { h = String(h); const vm = h.match(/^var\((--[\w-]+)\)$/);
+  if (vm) h = getComputedStyle(document.documentElement).getPropertyValue(vm[1]).trim();
+  h = h.replace('#',''); if (h.length === 3) h = h.replace(/./g, '$&$&');
+  const n = parseInt(h, 16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; };
+const tint = c => `;--c30:${hexA(c,.3)};--c96:${hexA(c,.96)};--c45:${hexA(c,.45)};--c95:${hexA(c,.95)}`;
+const bgImg = s => tint(s.c) + (s.img ? `;--img:url('${esc(s.img)}')` : '') + (s.pos ? `;--pos:${s.pos}` : '');
+/* Navegadores antiguos (p. ej. el de algunas pantallas táctiles): el vídeo no se recorta en círculo y sale
+   en negro mientras carga, así que ahí se usa solo la foto, con un leve movimiento al hablar. */
+const LEGACY = !(window.CSS && CSS.supports && CSS.supports('inset', '0'));
+if (LEGACY) document.documentElement.classList.add('legacy');
 const logoImg = () => CONFIG.theme.logo ? `<img class="lg" src="${esc(CONFIG.theme.logo)}" alt="">` : '';
 const aName = () => CONFIG.assistantName || t('s_asistente');
 // cara de la asistente: foto fija debajo y, encima, los dos vídeos que se cruzan al hablar
 const face = (videos) => CONFIG.avatar.mode !== 'video' ? logoImg()
-  : `<img class="face" src="${esc(CONFIG.avatar.poster)}" alt="">` + (videos
-    ? `<video class="vi on" muted playsinline webkit-playsinline loop autoplay preload="auto" disablepictureinpicture src="${esc(CONFIG.avatar.idleVideo)}"></video><video class="vt" muted playsinline webkit-playsinline loop preload="auto" disablepictureinpicture src="${esc(CONFIG.avatar.talkVideo)}"></video>`
-    : `<video class="vi on" muted playsinline webkit-playsinline loop autoplay preload="auto" disablepictureinpicture src="${esc(CONFIG.avatar.idleVideo)}"></video>`);
+  : `<img class="face" src="${esc(CONFIG.avatar.poster)}" alt="">` + (LEGACY ? '' : videos
+    ? `<video class="vi on" muted playsinline webkit-playsinline loop autoplay preload="auto" disablepictureinpicture poster="${esc(CONFIG.avatar.poster)}" src="${esc(CONFIG.avatar.idleVideo)}"></video><video class="vt" muted playsinline webkit-playsinline loop preload="auto" disablepictureinpicture poster="${esc(CONFIG.avatar.poster)}" src="${esc(CONFIG.avatar.talkVideo)}"></video>`
+    : `<video class="vi on" muted playsinline webkit-playsinline loop autoplay preload="auto" disablepictureinpicture poster="${esc(CONFIG.avatar.poster)}" src="${esc(CONFIG.avatar.idleVideo)}"></video>`);
 /* iPhone/Safari: el vídeo solo arranca solo si va silenciado e inline, marcado por código
    además de en el HTML; si aun así lo bloquea (modo ahorro), se reintenta al primer toque. */
 function startVideos(){
@@ -905,7 +922,7 @@ function viewServicios(){ return head('servicios', t('sv_intro')) + `<div class=
 function svcGroups(list){
   const tel = n => n ? `<span class="tel">${ico('phone')}${esc(n)}</span>` : '';
   const maps = () => '';   // sin «Cómo llegar»: la app no sale nunca
-  return list.map(g => `<section class="svc" style="--g:${g.col}">
+  return list.map(g => `<section class="svc" style="--g:${g.col};--g10:${hexA(g.col,.1)};--g12:${hexA(g.col,.12)}">
       <h3><span class="gi">${ico(g.icon)}</span>${esc(L(g.g))}</h3>
       ${g.items.map(it => `<div class="row${it.d ? ' hasd' : ''}">
         <div class="who"><b>${esc(L(it.n))}</b>${it.d ? `<p class="desc">${esc(L(it.d))}</p>` : ''}<span>${ico(g.id==='sos'?'info':'pin')}${esc(L(it.addr))}</span></div>
@@ -1028,6 +1045,7 @@ document.addEventListener('pointerdown', unlockAudio, {once:false, passive:true}
 function setLevel(v){ document.querySelectorAll('.orb').forEach(o => o.style.setProperty('--lvl', v.toFixed(3))); }
 function talking(on){
   TTS.speaking = on;
+  document.querySelectorAll('.orb').forEach(o => o.classList.toggle('talk', on));
   document.querySelectorAll('.orb').forEach(o => {
     const vi = o.querySelector('video.vi'), vt = o.querySelector('video.vt');
     if (!vi || !vt) return;
@@ -1339,6 +1357,27 @@ function showAttract(){
   $('#attractKm').textContent = `Santiago · ${kmFmt(DATA.camino.cathedral)} km`;
 }
 $('#attract').addEventListener('pointerdown', () => { $('#attract').classList.remove('on'); clearInterval(helloT); resetIdle(); });
+/* ---------- diagnóstico: añade ?diag=1 a la dirección para ver qué admite el navegador de la pantalla ---------- */
+if (/[?&]diag=1/.test(location.search)) setTimeout(async () => {
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:1rem;right:1rem;top:1rem;z-index:99;background:#fff;color:#111;padding:1rem 1.2rem;border-radius:1rem;font:15px/1.45 monospace;box-shadow:0 1rem 3rem rgba(0,0,0,.5);max-height:80vh;overflow:auto;white-space:pre-wrap';
+  const out = [];
+  const add = l => { out.push(l); box.textContent = out.join('\n'); };
+  document.body.appendChild(box);
+  add('Navegador: ' + navigator.userAgent);
+  add('Modo compatible (navegador antiguo): ' + (LEGACY ? 'sí' : 'no'));
+  add('Micrófono (reconocimiento de voz): ' + ((window.SpeechRecognition || window.webkitSpeechRecognition) ? 'sí' : 'NO'));
+  add('Voz del navegador (speechSynthesis): ' + (('speechSynthesis' in window) ? 'sí' : 'NO'));
+  await voicesLoaded();
+  const vs = ('speechSynthesis' in window) ? speechSynthesis.getVoices() : [];
+  add('Voces instaladas: ' + vs.length + (vs.length ? '\n  ' + vs.slice(0, 25).map(v => v.name + ' (' + v.lang + ')').join('\n  ') : ''));
+  const pv = pickVoice(CONFIG.voice.browserLang[lang]); add('Voz elegida: ' + (pv ? pv.name : 'ninguna'));
+  try { const r = await fetch(CONFIG.voice.endpoint, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({text:'Hola', lang:'es', rate:1})});
+    add('tts.php: ' + r.status + ' ' + (r.headers.get('content-type') || '')); } catch(e){ add('tts.php: no disponible (' + e.message + ')'); }
+  const b = document.createElement('button'); b.textContent = 'Probar voz'; b.style.cssText = 'margin-top:.8rem;padding:.7rem 1.2rem;border-radius:99px;background:#690B0B;color:#fff;font:700 16px sans-serif';
+  b.onclick = () => speak('Hola, soy la asistente del albergue. ¿En qué puedo ayudarte?'); box.appendChild(b);
+}, 800);
+
 ['pointerdown','keydown','touchstart','wheel','scroll','input'].forEach(ev => document.addEventListener(ev, resetIdle, {passive:true, capture:true}));
 resetIdle();
 if (kiosk) {
